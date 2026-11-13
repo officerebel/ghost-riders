@@ -31,6 +31,20 @@ RESET_SENT = "If an account exists for this email, we've sent a link to reset th
 RESET_INVALID = "This reset link is invalid or has expired. Please request a new one."
 
 
+def axes_username(request: HttpRequest, credentials: dict | None = None, *args: Any) -> str | None:
+    """Tell django-axes which account a login attempt is for.
+
+    Axes looks for a form field by default, but the API sends JSON with an ``email``
+    field, so LoginView puts the normalised email on the request first.
+    """
+    username = getattr(request, "axes_username", None)
+    if username:
+        return username
+    if credentials and credentials.get("username"):
+        return str(credentials["username"]).strip().lower()
+    return None
+
+
 def lockout_response(request: HttpRequest, *args: Any, **kwargs: Any) -> JsonResponse:
     """Response django-axes returns while an account is locked (Requirement 1.5)."""
     return JsonResponse(
@@ -73,10 +87,12 @@ class LoginView(APIView):
     def post(self, request: Request) -> Response:
         serializer = LoginSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
+        email = serializer.validated_data["email"]
         # Pass the Django request: django-axes records failures and lockouts on it.
+        request._request.axes_username = email
         user = authenticate(
             request._request,
-            username=serializer.validated_data["email"],
+            username=email,
             password=serializer.validated_data["password"],
         )
         if user is None:
