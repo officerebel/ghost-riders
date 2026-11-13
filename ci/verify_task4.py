@@ -212,9 +212,10 @@ r = a.delete(f"/api/trick-goals/{first_goal}/")
 check(r.status_code == 204, "delete own goal", r)
 
 # 4.5 admin
-User.objects.create_superuser("admin@example.com", "admin-pass-2026-x", "Admin")
+superuser = User.objects.create_superuser("admin@example.com", "admin-pass-2026-x", "Admin")
 admin = Client()
-admin.login(username="admin@example.com", password="admin-pass-2026-x")
+# Client.login() calls authenticate() without a request, which django-axes refuses.
+admin.force_login(superuser, backend="django.contrib.auth.backends.ModelBackend")
 for path in [
     "accounts/user/",
     "venues/venue/",
