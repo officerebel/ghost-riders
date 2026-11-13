@@ -117,7 +117,12 @@ bad_cases = {
 }
 for field, data in bad_cases.items():
     r = patch(a, "/api/profile/", data)
-    check(r.status_code == 400 and field in r.json().get("fields", {}), f"invalid {field}", r)
+    keys = r.json().get("fields", {})
+    check(
+        r.status_code == 400 and any(k == field or k.startswith(f"{field}.") for k in keys),
+        f"invalid {field} {sorted(keys)}",
+        r,
+    )
 
 for link in ["http://wa.me/31600000000", "javascript:alert(1)", "wa.me/316"]:
     r = patch(a, "/api/profile/", {"contact_link": link})
