@@ -39,6 +39,6 @@ inclusion: always
 
 ## Git and GitLab
 
-- Never commit directly to `main`. Work on a branch per task (for example `task/7-checkins`) and merge through a merge request.
-- Changes to `.gitlab-ci.yml` always go through a merge request.
+- Work on a branch per task (for example `task/7-checkins`). When the task is finished and verified, Kiro merges it into `main` with `git merge --no-ff` and pushes `main`. The owner approved this on November 13, 2026, because the GitLab token can't create merge requests. Never force-push.
+- Exception: changes to `.gitlab-ci.yml` always go through a merge request that the owner merges.
 - Commit messages: short imperative summary, for example "Add check-in overlap constraint".
