@@ -6,7 +6,7 @@ Target: submit before **December 4, 2026**.
 
 ## Week 1: Foundation, accounts and profiles
 
-- [ ] 1. Set up the project and Kiro steering
+- [x] 1. Set up the project and Kiro steering
   - Create the folder structure from the design (`backend/`, `frontend/`, `deploy/`)
   - Add `.kiro/steering/product.md`, `tech.md` and `structure.md`
   - Add `README.md`, `.gitignore` (without ignoring `.kiro/`) and `.env.example`
