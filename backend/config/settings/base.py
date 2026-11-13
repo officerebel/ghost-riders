@@ -36,8 +36,17 @@ INSTALLED_APPS = [
     "django.contrib.postgres",
     "rest_framework",
     "axes",
+    "accounts",
     "sessions_app",
 ]
+
+AUTH_USER_MODEL = "accounts.User"
+
+# Version of the privacy notice and terms riders accept at sign-up (Requirement 1.3).
+TERMS_VERSION = "2026-11-13"
+
+# Base URL of the Vue app, used in password reset links.
+FRONTEND_URL = env("FRONTEND_URL", "http://localhost:5173").rstrip("/")
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -107,6 +116,8 @@ AXES_FAILURE_LIMIT = 5
 AXES_COOLOFF_TIME = timedelta(minutes=15)
 AXES_LOCKOUT_PARAMETERS = ["username"]
 AXES_RESET_ON_SUCCESS = True
+AXES_LOCKOUT_CALLABLE = "accounts.views.lockout_response"
+AXES_USERNAME_CALLABLE = "accounts.views.axes_username"
 
 # Internationalisation and time
 LANGUAGE_CODE = "en"
@@ -152,6 +163,8 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "anon": "60/minute",
         "user": "300/minute",
+        "signup": "10/hour",
+        "password_reset": "5/hour",
     },
     "EXCEPTION_HANDLER": "config.exceptions.api_exception_handler",
 }
