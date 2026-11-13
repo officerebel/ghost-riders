@@ -37,6 +37,8 @@ INSTALLED_APPS = [
     "rest_framework",
     "axes",
     "accounts",
+    "venues",
+    "riders",
     "sessions_app",
 ]
 
