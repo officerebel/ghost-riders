@@ -8,4 +8,6 @@ urlpatterns = [
     path(settings.ADMIN_PATH, admin.site.urls),
     path("api/health/", health, name="health"),
     path("api/", include("accounts.urls")),
+    path("api/", include("venues.urls")),
+    path("api/", include("riders.urls")),
 ]

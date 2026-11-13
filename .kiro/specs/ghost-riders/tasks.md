@@ -24,14 +24,14 @@ Target: submit before **December 4, 2026**.
     - _Requirements: design "Error handling"_
   - [x] 2.4 Add a local `docker-compose.dev.yml` with PostgreSQL for development
 
-- [ ] 3. Build accounts
-  - [ ] 3.1 Create the custom `User` model with email login, `display_name`, `adult_confirmed_at`, `terms_accepted_at`, `terms_version`, `is_demo` and `deleted_at`
+- [x] 3. Build accounts
+  - [x] 3.1 Create the custom `User` model with email login, `display_name`, `adult_confirmed_at`, `terms_accepted_at`, `terms_version`, `is_demo` and `deleted_at`
     - _Requirements: 1.1, 1.2, 1.3_
-  - [ ] 3.2 Build the `auth/csrf`, `auth/signup`, `auth/login` and `auth/logout` endpoints
+  - [x] 3.2 Build the `auth/csrf`, `auth/signup`, `auth/login` and `auth/logout` endpoints
     - Reject sign-up without the 18+ confirmation or terms acceptance
     - Configure django-axes: 5 failures in 15 minutes locks the account for 15 minutes
     - _Requirements: 1.1–1.5_
-  - [ ] 3.3 Build password reset with single-use links that expire after 1 hour (console email in development)
+  - [x] 3.3 Build password reset with single-use links that expire after 1 hour (console email in development)
     - _Requirements: 1.6_
   - [ ]* 3.4 Write API tests for sign-up validation, lockout and reset expiry
     - _Requirements: 1.2, 1.5, 1.6_
