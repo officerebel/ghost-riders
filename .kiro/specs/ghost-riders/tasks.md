@@ -36,16 +36,16 @@ Target: submit before **December 4, 2026**.
   - [ ]* 3.4 Write API tests for sign-up validation, lockout and reset expiry
     - _Requirements: 1.2, 1.5, 1.6_
 
-- [ ] 4. Build venues, profiles and trick goals
-  - [ ] 4.1 Create the `Venue` model with a data migration for SnowWorld Zoetermeer and SnowWorld Landgraaf, plus `GET venues`
-  - [ ] 4.2 Create `RiderProfile` with level, styles, age range, bio, contact link (https only), `hidden_pending_review`, `safety_tips_seen_at` and `is_complete`; build `GET/PATCH profile`
+- [x] 4. Build venues, profiles and trick goals
+  - [x] 4.1 Create the `Venue` model with a data migration for SnowWorld Zoetermeer and SnowWorld Landgraaf, plus `GET venues`
+  - [x] 4.2 Create `RiderProfile` with level, styles, age range, bio, contact link (https only), `hidden_pending_review`, `safety_tips_seen_at` and `is_complete`; build `GET/PATCH profile`
     - Make sure `contact_link` is never returned by profile endpoints for other riders
     - _Requirements: 2.1–2.5_
-  - [ ] 4.3 Create `Trick` with a data migration for the catalogue grouped by style; build `GET tricks`
+  - [x] 4.3 Create `Trick` with a data migration for the catalogue grouped by style; build `GET tricks`
     - _Requirements: 3.1_
-  - [ ] 4.4 Create `TrickGoal` with the "catalogue or free text" constraint and the 10 "working on" limit; build the trick-goal endpoints with `landed_at` set when status becomes landed
+  - [x] 4.4 Create `TrickGoal` with the "catalogue or free text" constraint and the 10 "working on" limit; build the trick-goal endpoints with `landed_at` set when status becomes landed
     - _Requirements: 3.2–3.5_
-  - [ ] 4.5 Register venues, tricks and profiles in the Django admin
+  - [x] 4.5 Register venues, tricks and profiles in the Django admin
     - _Requirements: 7.4_
   - [ ]* 4.6 Write tests for the trick-goal limit and the https-only contact link
     - _Requirements: 2.4, 3.5_
