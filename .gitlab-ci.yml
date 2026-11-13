@@ -17,6 +17,7 @@ verify-backend:
     - ruff check .
     - ruff format --check .
     - python manage.py check --fail-level WARNING
+    - python manage.py makemigrations --dry-run -v 3 || true
     - python manage.py makemigrations --check --dry-run
     - python manage.py migrate --noinput
     - >-
@@ -27,6 +28,7 @@ verify-backend:
       print('btree_gist OK')"
     - python ../ci/verify_task2.py
     - python ../ci/verify_task3.py
+    - python ../ci/verify_task4.py
     - >-
       DJANGO_SETTINGS_MODULE=config.settings.prod SITE_DOMAIN=snowrebels.com
       DJANGO_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(64))')"
