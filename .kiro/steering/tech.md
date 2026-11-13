@@ -30,7 +30,7 @@ inclusion: always
 
 ## Security and privacy rules (always apply)
 
-- `contact_link` is only serialized by `CrewMemberSerializer`. Never add it to any other serializer, notification payload or log line.
+- `contact_link` is only serialized by `OwnProfileSerializer` (the rider's own profile) and `CrewMemberSerializer` (accepted crews). Never add it to any other serializer, notification payload or log line.
 - Never log passwords, tokens, contact links or request bodies.
 - Filter every queryset for private data by `request.user`, and check ownership of check-ins before returning matches or crews.
 - Session authentication with HttpOnly, Secure, `SameSite=Lax` cookies and CSRF protection. No tokens in browser storage.

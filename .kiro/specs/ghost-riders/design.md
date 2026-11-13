@@ -230,7 +230,7 @@ Rules enforced in `sessions_app/services.py`:
 - A request is only allowed if the two check-ins are a valid match at the time of sending (same checks as matching, including blocks).
 - Daily limit: at most 20 requests created by the sender in the last 24 hours (Requirement 6.2). A DRF throttle adds a general rate limit on top.
 - A declined request is shown to the sender as "not this time" (Requirement 6.3).
-- The contact link is only included in API responses for a crew member of an `accepted` request (Requirement 6.4). This is done in one serializer, `CrewMemberSerializer`. No other serializer includes `contact_link`.
+- The contact link is only included in API responses for a crew member of an `accepted` request (Requirement 6.4). This is done in one serializer, `CrewMemberSerializer`. The only other serializer with `contact_link` is `OwnProfileSerializer`, which riders use to see and edit their own link.
 - Cancelling a check-in cancels its `pending` and `accepted` requests in one transaction and notifies the other riders (Requirement 6.5).
 - A scheduled job runs every 15 minutes. For accepted requests whose overlap has ended, it creates a `session_feedback` notification for both riders (Requirement 6.6).
 

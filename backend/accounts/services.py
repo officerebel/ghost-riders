@@ -11,6 +11,7 @@ from django.utils.encoding import force_bytes, force_str
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
 
 from accounts.models import User, normalize_email
+from riders.models import RiderProfile
 
 logger = logging.getLogger(__name__)
 
@@ -19,7 +20,7 @@ logger = logging.getLogger(__name__)
 def create_rider(*, email: str, password: str, display_name: str) -> User:
     """Create a rider who has confirmed they are 18+ and accepted the terms (1.1-1.3)."""
     now = timezone.now()
-    return User.objects.create_user(
+    user = User.objects.create_user(
         email=email,
         password=password,
         display_name=display_name.strip(),
@@ -27,6 +28,8 @@ def create_rider(*, email: str, password: str, display_name: str) -> User:
         terms_accepted_at=now,
         terms_version=settings.TERMS_VERSION,
     )
+    RiderProfile.objects.create(user=user)
+    return user
 
 
 def find_active_user(email: str) -> User | None:
