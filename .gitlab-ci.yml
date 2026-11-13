@@ -26,6 +26,7 @@ verify-backend:
       assert c.fetchone(), 'btree_gist missing';
       print('btree_gist OK')"
     - python ../ci/verify_task2.py
+    - python ../ci/verify_task3.py
     - >-
       DJANGO_SETTINGS_MODULE=config.settings.prod SITE_DOMAIN=snowrebels.com
       DJANGO_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(64))')"
