@@ -1,0 +1,7 @@
+# Runtime dependencies. Ranges allow patch releases only; exact versions are pinned
+# from a verified CI install (see README).
+Django~=5.2.7
+djangorestframework~=3.16.0
+django-axes~=8.0.0
+psycopg[binary]~=3.2.9
+gunicorn~=23.0.0
