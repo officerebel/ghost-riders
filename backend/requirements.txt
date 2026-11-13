@@ -1,7 +1,13 @@
-# Runtime dependencies. Ranges allow patch releases only; exact versions are pinned
-# from a verified CI install (see README).
-Django~=5.2.7
-djangorestframework~=3.16.0
-django-axes~=8.0.0
-psycopg[binary]~=3.2.9
-gunicorn~=23.0.0
+# Runtime dependencies, pinned to the versions verified in CI (Python 3.12).
+Django==5.2.19
+djangorestframework==3.16.1
+django-axes==8.0.0
+psycopg[binary]==3.2.13
+gunicorn==23.0.0
+
+# Transitive dependencies
+asgiref==3.13.0
+sqlparse==0.6.1
+psycopg-binary==3.2.13
+typing_extensions==4.16.0
+packaging==26.3

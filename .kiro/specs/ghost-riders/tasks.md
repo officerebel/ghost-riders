@@ -12,17 +12,17 @@ Target: submit before **December 4, 2026**.
   - Add `README.md`, `.gitignore` (without ignoring `.kiro/`) and `.env.example`
   - _Requirements: 10.3, 10.4_
 
-- [ ] 2. Set up the Django backend
-  - [ ] 2.1 Create the Django project with split settings (base, dev, prod) read from environment variables
+- [x] 2. Set up the Django backend
+  - [x] 2.1 Create the Django project with split settings (base, dev, prod) read from environment variables
     - Add Django REST Framework, django-axes, psycopg, Gunicorn; pin versions
     - Configure the PostgreSQL connection, `Europe/Amsterdam` time zone and the `btree_gist` extension migration
     - Configure secure cookies, CSRF, HSTS and the configurable admin path for production
     - _Requirements: 8.1, 10.1_
-  - [ ] 2.2 Add the logging filter that removes `password`, `token` and `contact_link` values
+  - [x] 2.2 Add the logging filter that removes `password`, `token` and `contact_link` values
     - _Requirements: 8.6_
-  - [ ] 2.3 Add the shared API error format and exception handler
+  - [x] 2.3 Add the shared API error format and exception handler
     - _Requirements: design "Error handling"_
-  - [ ] 2.4 Add a local `docker-compose.dev.yml` with PostgreSQL for development
+  - [x] 2.4 Add a local `docker-compose.dev.yml` with PostgreSQL for development
 
 - [ ] 3. Build accounts
   - [ ] 3.1 Create the custom `User` model with email login, `display_name`, `adult_confirmed_at`, `terms_accepted_at`, `terms_version`, `is_demo` and `deleted_at`
