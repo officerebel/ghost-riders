@@ -7,6 +7,7 @@ DEBUG = False
 
 SITE_DOMAIN = env("SITE_DOMAIN")
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", SITE_DOMAIN)
+FRONTEND_URL = f"https://{SITE_DOMAIN}"
 CSRF_TRUSTED_ORIGINS = [f"https://{host}" for host in ALLOWED_HOSTS]
 
 # Caddy terminates TLS and forwards the original scheme.
