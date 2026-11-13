@@ -33,9 +33,30 @@ deploy/     Docker Compose, Caddy and scheduled jobs for Hetzner
 
 ## Local development
 
-Setup instructions will be added once the backend (task 2) and frontend (task 5) exist.
-
 Configuration is read from environment variables. Copy `.env.example` to `.env` and fill in the values. Never commit `.env`.
+
+### Backend
+
+Requires Python 3.12 and Docker.
+
+```bash
+cp .env.example .env
+docker compose -f docker-compose.dev.yml --env-file .env up -d   # PostgreSQL 16 on localhost:5432
+
+cd backend
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+- API health check: http://localhost:8000/api/health/
+- Django admin: http://localhost:8000/admin/ (the path is set by `DJANGO_ADMIN_PATH`)
+- Lint and format: `ruff check . && ruff format --check .`
+- Production settings check: `DJANGO_SETTINGS_MODULE=config.settings.prod python manage.py check --deploy`
+
+Frontend setup will be added in task 5.
 
 ## How Kiro was used
 
