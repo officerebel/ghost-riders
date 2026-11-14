@@ -148,7 +148,7 @@ Target: submit before **December 4, 2026**.
     - _Requirements: 8.5, 10.1_
   - [x] 15.2 Add systemd timers for `notify_ended_sessions`, `purge_deleted_accounts` and the nightly `pg_dump` to a Storage Box
     - _Requirements: 6.6, 8.3_
-  - [ ] 15.3 Write `.gitlab-ci.yml` with lint, tests, `pip-audit`, `npm audit`, image build and a manual SSH deploy job (merged through a merge request)
+  - [x] 15.3 Write `.gitlab-ci.yml` with lint, tests, `pip-audit`, `npm audit`, image build and a manual SSH deploy job (merged through a merge request)
   - [ ] 15.4 Set up the server: SSH keys only, Hetzner firewall (22, 80, 443), automatic security updates, DNS for `snowrebels.com`, `.env` on the server
     - _Requirements: 8.1, 10.1_
   - [ ] 15.5 Run the manual smoke checklist against the live URL
