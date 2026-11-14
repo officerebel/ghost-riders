@@ -1,0 +1,47 @@
+/*
+ * "Night session" design tokens (Requirement 9).
+ * Contrast checked against WCAG 2.1 AA (ratios against --color-bg / --color-surface):
+ *   text 17.5 / 15.6, muted 9.1 / 8.2, ice 11.4 / 10.3, orange 9.0 / 8.1,
+ *   danger 8.3 / 7.5, success 11.2 (surface), button text on orange 9.0,
+ *   input border 4.5 / 4.0 (3:1 needed for controls).
+ */
+:root {
+  color-scheme: dark;
+
+  --color-bg: #0b1020;
+  --color-surface: #141b2f;
+  --color-surface-2: #1c2540;
+  --color-text: #f3f6fb;
+  --color-muted: #a9b4cc;
+  --color-ice: #7dd3fc;
+  --color-orange: #ff9a3c;
+  --color-on-orange: #0b1020;
+  --color-danger: #ff8a8a;
+  --color-success: #6ee7b7;
+  --color-border: #6b7aa3;
+  --color-border-subtle: #2a3556;
+
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: clamp(2rem, 7vw, 3rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+
+  --radius: 12px;
+  --radius-pill: 999px;
+  --tap-size: 44px;
+  --content-width: 40rem;
+
+  --shadow-glow: 0 0 24px rgb(125 211 252 / 18%);
+}
