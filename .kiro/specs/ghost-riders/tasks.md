@@ -74,14 +74,14 @@ Target: submit before **December 4, 2026**.
   - [ ]* 7.4 Write tests for the date window, the 30-minute rule, the overlap 409 and that the timeline leaks no identities
     - _Requirements: 4.2–4.4, 4.7_
 
-- [ ] 8. Build matching
-  - [ ] 8.1 Write the pure `overlap()` and `score_match()` functions with `MATCH_WEIGHTS` in settings, returning a score and plain-language reasons
+- [x] 8. Build matching
+  - [x] 8.1 Write the pure `overlap()` and `score_match()` functions with `MATCH_WEIGHTS` in settings, returning a score and plain-language reasons
     - _Requirements: 5.3, 5.4_
-  - [ ]* 8.2 Write Hypothesis property tests: score always 0–100, symmetric and deterministic
+  - [x]* 8.2 Write Hypothesis property tests: score always 0–100, symmetric and deterministic
     - _Requirements: 5.3_
-  - [ ] 8.3 Write the candidate query (same venue, 30+ minutes overlap, not ended, no blocks either way, not hidden or deleted) and the `checkins/{id}/matches` endpoint sorted by score then overlap
+  - [x] 8.3 Write the candidate query (same venue, 30+ minutes overlap, not ended, no blocks either way, not hidden or deleted) and the `checkins/{id}/matches` endpoint sorted by score then overlap
     - _Requirements: 5.1, 5.2, 5.5_
-  - [ ] 8.4 Create the `Notification` model and endpoints; create grouped `new_match` notifications when a check-in is created
+  - [x] 8.4 Create the `Notification` model and endpoints; create grouped `new_match` notifications when a check-in is created
     - _Requirements: 5.6_
 
 - [ ] 9. Build ride requests and crews
