@@ -81,7 +81,7 @@ The project is a Kiroween 2026 entry (Costume Contest category, plus the Best St
 4. IF a new check-in overlaps another check-in by the same rider THEN the system SHALL reject it.
 5. The system SHALL let a rider edit or cancel their own upcoming check-ins.
 6. WHEN a check-in's end time has passed THEN the system SHALL stop showing it in matches.
-7. The system SHALL show each venue's upcoming check-ins as a count per time block, such as "4 riders tonight 19:00–21:00", including to logged-out visitors, without showing who they are.
+7. The system SHALL show each venue's upcoming check-ins as a count per time block, such as "4 riders today 14:00–16:00", including to logged-out visitors, without showing who they are.
 
 ### Requirement 5: Matching
 
@@ -134,14 +134,14 @@ The project is a Kiroween 2026 entry (Costume Contest category, plus the Best St
 5. The system SHALL NOT use third-party tracking or advertising cookies.
 6. The system SHALL NOT log passwords, reset tokens or contact links.
 
-### Requirement 9: "Night session" interface (Costume Contest)
+### Requirement 9: "Day session" interface (Costume Contest)
 
-**User story:** As a rider, I want an app that looks and feels like a night park session, so that using it is fun and memorable.
+**User story:** As a rider, I want an app that looks and feels like a day park session, so that using it is fun and memorable.
 
 #### Acceptance criteria
 
-1. The system SHALL use a dark "night session" theme with a ghost motif: riders without a crew appear as faded "ghosts", and riders in a crew appear solid.
-2. The system SHALL show each venue's evening as a visual timeline of check-ins.
+1. The system SHALL use a light "day session" theme with a ghost motif: riders without a crew appear as faded "ghosts", and riders in a crew appear solid.
+2. The system SHALL show each venue's day as a visual timeline of check-ins.
 3. The system SHALL be mobile-first and usable at widths from 360 px.
 4. The system SHALL meet WCAG 2.1 AA colour contrast for text and controls.
 5. WHEN the operating system's "reduce motion" setting is on THEN the system SHALL turn off non-essential animations.

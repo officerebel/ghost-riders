@@ -29,7 +29,7 @@ const auth = useAuthStore()
         to="/home"
         class="btn btn-primary"
       >
-        Go to your night
+        Go to your day
       </RouterLink>
     </section>
 

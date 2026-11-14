@@ -25,7 +25,7 @@ async function logout(): Promise<void> {
     <nav aria-label="Main">
       <template v-if="auth.isLoggedIn">
         <RouterLink to="/home">
-          Night
+          Day
         </RouterLink>
         <RouterLink to="/profile">
           Profile

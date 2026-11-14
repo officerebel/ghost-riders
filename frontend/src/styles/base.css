@@ -12,7 +12,7 @@ body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(ellipse at 50% -10%, #1a2550 0%, transparent 60%),
+    radial-gradient(ellipse at 50% -10%, #dbeafe 0%, transparent 60%),
     var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);

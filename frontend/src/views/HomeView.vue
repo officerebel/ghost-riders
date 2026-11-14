@@ -11,7 +11,7 @@ const auth = useAuthStore()
     <div class="card empty">
       <GhostLogo class="ghost" />
       <p>
-        Your profile is ready. Checking in and finding riders for tonight arrive in the next
+        Your profile is ready. Checking in and finding riders for today arrive in the next
         update.
       </p>
       <RouterLink

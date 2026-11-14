@@ -69,7 +69,7 @@ export const router = createRouter({
       path: '/home',
       name: 'home',
       component: () => import('@/views/HomeView.vue'),
-      meta: { title: 'Your night', requiresAuth: true, requiresCompleteProfile: true },
+      meta: { title: 'Your day', requiresAuth: true, requiresCompleteProfile: true },
     },
     {
       path: '/profile',

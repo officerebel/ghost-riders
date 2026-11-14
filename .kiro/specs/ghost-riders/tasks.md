@@ -53,7 +53,7 @@ Target: submit before **December 4, 2026**.
 - [x] 5. Set up the Vue frontend
   - [x] 5.1 Create the Vue 3 + Vite + TypeScript app with Vue Router and Pinia; set up the Vite dev proxy to Django
   - [x] 5.2 Build the typed API client with the CSRF header, the shared error format and redirect to login on 401
-  - [x] 5.3 Add the design tokens (night colours, type scale, spacing) and the base layout with footer and disclaimer, checking contrast against WCAG AA
+  - [x] 5.3 Add the design tokens (day colours, type scale, spacing) and the base layout with footer and disclaimer, checking contrast against WCAG AA
     - _Requirements: 9.3, 9.4, 9.6_
   - [x] 5.4 Build the sign-up, log-in and reset-password pages, including the 18+ and terms checkboxes and the privacy notice page
     - _Requirements: 1.1–1.3, 1.6, 8.4_
@@ -62,7 +62,7 @@ Target: submit before **December 4, 2026**.
 
 - [x] 6. Checkpoint: a new rider can sign up, finish onboarding and edit their profile locally
 
-## Week 2: Check-ins, matching, ride requests and the night theme
+## Week 2: Check-ins, matching, ride requests and the day theme
 
 - [x] 7. Build check-ins
   - [x] 7.1 Create the `CheckIn` model with the 30-minute check constraint and the exclusion constraint against overlapping active check-ins
@@ -106,14 +106,14 @@ Target: submit before **December 4, 2026**.
   - [ ]* 10.4 Write tests for the auto-hide rule and block effects on matching
     - _Requirements: 7.1, 7.3_
 
-- [ ] 11. Build the night-session interface
+- [ ] 11. Build the day-session interface
   - [ ] 11.1 Build the `GhostAvatar` component: faded floating ghost without a crew, solid on a snowboard with a crew, static when reduced motion is on
     - _Requirements: 9.1, 9.5_
-  - [ ] 11.2 Build the `NightTimeline` component (10:00–23:00, lift lights, ghosts at check-in times) in public and logged-in versions
+  - [ ] 11.2 Build the `DayTimeline` component (10:00–23:00, lift lights, ghosts at check-in times) in public and logged-in versions
     - _Requirements: 4.7, 9.2_
-  - [ ] 11.3 Build the landing page with tonight's timeline for each venue and the pitch
+  - [ ] 11.3 Build the landing page with today's timeline for each venue and the pitch
     - _Requirements: 4.7, 9.2_
-  - [ ] 11.4 Build the night view (home) and the check-in create/edit page
+  - [ ] 11.4 Build the day view (home) and the check-in create/edit page
     - _Requirements: 4.1–4.5_
   - [ ] 11.5 Build the check-in detail page with match cards, reasons and the "Ride together?" button, plus the safety tips modal before the first request
     - _Requirements: 5.4, 5.5, 6.1, 7.5_
@@ -160,6 +160,6 @@ Target: submit before **December 4, 2026**.
 - [ ] 17. Prepare the submission
   - [ ] 17.1 Finish the README: setup, stack, architecture and a "How Kiro was used" section (specs, steering, hooks)
     - _Requirements: 10.4_
-  - [ ] 17.2 Record the demo video (under 3 minutes): problem, live demo of the night view and crew flow, real rider numbers, Kiro usage
+  - [ ] 17.2 Record the demo video (under 3 minutes): problem, live demo of the day view and crew flow, real rider numbers, Kiro usage
   - [ ] 17.3 Check the 2026 Devpost rules, make the GitLab project public with `.kiro/` included, and submit to Costume Contest and Best Startup Project before December 4
     - _Requirements: 10.3_
