@@ -11,7 +11,7 @@ Ghost Riders helps snowboarders who ride indoor snow venues alone find people to
 ## Context
 
 - Kiroween 2026 entry: Costume Contest category, plus the Best Startup Project prize. Deadline: December 4, 2026.
-- Built by a solo founder. Made by Luxerebels, hosted at `snowrebels.com`.
+- Built by a solo founder. Made by Luxerebels, hosted at `snowboardrebels.com`.
 - First venues: SnowWorld Zoetermeer and SnowWorld Landgraaf. The app is not affiliated with or endorsed by any venue, and must say so.
 
 ## Users

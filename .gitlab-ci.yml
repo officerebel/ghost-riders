@@ -1,17 +1,23 @@
-# Ghost Riders pipeline (task 15.3): lint, tests, audits, image build, manual deploy.
+# Ghost Riders pipeline (task 15.3): lint, tests, audits, image build, deploy to staging.
 #
-# Protected, masked CI/CD variables needed for the deploy job (Settings > CI/CD):
-#   DEPLOY_SSH_KEY    private key of the deploy user on the server (type: File)
-#   DEPLOY_HOST       server hostname, e.g. snowrebels.com
-#   DEPLOY_USER       deploy user on the server
-#   DEPLOY_KNOWN_HOSTS  output of `ssh-keyscan <host>`, so the host key is pinned
-
+# Lint, test and audit jobs run on GitLab shared runners. Building and deploying run on
+# the officerebels Hetzner runner (tag hetzner-runner, 178.105.202.169), which has Docker
+# and an SSH key that the deploy user on the staging server accepts.
+#
+# Every push to main deploys to the staging server (65.21.53.225), where the host's nginx
+# serves snowboardrebels.com. No secret CI/CD variables are needed: registry access uses
+# the job token, and the app's secrets live only in /opt/ghost-riders/.env on the server.
 stages: [lint, test, audit, build, deploy]
 
 variables:
   PIP_DISABLE_PIP_VERSION_CHECK: "1"
   WEB_IMAGE: $CI_REGISTRY_IMAGE/web
   CADDY_IMAGE: $CI_REGISTRY_IMAGE/caddy
+  SITE_DOMAIN: snowboardrebels.com
+  DEPLOY_HOST: 65.21.53.225
+  DEPLOY_USER: deploy
+  DEPLOY_DIR: /opt/ghost-riders
+  CADDY_PORT: "9030"
 
 .backend:
   image: python:3.12-slim
@@ -55,14 +61,15 @@ backend-test:
     - python manage.py makemigrations --check --dry-run
     - pytest -q -p no:cacheprovider
     - >-
-      DJANGO_SETTINGS_MODULE=config.settings.prod SITE_DOMAIN=snowrebels.com
+      DJANGO_SETTINGS_MODULE=config.settings.prod
       DJANGO_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(64))')"
       python manage.py check --deploy --fail-level WARNING
 
-frontend-build:
+frontend-test:
   extends: .frontend
   stage: test
   script:
+    - npm test
     - npm run build
 
 pip-audit:
@@ -80,46 +87,62 @@ npm-audit:
   script:
     - npm audit --omit=dev --audit-level=high
 
-.docker:
-  image: docker:27
-  services:
-    - docker:27-dind
-  before_script:
-    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+# Build and deploy run only on main, on the Hetzner runner's shell executor.
+.hetzner:
+  tags: [hetzner-runner]
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
 build-images:
-  extends: .docker
+  extends: .hetzner
   stage: build
   script:
-    - docker build -t "$WEB_IMAGE:$CI_COMMIT_SHA" -t "$WEB_IMAGE:latest" backend
-    - docker build -t "$CADDY_IMAGE:$CI_COMMIT_SHA" -t "$CADDY_IMAGE:latest" frontend
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - docker build --pull -t "$WEB_IMAGE:$CI_COMMIT_SHA" -t "$WEB_IMAGE:latest" backend
+    - docker build --pull -t "$CADDY_IMAGE:$CI_COMMIT_SHA" -t "$CADDY_IMAGE:latest" frontend
     - docker push --all-tags "$WEB_IMAGE"
     - docker push --all-tags "$CADDY_IMAGE"
 
-deploy:
+deploy-staging:
+  extends: .hetzner
   stage: deploy
-  image: alpine:3.22
   needs: [build-images]
-  rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-      when: manual
+  resource_group: staging
   environment:
-    name: production
-    url: https://snowrebels.com
-  before_script:
-    - apk add --no-cache openssh-client
-    - mkdir -p ~/.ssh && chmod 700 ~/.ssh
-    - printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
-    - chmod 600 "$DEPLOY_SSH_KEY"
+    name: staging
+    url: https://snowboardrebels.com
+  variables:
+    # accept-new pins the host key on first use and refuses a changed one.
+    SSH_OPTS: -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15
   script:
-    # Updates the tag in the server's .env, then pulls and restarts. Migrations run
-    # when the web container starts.
     - >-
-      ssh -i "$DEPLOY_SSH_KEY" -o BatchMode=yes "$DEPLOY_USER@$DEPLOY_HOST"
-      "cd /opt/ghost-riders/deploy
+      ssh $SSH_OPTS "$DEPLOY_USER@$DEPLOY_HOST"
+      "test -f $DEPLOY_DIR/.env || { echo 'Missing $DEPLOY_DIR/.env, see deploy/README.md'; exit 1; };
+      mkdir -p $DEPLOY_DIR/deploy"
+    - scp $SSH_OPTS deploy/docker-compose.yml deploy/Caddyfile "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_DIR/deploy/"
+    # Registry login with the short-lived job token, read from stdin and kept in a Docker
+    # config of its own, so the other projects' registry logins on the server stay as they are.
+    - >-
+      echo "$CI_REGISTRY_PASSWORD" | ssh $SSH_OPTS "$DEPLOY_USER@$DEPLOY_HOST"
+      "DOCKER_CONFIG=$DEPLOY_DIR/.docker docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY"
+    # Sets the image tag, then pulls and restarts. Migrations and collectstatic run when
+    # the web container starts.
+    - >-
+      ssh $SSH_OPTS "$DEPLOY_USER@$DEPLOY_HOST"
+      "cd $DEPLOY_DIR/deploy
       && sed -i 's/^IMAGE_TAG=.*/IMAGE_TAG=$CI_COMMIT_SHA/' ../.env
+      && export DOCKER_CONFIG=$DEPLOY_DIR/.docker
       && docker compose --env-file ../.env pull
       && docker compose --env-file ../.env up -d --remove-orphans
-      && docker image prune -f"
+      && docker logout $CI_REGISTRY"
+    # Waits for Django to answer through Caddy, then removes old Ghost Riders images.
+    - >-
+      ssh $SSH_OPTS "$DEPLOY_USER@$DEPLOY_HOST"
+      "for i in \$(seq 1 30); do
+      curl -fsS -H 'Host: $SITE_DOMAIN' http://127.0.0.1:$CADDY_PORT/api/health/ && exit 0;
+      sleep 3; done;
+      cd $DEPLOY_DIR/deploy && docker compose --env-file ../.env logs --tail 50 web; exit 1"
+    - >-
+      ssh $SSH_OPTS "$DEPLOY_USER@$DEPLOY_HOST"
+      "docker images --format '{{.Repository}}:{{.Tag}}' | grep '^$CI_REGISTRY_IMAGE/'
+      | grep -v -e ':$CI_COMMIT_SHA\$' -e ':latest\$' | xargs -r docker rmi >/dev/null 2>&1 || true"

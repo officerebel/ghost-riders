@@ -8,7 +8,7 @@ inclusion: always
 
 - **Backend:** Python 3.12, Django 5, Django REST Framework, django-axes, PostgreSQL 16 (psycopg 3), Gunicorn.
 - **Frontend:** Vue 3 with the Composition API and `<script setup lang="ts">`, Vite, TypeScript, Vue Router, Pinia. No UI component library; styling uses plain CSS with design tokens in CSS custom properties.
-- **Hosting:** one Hetzner Cloud server in the EU, Docker Compose with Caddy, Django and PostgreSQL. Domain `snowrebels.com`.
+- **Hosting:** the shared officerebels staging server on Hetzner (65.21.53.225, EU) for now. Docker Compose with Caddy, Django and PostgreSQL behind the host's nginx, which terminates TLS. Domain `snowboardrebels.com`.
 - **Source control and CI:** GitLab (`officerebels/ghost-riders`), GitLab CI.
 
 ## Backend conventions

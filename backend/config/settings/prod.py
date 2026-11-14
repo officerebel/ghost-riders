@@ -1,4 +1,4 @@
-"""Production settings for snowrebels.com on Hetzner, behind Caddy."""
+"""Production settings for snowboardrebels.com on Hetzner, behind nginx and Caddy."""
 
 from .base import *  # noqa: F403
 from .base import env, env_list
@@ -10,7 +10,7 @@ ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", SITE_DOMAIN)
 FRONTEND_URL = f"https://{SITE_DOMAIN}"
 CSRF_TRUSTED_ORIGINS = [f"https://{host}" for host in ALLOWED_HOSTS]
 
-# Caddy terminates TLS and forwards the original scheme.
+# nginx terminates TLS; Caddy passes its X-Forwarded-Proto on to Gunicorn.
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SECURE_SSL_REDIRECT = True
 # Caddy talks to Gunicorn over plain HTTP on the internal network; skip the redirect for
