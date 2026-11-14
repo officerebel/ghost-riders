@@ -38,6 +38,9 @@ async function logout(): Promise<void> {
         <RouterLink to="/home">
           Day
         </RouterLink>
+        <RouterLink to="/requests">
+          Requests
+        </RouterLink>
         <RouterLink to="/profile">
           Profile
         </RouterLink>

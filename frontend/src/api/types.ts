@@ -142,16 +142,19 @@ export interface NotificationList {
   results: AppNotification[]
 }
 
-// --- Ride requests, crews, safety and account deletion -----------------------------------
-// ASSUMED CONTRACT: the backend for tasks 9, 10 and 13 isn't built yet. These shapes follow
-// the API table in design.md; check them against the serializers when those tasks land.
+// --- Ride requests and crews (task 9). Matches `sessions_app/serializers.py`. ------------
 
-export type RideRequestStatus = 'pending' | 'accepted' | 'declined' | 'cancelled'
+/** "not_this_time" is what the sender sees for a declined request (Requirement 6.3). */
+export type RideRequestStatus = 'pending' | 'accepted' | 'declined' | 'not_this_time' | 'cancelled'
 
+/** Another rider's public facts. Never an email address or contact link. */
 export interface RiderSummary {
   id: number
   display_name: string
   is_demo: boolean
+  level: Level | null
+  styles: Style[]
+  age_band: AgeBand | ''
 }
 
 export interface RideRequest {
@@ -160,38 +163,37 @@ export interface RideRequest {
   direction: 'incoming' | 'outgoing'
   status: RideRequestStatus
   message: string
-  created_at: string
+  /** The logged-in rider's own check-in id, and the other rider's. */
+  my_checkin: number
+  other_checkin: number
   other_rider: RiderSummary
-  /** The logged-in rider's own check-in for this request. */
-  checkin: CheckIn
-  other_checkin_id: number
+  venue: string
+  date: string
   overlap_start: string
   overlap_end: string
+  created_at: string
+  responded_at: string | null
 }
 
 export interface RideRequestInput {
   sender_checkin: number
   receiver_checkin: number
-  message: string
+  message?: string
+  /** Required on the rider's first request: they saw the safety tips (Requirement 7.5). */
+  safety_tips_accepted?: boolean
 }
 
 /** The only shape besides the rider's own profile that carries a contact link. */
-export interface CrewMember {
-  rider_id: number
-  display_name: string
-  is_demo: boolean
-  level: Level
-  styles: Style[]
-  contact_link: string | null
+export interface CrewMember extends RiderSummary {
+  contact_link: string
+  checkin_id: number
   ride_request_id: number
-  /** Whether the logged-in rider already answered "did the session happen?". */
+  start_time: string
+  end_time: string
+  /** The shared time is over, so the "landed it?" step can be shown. */
+  session_ended: boolean
+  /** The logged-in rider already answered "did the session happen?". */
   feedback_given: boolean
-}
-
-export interface BlockEntry {
-  id: number
-  blocked: RiderSummary
-  created_at: string
 }
 
 export type ReportReason = 'harassment' | 'fake_profile' | 'under_18' | 'unsafe' | 'other'

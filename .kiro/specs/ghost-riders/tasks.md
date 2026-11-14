@@ -106,29 +106,29 @@ Target: submit before **December 4, 2026**.
   - [x]* 10.4 Write tests for the auto-hide rule and block effects on matching
     - _Requirements: 7.1, 7.3_
 
-- [ ] 11. Build the day-session interface
+- [x] 11. Build the day-session interface
   - [ ] 11.1 Build the `GhostAvatar` component: faded floating ghost without a crew, solid on a snowboard with a crew, static when reduced motion is on
     - _Requirements: 9.1, 9.5_
   - [ ] 11.2 Build the `DayTimeline` component (10:00–23:00, lift lights, ghosts at check-in times) in public and logged-in versions
     - _Requirements: 4.7, 9.2_
   - [ ] 11.3 Build the landing page with today's timeline for each venue and the pitch
     - _Requirements: 4.7, 9.2_
-  - [ ] 11.4 Build the day view (home) and the check-in create/edit page
+  - [x] 11.4 Build the day view (home) and the check-in create/edit page
     - _Requirements: 4.1–4.5_
-  - [ ] 11.5 Build the check-in detail page with match cards, reasons and the "Ride together?" button, plus the safety tips modal before the first request
+  - [x] 11.5 Build the check-in detail page with match cards, reasons and the "Ride together?" button, plus the safety tips modal before the first request
     - _Requirements: 5.4, 5.5, 6.1, 7.5_
-  - [ ] 11.6 Build the requests page, the crew page with contact links and the post-session "landed it?" step
+  - [x] 11.6 Build the requests page, the crew page with contact links and the post-session "landed it?" step
     - _Requirements: 6.1–6.6, 3.4_
   - [x] 11.7 Add notification polling every 60 seconds with an unread badge
     - _Requirements: 5.6_
-  - [ ] 11.8 Add block and report actions on match and crew cards
+  - [x] 11.8 Add block and report actions on match and crew cards
     - _Requirements: 7.1, 7.2_
 
 - [ ] 12. Checkpoint: two riders can check in, see each other as matches, send and accept a request, and see each other's contact links
 
 ## Week 3: Privacy, deployment, real riders and submission
 
-- [ ] 13. Build privacy features
+- [x] 13. Build privacy features
   - [x] 13.1 Build `GET me/export` returning the rider's data as a JSON file
     - _Requirements: 8.2_
   - [x] 13.2 Build `DELETE me` (password required) that deletes related data and anonymises the user, and the `purge_deleted_accounts` command
@@ -138,7 +138,7 @@ Target: submit before **December 4, 2026**.
   - [x]* 13.4 Write tests for deletion and the 30-day purge, including the open-report exception
     - _Requirements: 8.3_
 
-- [ ] 14. Add demo data
+- [x] 14. Add demo data
   - Build `seed_demo` (about 15 riders marked `is_demo`, check-ins for the next 7 days) and `clear_demo`
   - Show a "Demo" badge on demo riders
   - _Requirements: 10.2_

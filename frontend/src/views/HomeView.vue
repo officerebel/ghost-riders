@@ -171,7 +171,9 @@ onMounted(load)
           :entries="day.entries"
         >
           <template #actions="{ checkIn }">
-            <!-- Task 11.5 adds a "Matches" link here once the check-in detail route exists. -->
+            <RouterLink :to="`/checkins/${checkIn.id}`">
+              Matches<span class="sr-only">, {{ timeLabel(checkIn) }}</span>
+            </RouterLink>
             <RouterLink :to="`/checkins/${checkIn.id}/edit`">
               Edit<span class="sr-only">, {{ timeLabel(checkIn) }}</span>
             </RouterLink>
