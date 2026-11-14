@@ -64,12 +64,12 @@ Target: submit before **December 4, 2026**.
 
 ## Week 2: Check-ins, matching, ride requests and the night theme
 
-- [ ] 7. Build check-ins
-  - [ ] 7.1 Create the `CheckIn` model with the 30-minute check constraint and the exclusion constraint against overlapping active check-ins
+- [x] 7. Build check-ins
+  - [x] 7.1 Create the `CheckIn` model with the 30-minute check constraint and the exclusion constraint against overlapping active check-ins
     - _Requirements: 4.1, 4.3, 4.4_
-  - [ ] 7.2 Build the check-in endpoints: create from venue + date + local times, edit, cancel; allow only today to 14 days ahead; require a complete profile; return 409 on overlap
+  - [x] 7.2 Build the check-in endpoints: create from venue + date + local times, edit, cancel; allow only today to 14 days ahead; require a complete profile; return 409 on overlap
     - _Requirements: 2.3, 4.1–4.6_
-  - [ ] 7.3 Build the public `venues/{slug}/timeline?date=` endpoint with counts per 1-hour block and no identities
+  - [x] 7.3 Build the public `venues/{slug}/timeline?date=` endpoint with counts per 1-hour block and no identities
     - _Requirements: 4.7_
   - [ ]* 7.4 Write tests for the date window, the 30-minute rule, the overlap 409 and that the timeline leaks no identities
     - _Requirements: 4.2–4.4, 4.7_
