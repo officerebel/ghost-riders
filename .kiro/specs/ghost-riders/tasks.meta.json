@@ -1,0 +1,485 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "11.1 Build the `GhostAvatar` component: faded floating ghost without a crew, solid on a snowboard with a crew, static when reduced motion is on": [
+      {
+        "executionId": "e553e94d-f908-4a39-ba3f-fb989c3b6d5e",
+        "chatSessionId": "sess_a4285e5e-3d99-47db-bdbc-49d234d12f88",
+        "timestamp": 1794646576765
+      },
+      {
+        "executionId": "1e0b5639-7c94-49b4-949e-806c98f73c36",
+        "chatSessionId": "sess_a4285e5e-3d99-47db-bdbc-49d234d12f88",
+        "timestamp": 1794647425505
+      }
+    ],
+    "11.2 Build the `DayTimeline` component (10:00–23:00, lift lights, ghosts at check-in times) in public and logged-in versions": [
+      {
+        "executionId": "9791c964-8230-416d-adc6-ba7c89b5d1e9",
+        "chatSessionId": "sess_a4285e5e-3d99-47db-bdbc-49d234d12f88",
+        "timestamp": 1794647459918
+      },
+      {
+        "executionId": "df01eb0b-d954-4ee7-ac96-bb011a0e5863",
+        "chatSessionId": "sess_a4285e5e-3d99-47db-bdbc-49d234d12f88",
+        "timestamp": 1794647498319
+      },
+      {
+        "executionId": "df01eb0b-d954-4ee7-ac96-bb011a0e5863",
+        "chatSessionId": "sess_a4285e5e-3d99-47db-bdbc-49d234d12f88",
+        "timestamp": 1794647991085
+      }
+    ],
+    "11.3 Build the landing page with today's timeline for each venue and the pitch": [
+      {
+        "executionId": "df01eb0b-d954-4ee7-ac96-bb011a0e5863",
+        "chatSessionId": "sess_a4285e5e-3d99-47db-bdbc-49d234d12f88",
+        "timestamp": 1794647998052
+      },
+      {
+        "executionId": "854466e1-9a6a-46cc-9994-3705fa331a14",
+        "chatSessionId": "sess_a4285e5e-3d99-47db-bdbc-49d234d12f88",
+        "timestamp": 1794648402562
+      }
+    ],
+    "11.4 Build the day view (home) and the check-in create/edit page": [
+      {
+        "executionId": "a222916e-8f75-45bc-ac60-5b88df2b3b8c",
+        "chatSessionId": "sess_d7bdb1d5-1f9f-4921-b3ec-0e2cead6563c",
+        "timestamp": 1794661137720
+      },
+      {
+        "executionId": "ed64fff5-45d1-4dad-8f86-a2f9167842bf",
+        "chatSessionId": "sess_2c1c472c-ceb8-49ea-8aa4-2303ef65ddaa",
+        "timestamp": 1794662037903
+      },
+      {
+        "executionId": "ed64fff5-45d1-4dad-8f86-a2f9167842bf",
+        "chatSessionId": "sess_2c1c472c-ceb8-49ea-8aa4-2303ef65ddaa",
+        "timestamp": 1794662044160
+      },
+      {
+        "executionId": "c512926f-c901-40ed-b79d-574861ca78ba",
+        "chatSessionId": "sess_d064bac9-578e-4f17-9518-e01aeb4fb3f4",
+        "timestamp": 1794662427285
+      },
+      {
+        "executionId": "c38a4553-6ce1-43b8-b618-d9fc2fffa8a1",
+        "chatSessionId": "sess_a47b2ffa-83ef-4526-9ff4-012d69c97cae",
+        "timestamp": 1794663080276
+      },
+      {
+        "executionId": "c38a4553-6ce1-43b8-b618-d9fc2fffa8a1",
+        "chatSessionId": "sess_a47b2ffa-83ef-4526-9ff4-012d69c97cae",
+        "timestamp": 1794663088570
+      },
+      {
+        "executionId": "070d4aa0-1854-442c-88d1-45f610f72130",
+        "chatSessionId": "sess_049a8bfd-4d62-4c5d-8924-0cbcbdec870d",
+        "timestamp": 1794663385096
+      },
+      {
+        "executionId": "070d4aa0-1854-442c-88d1-45f610f72130",
+        "chatSessionId": "sess_049a8bfd-4d62-4c5d-8924-0cbcbdec870d",
+        "timestamp": 1794663392675
+      },
+      {
+        "executionId": "85b652fe-97bb-42c0-89b5-2b199787ea7f",
+        "chatSessionId": "sess_c20b67e5-58d7-48b8-806e-24f609f2e456",
+        "timestamp": 1794668309469
+      },
+      {
+        "executionId": "85b652fe-97bb-42c0-89b5-2b199787ea7f",
+        "chatSessionId": "sess_c20b67e5-58d7-48b8-806e-24f609f2e456",
+        "timestamp": 1794668330198
+      }
+    ],
+    "11.5 Build the check-in detail page with match cards, reasons and the \"Ride together?\" button, plus the safety tips modal before the first request": [
+      {
+        "executionId": "875dde7c-1bcd-4aaa-a85b-c16fb589535d",
+        "chatSessionId": "sess_7253a81a-4bb2-455c-8409-ad3fe0dd36e6",
+        "timestamp": 1794652623997
+      },
+      {
+        "executionId": "5fa1c0ec-13b8-42ca-8d21-bb5bf1c33bc2",
+        "chatSessionId": "sess_04f2b68c-9215-4cd5-bfb2-b1870bfbb41c",
+        "timestamp": 1794659420659
+      },
+      {
+        "executionId": "4bb77d48-3d79-4e39-a15a-d1d248396456",
+        "chatSessionId": "sess_a3c265c9-2399-46e7-a1ba-b8d369f80e54",
+        "timestamp": 1794660146856
+      },
+      {
+        "executionId": "ed64fff5-45d1-4dad-8f86-a2f9167842bf",
+        "chatSessionId": "sess_2c1c472c-ceb8-49ea-8aa4-2303ef65ddaa",
+        "timestamp": 1794662037974
+      },
+      {
+        "executionId": "1f1f4868-ed36-48ff-813d-01abb99c421a",
+        "chatSessionId": "sess_c25c927e-941c-46f8-90ea-d83fce439ebe",
+        "timestamp": 1794662854328
+      },
+      {
+        "executionId": "c38a4553-6ce1-43b8-b618-d9fc2fffa8a1",
+        "chatSessionId": "sess_a47b2ffa-83ef-4526-9ff4-012d69c97cae",
+        "timestamp": 1794663080333
+      },
+      {
+        "executionId": "070d4aa0-1854-442c-88d1-45f610f72130",
+        "chatSessionId": "sess_049a8bfd-4d62-4c5d-8924-0cbcbdec870d",
+        "timestamp": 1794663385131
+      }
+    ],
+    "11.6 Build the requests page, the crew page with contact links and the post-session \"landed it?\" step": [
+      {
+        "executionId": "eaab250e-fc56-41c7-9d03-1668172cd1ab",
+        "chatSessionId": "sess_2461e2cd-2e6b-4921-87c5-9f7f0adff17a",
+        "timestamp": 1794653039829
+      },
+      {
+        "executionId": "ff83e74d-e9ea-4887-8031-f95faa38e41d",
+        "chatSessionId": "sess_51bd2265-965b-47a5-a717-8b14b967b409",
+        "timestamp": 1794659641377
+      },
+      {
+        "executionId": "4bb77d48-3d79-4e39-a15a-d1d248396456",
+        "chatSessionId": "sess_a3c265c9-2399-46e7-a1ba-b8d369f80e54",
+        "timestamp": 1794660146881
+      },
+      {
+        "executionId": "ed64fff5-45d1-4dad-8f86-a2f9167842bf",
+        "chatSessionId": "sess_2c1c472c-ceb8-49ea-8aa4-2303ef65ddaa",
+        "timestamp": 1794662038005
+      },
+      {
+        "executionId": "c38a4553-6ce1-43b8-b618-d9fc2fffa8a1",
+        "chatSessionId": "sess_a47b2ffa-83ef-4526-9ff4-012d69c97cae",
+        "timestamp": 1794663080369
+      },
+      {
+        "executionId": "070d4aa0-1854-442c-88d1-45f610f72130",
+        "chatSessionId": "sess_049a8bfd-4d62-4c5d-8924-0cbcbdec870d",
+        "timestamp": 1794663385152
+      }
+    ],
+    "11.7 Add notification polling every 60 seconds with an unread badge": [
+      {
+        "executionId": "d3d0bc88-22c7-4235-94ee-0f770a2ae51b",
+        "chatSessionId": "sess_3d207656-5e75-4f88-86e0-5a0d5f461fad",
+        "timestamp": 1794653682722
+      },
+      {
+        "executionId": "4bb77d48-3d79-4e39-a15a-d1d248396456",
+        "chatSessionId": "sess_a3c265c9-2399-46e7-a1ba-b8d369f80e54",
+        "timestamp": 1794660146907
+      },
+      {
+        "executionId": "f6968604-5f01-4616-8887-f0925c6c87cc",
+        "chatSessionId": "sess_40387fe2-cf5b-4acb-b044-c788e833cf0d",
+        "timestamp": 1794661401770
+      },
+      {
+        "executionId": "ed64fff5-45d1-4dad-8f86-a2f9167842bf",
+        "chatSessionId": "sess_2c1c472c-ceb8-49ea-8aa4-2303ef65ddaa",
+        "timestamp": 1794662038034
+      },
+      {
+        "executionId": "c38a4553-6ce1-43b8-b618-d9fc2fffa8a1",
+        "chatSessionId": "sess_a47b2ffa-83ef-4526-9ff4-012d69c97cae",
+        "timestamp": 1794663080392
+      },
+      {
+        "executionId": "070d4aa0-1854-442c-88d1-45f610f72130",
+        "chatSessionId": "sess_049a8bfd-4d62-4c5d-8924-0cbcbdec870d",
+        "timestamp": 1794663385177
+      }
+    ],
+    "11.8 Add block and report actions on match and crew cards": [
+      {
+        "executionId": "4bb77d48-3d79-4e39-a15a-d1d248396456",
+        "chatSessionId": "sess_a3c265c9-2399-46e7-a1ba-b8d369f80e54",
+        "timestamp": 1794660146930
+      },
+      {
+        "executionId": "ed64fff5-45d1-4dad-8f86-a2f9167842bf",
+        "chatSessionId": "sess_2c1c472c-ceb8-49ea-8aa4-2303ef65ddaa",
+        "timestamp": 1794662038066
+      },
+      {
+        "executionId": "c38a4553-6ce1-43b8-b618-d9fc2fffa8a1",
+        "chatSessionId": "sess_a47b2ffa-83ef-4526-9ff4-012d69c97cae",
+        "timestamp": 1794663080417
+      },
+      {
+        "executionId": "070d4aa0-1854-442c-88d1-45f610f72130",
+        "chatSessionId": "sess_049a8bfd-4d62-4c5d-8924-0cbcbdec870d",
+        "timestamp": 1794663385207
+      }
+    ],
+    "12. Checkpoint: two riders can check in, see each other as matches, send and accept a request, and see each other's contact links": [
+      {
+        "executionId": "4bb77d48-3d79-4e39-a15a-d1d248396456",
+        "chatSessionId": "sess_a3c265c9-2399-46e7-a1ba-b8d369f80e54",
+        "timestamp": 1794660146955
+      },
+      {
+        "executionId": "ed64fff5-45d1-4dad-8f86-a2f9167842bf",
+        "chatSessionId": "sess_2c1c472c-ceb8-49ea-8aa4-2303ef65ddaa",
+        "timestamp": 1794662038090
+      },
+      {
+        "executionId": "c38a4553-6ce1-43b8-b618-d9fc2fffa8a1",
+        "chatSessionId": "sess_a47b2ffa-83ef-4526-9ff4-012d69c97cae",
+        "timestamp": 1794663080442
+      },
+      {
+        "executionId": "070d4aa0-1854-442c-88d1-45f610f72130",
+        "chatSessionId": "sess_049a8bfd-4d62-4c5d-8924-0cbcbdec870d",
+        "timestamp": 1794663385225
+      }
+    ],
+    "13.3 Build the settings page with blocked riders, export, delete account and the privacy notice": [
+      {
+        "executionId": "4bb77d48-3d79-4e39-a15a-d1d248396456",
+        "chatSessionId": "sess_a3c265c9-2399-46e7-a1ba-b8d369f80e54",
+        "timestamp": 1794660146978
+      },
+      {
+        "executionId": "ed64fff5-45d1-4dad-8f86-a2f9167842bf",
+        "chatSessionId": "sess_2c1c472c-ceb8-49ea-8aa4-2303ef65ddaa",
+        "timestamp": 1794662038114
+      },
+      {
+        "executionId": "c38a4553-6ce1-43b8-b618-d9fc2fffa8a1",
+        "chatSessionId": "sess_a47b2ffa-83ef-4526-9ff4-012d69c97cae",
+        "timestamp": 1794663080471
+      },
+      {
+        "executionId": "070d4aa0-1854-442c-88d1-45f610f72130",
+        "chatSessionId": "sess_049a8bfd-4d62-4c5d-8924-0cbcbdec870d",
+        "timestamp": 1794663385244
+      }
+    ],
+    "14. Add demo data": [
+      {
+        "executionId": "4bb77d48-3d79-4e39-a15a-d1d248396456",
+        "chatSessionId": "sess_a3c265c9-2399-46e7-a1ba-b8d369f80e54",
+        "timestamp": 1794660147034
+      },
+      {
+        "executionId": "ed64fff5-45d1-4dad-8f86-a2f9167842bf",
+        "chatSessionId": "sess_2c1c472c-ceb8-49ea-8aa4-2303ef65ddaa",
+        "timestamp": 1794662038139
+      },
+      {
+        "executionId": "c38a4553-6ce1-43b8-b618-d9fc2fffa8a1",
+        "chatSessionId": "sess_a47b2ffa-83ef-4526-9ff4-012d69c97cae",
+        "timestamp": 1794663080515
+      },
+      {
+        "executionId": "070d4aa0-1854-442c-88d1-45f610f72130",
+        "chatSessionId": "sess_049a8bfd-4d62-4c5d-8924-0cbcbdec870d",
+        "timestamp": 1794663385268
+      }
+    ],
+    "15.1 Write the production Dockerfiles, `deploy/docker-compose.yml` and the `Caddyfile` with security headers and a CSP that blocks third-party scripts": [
+      {
+        "executionId": "4bb77d48-3d79-4e39-a15a-d1d248396456",
+        "chatSessionId": "sess_a3c265c9-2399-46e7-a1ba-b8d369f80e54",
+        "timestamp": 1794660147061
+      },
+      {
+        "executionId": "ed64fff5-45d1-4dad-8f86-a2f9167842bf",
+        "chatSessionId": "sess_2c1c472c-ceb8-49ea-8aa4-2303ef65ddaa",
+        "timestamp": 1794662038164
+      },
+      {
+        "executionId": "c38a4553-6ce1-43b8-b618-d9fc2fffa8a1",
+        "chatSessionId": "sess_a47b2ffa-83ef-4526-9ff4-012d69c97cae",
+        "timestamp": 1794663080536
+      },
+      {
+        "executionId": "070d4aa0-1854-442c-88d1-45f610f72130",
+        "chatSessionId": "sess_049a8bfd-4d62-4c5d-8924-0cbcbdec870d",
+        "timestamp": 1794663385291
+      }
+    ],
+    "15.2 Add systemd timers for `notify_ended_sessions`, `purge_deleted_accounts` and the nightly `pg_dump` to a Storage Box": [
+      {
+        "executionId": "4bb77d48-3d79-4e39-a15a-d1d248396456",
+        "chatSessionId": "sess_a3c265c9-2399-46e7-a1ba-b8d369f80e54",
+        "timestamp": 1794660147088
+      },
+      {
+        "executionId": "ed64fff5-45d1-4dad-8f86-a2f9167842bf",
+        "chatSessionId": "sess_2c1c472c-ceb8-49ea-8aa4-2303ef65ddaa",
+        "timestamp": 1794662038194
+      },
+      {
+        "executionId": "c38a4553-6ce1-43b8-b618-d9fc2fffa8a1",
+        "chatSessionId": "sess_a47b2ffa-83ef-4526-9ff4-012d69c97cae",
+        "timestamp": 1794663080558
+      },
+      {
+        "executionId": "070d4aa0-1854-442c-88d1-45f610f72130",
+        "chatSessionId": "sess_049a8bfd-4d62-4c5d-8924-0cbcbdec870d",
+        "timestamp": 1794663385310
+      }
+    ],
+    "15.3 Write `.gitlab-ci.yml` with lint, tests, `pip-audit`, `npm audit`, image build and a manual SSH deploy job (merged through a merge request)": [
+      {
+        "executionId": "4bb77d48-3d79-4e39-a15a-d1d248396456",
+        "chatSessionId": "sess_a3c265c9-2399-46e7-a1ba-b8d369f80e54",
+        "timestamp": 1794660147114
+      },
+      {
+        "executionId": "ed64fff5-45d1-4dad-8f86-a2f9167842bf",
+        "chatSessionId": "sess_2c1c472c-ceb8-49ea-8aa4-2303ef65ddaa",
+        "timestamp": 1794662038232
+      },
+      {
+        "executionId": "c38a4553-6ce1-43b8-b618-d9fc2fffa8a1",
+        "chatSessionId": "sess_a47b2ffa-83ef-4526-9ff4-012d69c97cae",
+        "timestamp": 1794663080585
+      },
+      {
+        "executionId": "070d4aa0-1854-442c-88d1-45f610f72130",
+        "chatSessionId": "sess_049a8bfd-4d62-4c5d-8924-0cbcbdec870d",
+        "timestamp": 1794663385331
+      }
+    ],
+    "15.4 Set up the server: SSH keys only, Hetzner firewall (22, 80, 443), automatic security updates, DNS for `snowrebels.com`, `.env` on the server": [
+      {
+        "executionId": "4bb77d48-3d79-4e39-a15a-d1d248396456",
+        "chatSessionId": "sess_a3c265c9-2399-46e7-a1ba-b8d369f80e54",
+        "timestamp": 1794660147138
+      },
+      {
+        "executionId": "ed64fff5-45d1-4dad-8f86-a2f9167842bf",
+        "chatSessionId": "sess_2c1c472c-ceb8-49ea-8aa4-2303ef65ddaa",
+        "timestamp": 1794662038259
+      },
+      {
+        "executionId": "c38a4553-6ce1-43b8-b618-d9fc2fffa8a1",
+        "chatSessionId": "sess_a47b2ffa-83ef-4526-9ff4-012d69c97cae",
+        "timestamp": 1794663080611
+      },
+      {
+        "executionId": "070d4aa0-1854-442c-88d1-45f610f72130",
+        "chatSessionId": "sess_049a8bfd-4d62-4c5d-8924-0cbcbdec870d",
+        "timestamp": 1794663385349
+      }
+    ],
+    "15.5 Run the manual smoke checklist against the live URL": [
+      {
+        "executionId": "4bb77d48-3d79-4e39-a15a-d1d248396456",
+        "chatSessionId": "sess_a3c265c9-2399-46e7-a1ba-b8d369f80e54",
+        "timestamp": 1794660147164
+      },
+      {
+        "executionId": "ed64fff5-45d1-4dad-8f86-a2f9167842bf",
+        "chatSessionId": "sess_2c1c472c-ceb8-49ea-8aa4-2303ef65ddaa",
+        "timestamp": 1794662038292
+      },
+      {
+        "executionId": "c38a4553-6ce1-43b8-b618-d9fc2fffa8a1",
+        "chatSessionId": "sess_a47b2ffa-83ef-4526-9ff4-012d69c97cae",
+        "timestamp": 1794663080641
+      },
+      {
+        "executionId": "070d4aa0-1854-442c-88d1-45f610f72130",
+        "chatSessionId": "sess_049a8bfd-4d62-4c5d-8924-0cbcbdec870d",
+        "timestamp": 1794663385368
+      }
+    ],
+    "16. Test with real riders": [
+      {
+        "executionId": "4bb77d48-3d79-4e39-a15a-d1d248396456",
+        "chatSessionId": "sess_a3c265c9-2399-46e7-a1ba-b8d369f80e54",
+        "timestamp": 1794660147190
+      },
+      {
+        "executionId": "ed64fff5-45d1-4dad-8f86-a2f9167842bf",
+        "chatSessionId": "sess_2c1c472c-ceb8-49ea-8aa4-2303ef65ddaa",
+        "timestamp": 1794662038327
+      },
+      {
+        "executionId": "c38a4553-6ce1-43b8-b618-d9fc2fffa8a1",
+        "chatSessionId": "sess_a47b2ffa-83ef-4526-9ff4-012d69c97cae",
+        "timestamp": 1794663080666
+      },
+      {
+        "executionId": "070d4aa0-1854-442c-88d1-45f610f72130",
+        "chatSessionId": "sess_049a8bfd-4d62-4c5d-8924-0cbcbdec870d",
+        "timestamp": 1794663385394
+      }
+    ],
+    "17.1 Finish the README: setup, stack, architecture and a \"How Kiro was used\" section (specs, steering, hooks)": [
+      {
+        "executionId": "4bb77d48-3d79-4e39-a15a-d1d248396456",
+        "chatSessionId": "sess_a3c265c9-2399-46e7-a1ba-b8d369f80e54",
+        "timestamp": 1794660147215
+      },
+      {
+        "executionId": "ed64fff5-45d1-4dad-8f86-a2f9167842bf",
+        "chatSessionId": "sess_2c1c472c-ceb8-49ea-8aa4-2303ef65ddaa",
+        "timestamp": 1794662038364
+      },
+      {
+        "executionId": "c38a4553-6ce1-43b8-b618-d9fc2fffa8a1",
+        "chatSessionId": "sess_a47b2ffa-83ef-4526-9ff4-012d69c97cae",
+        "timestamp": 1794663080688
+      },
+      {
+        "executionId": "070d4aa0-1854-442c-88d1-45f610f72130",
+        "chatSessionId": "sess_049a8bfd-4d62-4c5d-8924-0cbcbdec870d",
+        "timestamp": 1794663385425
+      }
+    ],
+    "17.2 Record the demo video (under 3 minutes): problem, live demo of the day view and crew flow, real rider numbers, Kiro usage": [
+      {
+        "executionId": "4bb77d48-3d79-4e39-a15a-d1d248396456",
+        "chatSessionId": "sess_a3c265c9-2399-46e7-a1ba-b8d369f80e54",
+        "timestamp": 1794660147240
+      },
+      {
+        "executionId": "ed64fff5-45d1-4dad-8f86-a2f9167842bf",
+        "chatSessionId": "sess_2c1c472c-ceb8-49ea-8aa4-2303ef65ddaa",
+        "timestamp": 1794662038397
+      },
+      {
+        "executionId": "c38a4553-6ce1-43b8-b618-d9fc2fffa8a1",
+        "chatSessionId": "sess_a47b2ffa-83ef-4526-9ff4-012d69c97cae",
+        "timestamp": 1794663080718
+      },
+      {
+        "executionId": "070d4aa0-1854-442c-88d1-45f610f72130",
+        "chatSessionId": "sess_049a8bfd-4d62-4c5d-8924-0cbcbdec870d",
+        "timestamp": 1794663385465
+      }
+    ],
+    "17.3 Check the 2026 Devpost rules, make the GitLab project public with `.kiro/` included, and submit to Costume Contest and Best Startup Project before December 4": [
+      {
+        "executionId": "4bb77d48-3d79-4e39-a15a-d1d248396456",
+        "chatSessionId": "sess_a3c265c9-2399-46e7-a1ba-b8d369f80e54",
+        "timestamp": 1794660147266
+      },
+      {
+        "executionId": "ed64fff5-45d1-4dad-8f86-a2f9167842bf",
+        "chatSessionId": "sess_2c1c472c-ceb8-49ea-8aa4-2303ef65ddaa",
+        "timestamp": 1794662038425
+      },
+      {
+        "executionId": "c38a4553-6ce1-43b8-b618-d9fc2fffa8a1",
+        "chatSessionId": "sess_a47b2ffa-83ef-4526-9ff4-012d69c97cae",
+        "timestamp": 1794663080742
+      },
+      {
+        "executionId": "070d4aa0-1854-442c-88d1-45f610f72130",
+        "chatSessionId": "sess_049a8bfd-4d62-4c5d-8924-0cbcbdec870d",
+        "timestamp": 1794663385490
+      }
+    ]
+  }
+}
