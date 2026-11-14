@@ -47,6 +47,9 @@ AUTH_USER_MODEL = "accounts.User"
 # Version of the privacy notice and terms riders accept at sign-up (Requirement 1.3).
 TERMS_VERSION = "2026-11-13"
 
+# Local hours covered by the public venue timeline: 08:00 to midnight.
+TIMELINE_HOURS = (8, 24)
+
 # Base URL of the Vue app, used in password reset links.
 FRONTEND_URL = env("FRONTEND_URL", "http://localhost:5173").rstrip("/")
 
