@@ -119,7 +119,7 @@ Target: submit before **December 4, 2026**.
     - _Requirements: 5.4, 5.5, 6.1, 7.5_
   - [ ] 11.6 Build the requests page, the crew page with contact links and the post-session "landed it?" step
     - _Requirements: 6.1–6.6, 3.4_
-  - [ ] 11.7 Add notification polling every 60 seconds with an unread badge
+  - [x] 11.7 Add notification polling every 60 seconds with an unread badge
     - _Requirements: 5.6_
   - [ ] 11.8 Add block and report actions on match and crew cards
     - _Requirements: 7.1, 7.2_
@@ -133,7 +133,7 @@ Target: submit before **December 4, 2026**.
     - _Requirements: 8.2_
   - [x] 13.2 Build `DELETE me` (password required) that deletes related data and anonymises the user, and the `purge_deleted_accounts` command
     - _Requirements: 8.3_
-  - [ ] 13.3 Build the settings page with blocked riders, export, delete account and the privacy notice
+  - [x] 13.3 Build the settings page with blocked riders, export, delete account and the privacy notice
     - _Requirements: 7.1, 8.2–8.4_
   - [x]* 13.4 Write tests for deletion and the 30-day purge, including the open-report exception
     - _Requirements: 8.3_
