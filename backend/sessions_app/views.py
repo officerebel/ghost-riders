@@ -10,7 +10,7 @@ from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
 from sessions_app import services
-from sessions_app.models import CheckIn, CheckInStatus, RideRequest
+from sessions_app.models import CheckIn, CheckInStatus, RideRequest, SessionFeedback
 from sessions_app.serializers import (
     CheckInInputSerializer,
     CheckInSerializer,
@@ -87,7 +87,15 @@ class CheckInViewSet(viewsets.ViewSet):
     def crew(self, request: Request, pk: str | None = None) -> Response:
         """Crew members with contact links (Requirement 6.4)."""
         checkin = get_object_or_404(self._own(), pk=pk)
-        return Response(CrewMemberSerializer(services.crew_for(checkin), many=True).data)
+        members = services.crew_for(checkin)
+        answered = set(
+            SessionFeedback.objects.filter(
+                rider=request.user, ride_request__in=[m.ride_request for m in members]
+            ).values_list("ride_request_id", flat=True)
+        )
+        return Response(
+            CrewMemberSerializer(members, many=True, context={"answered": answered}).data
+        )
 
     def destroy(self, request: Request, pk: str | None = None) -> Response:
         services.cancel_checkin(get_object_or_404(self._own(), pk=pk))
