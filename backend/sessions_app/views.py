@@ -2,6 +2,7 @@ from django.db.models import QuerySet
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import status, viewsets
+from rest_framework.decorators import action
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
@@ -12,6 +13,7 @@ from sessions_app.models import CheckIn, CheckInStatus
 from sessions_app.serializers import (
     CheckInInputSerializer,
     CheckInSerializer,
+    MatchSerializer,
     TimelineQuerySerializer,
 )
 from venues.models import Venue
@@ -69,6 +71,12 @@ class CheckInViewSet(viewsets.ViewSet):
             end=data["end_time"],
         )
         return Response(CheckInSerializer(checkin).data)
+
+    @action(detail=True, methods=["get"])
+    def matches(self, request: Request, pk: str | None = None) -> Response:
+        """Ranked matches for one of the rider's own check-ins (Requirement 5)."""
+        checkin = get_object_or_404(self._own(), pk=pk)
+        return Response(MatchSerializer(services.matches_for(checkin), many=True).data)
 
     def destroy(self, request: Request, pk: str | None = None) -> Response:
         services.cancel_checkin(get_object_or_404(self._own(), pk=pk))

@@ -48,3 +48,31 @@ class CheckInSerializer(serializers.ModelSerializer):
 
 class TimelineQuerySerializer(serializers.Serializer):
     date = serializers.DateField(required=False)
+
+
+class MatchSerializer(serializers.Serializer):
+    """Another rider as shown on a match card (Requirement 5.5).
+
+    Deliberately built by hand from a short list of fields: no email and no contact link.
+    """
+
+    def to_representation(self, match) -> dict:
+        other = match.checkin
+        profile = other.rider.profile
+        zone = ZoneInfo(other.venue.timezone)
+        return {
+            "checkin_id": other.pk,
+            "rider_id": other.rider_id,
+            "display_name": other.rider.display_name,
+            "is_demo": other.rider.is_demo,
+            "level": profile.level,
+            "styles": profile.styles,
+            "age_band": profile.age_band,
+            "trick_goals": [
+                {"name": goal.display_name, "status": goal.status} for goal in match.goals
+            ],
+            "overlap_start": match.overlap_start.astimezone(zone).strftime("%H:%M"),
+            "overlap_end": match.overlap_end.astimezone(zone).strftime("%H:%M"),
+            "score": match.score,
+            "reasons": match.reasons,
+        }
