@@ -4,6 +4,9 @@
  *   text 16.6 / 17.9 / 16.4, muted 7.1 / 7.6 / 6.9, ice 5.5 / 5.9 / 5.4,
  *   orange 4.8 / 5.2 / 4.7, danger 6.0 / 6.5 / 5.9, success 5.1 / 5.5 / 5.0,
  *   button text on orange 5.2, input border 4.4 / 4.8 (3:1 needed for controls).
+ * Ghost avatar colours (GhostAvatar.vue), picked by rider ID:
+ *   white initials on the solid colour: 5.9 / 5.2 / 7.1 / 5.5 / 6.3 / 7.9 / 5.5 / 6.3;
+ *   --color-text initials on the 40% faded fill over any background above: 8.0 or more.
  */
 :root {
   color-scheme: light;
@@ -20,6 +23,15 @@
   --color-success: #047857;
   --color-border: #64748b;
   --color-border-subtle: #e2e8f0;
+  --color-on-ghost: #ffffff;
+  --color-ghost-0: #0369a1;
+  --color-ghost-1: #c2410c;
+  --color-ghost-2: #6d28d9;
+  --color-ghost-3: #047857;
+  --color-ghost-4: #be123c;
+  --color-ghost-5: #4338ca;
+  --color-ghost-6: #0f766e;
+  --color-ghost-7: #a21caf;
 
   --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-display: 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
