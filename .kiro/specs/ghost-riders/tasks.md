@@ -107,11 +107,11 @@ Target: submit before **December 4, 2026**.
     - _Requirements: 7.1, 7.3_
 
 - [x] 11. Build the day-session interface
-  - [ ] 11.1 Build the `GhostAvatar` component: faded floating ghost without a crew, solid on a snowboard with a crew, static when reduced motion is on
+  - [x] 11.1 Build the `GhostAvatar` component: faded floating ghost without a crew, solid on a snowboard with a crew, static when reduced motion is on
     - _Requirements: 9.1, 9.5_
-  - [ ] 11.2 Build the `DayTimeline` component (10:00–23:00, lift lights, ghosts at check-in times) in public and logged-in versions
+  - [x] 11.2 Build the `DayTimeline` component (10:00–23:00, lift lights, ghosts at check-in times) in public and logged-in versions
     - _Requirements: 4.7, 9.2_
-  - [ ] 11.3 Build the landing page with today's timeline for each venue and the pitch
+  - [x] 11.3 Build the landing page with today's timeline for each venue and the pitch
     - _Requirements: 4.7, 9.2_
   - [x] 11.4 Build the day view (home) and the check-in create/edit page
     - _Requirements: 4.1–4.5_
