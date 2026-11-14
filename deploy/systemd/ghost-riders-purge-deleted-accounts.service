@@ -6,4 +6,4 @@ After=docker.service
 [Service]
 Type=oneshot
 WorkingDirectory=/opt/ghost-riders/deploy
-ExecStart=/usr/bin/docker compose exec -T web python manage.py purge_deleted_accounts
+ExecStart=/usr/bin/docker compose --env-file ../.env exec -T web python manage.py purge_deleted_accounts

@@ -21,7 +21,7 @@ file="$tmp/ghostriders-slot-$(printf '%02d' "$slot").dump"
 
 # Custom format: compressed, restorable with pg_restore. Credentials stay inside the
 # container; nothing secret is written to the host.
-docker compose exec -T db sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' > "$file"
+docker compose --env-file ../.env exec -T db sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' > "$file"
 test -s "$file"
 
 scp -P 23 -q -o BatchMode=yes "$file" \

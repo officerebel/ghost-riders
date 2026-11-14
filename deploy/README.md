@@ -25,8 +25,8 @@ In `.env` on the server set at least `DJANGO_SECRET_KEY`, `DJANGO_ADMIN_PATH` (n
 ```bash
 cd /opt/ghost-riders/deploy
 docker login registry.gitlab.com          # deploy token with read_registry only
-docker compose pull && docker compose up -d
-docker compose exec web python manage.py createsuperuser
+docker compose --env-file ../.env pull && docker compose --env-file ../.env up -d
+docker compose --env-file ../.env exec web python manage.py createsuperuser
 
 sudo cp systemd/ghost-riders-* /etc/systemd/system/
 sudo systemctl daemon-reload
@@ -40,5 +40,5 @@ systemctl list-timers 'ghost-riders-*'
 Copy the slot you need from the Storage Box (port 23), then:
 
 ```bash
-docker compose exec -T db sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists' < ghostriders-slot-07.dump
+docker compose --env-file ../.env exec -T db sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists' < ghostriders-slot-07.dump
 ```
