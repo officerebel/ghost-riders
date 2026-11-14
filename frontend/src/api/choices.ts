@@ -1,4 +1,4 @@
-import type { AgeBand, Level, Style } from './types'
+import type { AgeBand, Level, ReportReason, Style } from './types'
 
 export interface Choice<T> {
   value: T
@@ -31,3 +31,15 @@ export const AGE_BANDS: Choice<AgeBand>[] = [
 export function styleLabel(style: Style): string {
   return STYLES.find((choice) => choice.value === style)?.label ?? style
 }
+
+export function levelLabel(level: Level | null): string {
+  return LEVELS.find((choice) => choice.value === level)?.label ?? ''
+}
+
+export const REPORT_REASONS: Choice<ReportReason>[] = [
+  { value: 'harassment', label: 'Harassment' },
+  { value: 'fake_profile', label: 'Fake profile' },
+  { value: 'under_18', label: 'Under 18' },
+  { value: 'unsafe', label: 'Unsafe behaviour' },
+  { value: 'other', label: 'Something else' },
+]
