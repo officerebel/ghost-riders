@@ -10,4 +10,5 @@ urlpatterns = [
     path("api/", include("accounts.urls")),
     path("api/", include("venues.urls")),
     path("api/", include("riders.urls")),
+    path("api/", include("sessions_app.urls")),
 ]
