@@ -1,4 +1,6 @@
 <script setup lang="ts" generic="T extends string | number">
+import { computed, useId } from 'vue'
+
 import type { Choice } from '@/api/choices'
 
 /**
@@ -15,6 +17,10 @@ const props = defineProps<{
 
 // '' and null both mean "nothing chosen yet".
 const model = defineModel<T | T[] | null | ''>({ required: true })
+
+const errorId = `${useId()}-error`
+const errorText = computed(() => props.errors?.join(' ') ?? '')
+const hasErrors = computed(() => errorText.value !== '')
 
 function isSelected(value: T): boolean {
   return Array.isArray(model.value) ? model.value.includes(value) : model.value === value
@@ -39,6 +45,8 @@ function toggle(value: T): void {
       class="chips"
       :role="multiple ? 'group' : 'radiogroup'"
       :aria-label="label"
+      :aria-invalid="hasErrors ? 'true' : undefined"
+      :aria-describedby="hasErrors ? errorId : undefined"
     >
       <button
         v-for="choice in choices"
@@ -55,10 +63,11 @@ function toggle(value: T): void {
       </button>
     </div>
     <p
-      v-if="errors?.length"
+      v-if="hasErrors"
+      :id="errorId"
       class="field-error"
     >
-      {{ errors.join(' ') }}
+      {{ errorText }}
     </p>
   </fieldset>
 </template>

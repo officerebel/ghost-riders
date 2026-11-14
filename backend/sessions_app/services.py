@@ -6,23 +6,34 @@ from zoneinfo import ZoneInfo
 
 from django.conf import settings
 from django.db import IntegrityError, transaction
+from django.db.models import Prefetch, Q, QuerySet
 from django.utils import timezone
 from rest_framework import status
 from rest_framework.exceptions import APIException, ValidationError
 
 from accounts.models import User
-from notifications.services import notify_new_match
-from riders.models import TrickGoalStatus
-from riders.services import get_profile
+from notifications.models import NotificationKind
+from notifications.services import notify, notify_new_match
+from riders.models import RiderProfile, TrickGoal, TrickGoalStatus
+from riders.services import get_profile, set_trick_goal_status
+from safety.models import Block
 from sessions_app.matching import (
-    MatchResult,
+    DEFAULT_WEIGHTS,
+    MIN_OVERLAP,
+    MatchWeights,
     RiderSnapshot,
-    overlap,
     score_match,
-    trick_key,
-    weights_from_settings,
+    trick_key_catalogue,
+    trick_key_custom,
 )
-from sessions_app.models import MIN_DURATION, CheckIn, CheckInStatus
+from sessions_app.models import (
+    MIN_DURATION,
+    CheckIn,
+    CheckInStatus,
+    RideRequest,
+    RideRequestStatus,
+    SessionFeedback,
+)
 from venues.models import Venue
 
 MAX_DAYS_AHEAD = 14
@@ -103,7 +114,7 @@ def create_checkin(user: User, *, venue: Venue, day: date, start: time, end: tim
     checkin = _save(
         CheckIn(rider=user, venue=slot.venue, start_at=slot.start_at, end_at=slot.end_at)
     )
-    notify_matches_of_new_checkin(checkin)
+    notify_matching_riders(checkin)
     return checkin
 
 
@@ -116,19 +127,31 @@ def update_checkin(checkin: CheckIn, *, venue: Venue, day: date, start: time, en
     if not is_editable(checkin):
         raise ValidationError({"detail": "Only upcoming check-ins can be changed."})
     slot = build_slot(venue, day, start, end)
-    checkin.venue = slot.venue
-    checkin.start_at = slot.start_at
-    checkin.end_at = slot.end_at
-    return _save(checkin)
+    with transaction.atomic():
+        checkin.venue = slot.venue
+        checkin.start_at = slot.start_at
+        checkin.end_at = slot.end_at
+        _save(checkin)
+        # A changed time or venue can break existing requests: drop the ones that no
+        # longer share 30 minutes at the same venue, and tell the other rider.
+        for request in open_requests_for(checkin).select_related(
+            "sender_checkin", "receiver_checkin"
+        ):
+            mine, theirs = _sides(request, checkin)
+            if not _still_overlaps(mine, theirs):
+                _cancel_request(request, notify_other_of=checkin)
+    return checkin
 
 
 @transaction.atomic
 def cancel_checkin(checkin: CheckIn) -> None:
-    """Requirement 4.5. Ride requests for the check-in are cancelled here in task 9."""
+    """Requirement 4.5 and 6.5: cancelling also cancels its open ride requests."""
     if not is_editable(checkin):
         raise ValidationError({"detail": "Only upcoming check-ins can be cancelled."})
     checkin.status = CheckInStatus.CANCELLED
     checkin.save(update_fields=["status", "updated_at"])
+    for request in open_requests_for(checkin).select_related("sender_checkin", "receiver_checkin"):
+        _cancel_request(request, notify_other_of=checkin)
 
 
 def visible_checkins():
@@ -176,29 +199,64 @@ def venue_timeline(venue: Venue, day: date) -> dict:
     }
 
 
-# --- Matching (Requirement 5) ---------------------------------------------------------
+# --- Matching (Requirement 5) -------------------------------------------------------
 
 
-def hidden_rider_ids(user: User) -> set[int]:
-    """Riders who must never see ``user`` or be seen by them (Requirement 5.2).
+def get_weights() -> MatchWeights:
+    """Weights from the MATCH_WEIGHTS setting, falling back to the defaults."""
+    configured = getattr(settings, "MATCH_WEIGHTS", None)
+    if not configured:
+        return DEFAULT_WEIGHTS
+    return MatchWeights(**{**DEFAULT_WEIGHTS.__dict__, **configured})
 
-    Blocks are added in task 10; until then nobody is hidden this way.
+
+def candidate_checkins(checkin: CheckIn) -> QuerySet[CheckIn]:
+    """Other riders' check-ins that match this one (Requirement 5.1, 5.2).
+
+    Same venue, still running, at least 30 minutes of shared time, no block in either
+    direction, and the other rider is active, not deleted and not hidden pending review.
     """
-    return set()
+    return (
+        visible_checkins()
+        .filter(
+            venue_id=checkin.venue_id,
+            end_at__gt=timezone.now(),
+            # Shared time >= 30 minutes. Each check-in is already >= 30 minutes long, so
+            # it is enough to compare each start with the other's end.
+            start_at__lte=checkin.end_at - MIN_OVERLAP,
+            end_at__gte=checkin.start_at + MIN_OVERLAP,
+        )
+        .exclude(rider_id=checkin.rider_id)
+        .exclude(rider__in=Block.objects.filter(blocker_id=checkin.rider_id).values("blocked"))
+        .exclude(rider__in=Block.objects.filter(blocked_id=checkin.rider_id).values("blocker"))
+    )
 
 
-def _snapshot(user: User) -> RiderSnapshot:
-    profile = user.profile
-    working_on = {
-        trick_key(goal.trick_id, goal.custom_name): goal.display_name
-        for goal in user.trick_goals.all()
-        if goal.status == TrickGoalStatus.WORKING_ON
-    }
+def working_on_goals(user: User) -> list[TrickGoal]:
+    return list(
+        TrickGoal.objects.filter(rider=user, status=TrickGoalStatus.WORKING_ON).select_related(
+            "trick"
+        )
+    )
+
+
+def snapshot_for(user: User, goals: list[TrickGoal] | None = None) -> RiderSnapshot:
+    profile = get_profile(user)
+    goals = working_on_goals(user) if goals is None else goals
+    tricks = tuple(
+        (
+            trick_key_catalogue(goal.trick_id)
+            if goal.trick_id
+            else trick_key_custom(goal.custom_name or ""),
+            goal.display_name,
+        )
+        for goal in goals
+    )
     return RiderSnapshot(
         level=profile.level,
-        styles=frozenset(profile.styles),
+        styles=tuple(profile.styles),
         age_band=profile.age_band,
-        working_on=working_on,
+        tricks=tricks,
     )
 
 
@@ -207,66 +265,341 @@ class Match:
     checkin: CheckIn
     overlap_start: datetime
     overlap_end: datetime
-    result: MatchResult
+    score: int
+    reasons: list[str]
+    goals: list[TrickGoal]
 
 
-def candidate_checkins(checkin: CheckIn):
-    """Other riders' visible check-ins at the same venue that overlap by 30+ minutes."""
-    now = timezone.now()
-    if checkin.status != CheckInStatus.ACTIVE or checkin.end_at <= now:
+def matches_for(checkin: CheckIn) -> list[Match]:
+    """Ranked matches for a check-in: best score first, then longest shared time."""
+    if checkin.status != CheckInStatus.ACTIVE or checkin.end_at <= timezone.now():
         return []
-    qs = (
-        visible_checkins()
-        .filter(
-            venue=checkin.venue,
-            end_at__gt=now,
-            start_at__lte=checkin.end_at - MIN_DURATION,
-            end_at__gte=checkin.start_at + MIN_DURATION,
+    candidates = list(
+        candidate_checkins(checkin)
+        .select_related("rider__profile", "venue")
+        .prefetch_related(
+            Prefetch(
+                "rider__trick_goals",
+                queryset=TrickGoal.objects.select_related("trick"),
+                to_attr="all_goals",
+            )
         )
-        .exclude(rider=checkin.rider)
-        .exclude(rider_id__in=hidden_rider_ids(checkin.rider))
-        .select_related("rider", "rider__profile", "venue")
-        .prefetch_related("rider__trick_goals__trick")
     )
-    return [
-        other
-        for other in qs
-        if overlap(checkin.start_at, checkin.end_at, other.start_at, other.end_at) >= MIN_DURATION
-    ]
-
-
-def find_matches(checkin: CheckIn) -> list[Match]:
-    """Ranked matches: highest score first, then longest overlap (Requirement 5.3)."""
-    candidates = candidate_checkins(checkin)
-    if not candidates:
-        return []
-    me = (
-        User.objects.select_related("profile")
-        .prefetch_related("trick_goals__trick")
-        .get(pk=checkin.rider_id)
-    )
-    mine = _snapshot(me)
-    weights = weights_from_settings()
-    matches = [
-        Match(
-            checkin=other,
-            overlap_start=max(checkin.start_at, other.start_at),
-            overlap_end=min(checkin.end_at, other.end_at),
-            result=score_match(mine, _snapshot(other.rider), weights),
-        )
-        for other in candidates
-    ]
-    matches.sort(key=lambda m: (-m.result.score, -(m.overlap_end - m.overlap_start), m.checkin.pk))
+    mine = snapshot_for(checkin.rider)
+    weights = get_weights()
+    matches = []
+    for other in candidates:
+        goals = other.rider.all_goals
+        working = [g for g in goals if g.status == TrickGoalStatus.WORKING_ON]
+        result = score_match(mine, snapshot_for(other.rider, working), weights)
+        start = max(checkin.start_at, other.start_at)
+        end = min(checkin.end_at, other.end_at)
+        matches.append(Match(other, start, end, result.score, result.reasons, goals))
+    matches.sort(key=lambda m: (-m.score, -(m.overlap_end - m.overlap_start), m.checkin.pk))
     return matches
 
 
-def notify_matches_of_new_checkin(checkin: CheckIn) -> int:
-    """Tell riders whose check-ins match a new check-in (Requirement 5.6)."""
-    sent = 0
-    for other in candidate_checkins(checkin):
-        # The new rider must also be visible to them (blocks work both ways).
-        if checkin.rider_id in hidden_rider_ids(other.rider):
+def notify_matching_riders(checkin: CheckIn) -> None:
+    """Requirement 5.6: tell riders with a matching check-in that someone new arrived."""
+    for other in candidate_checkins(checkin).select_related("rider", "venue"):
+        notify_new_match(other.rider, checkin_id=other.pk, venue_slug=other.venue.slug)
+
+
+# --- Ride requests and crews (Requirement 6) ----------------------------------------
+
+DAILY_REQUEST_LIMIT = 20
+DAILY_WINDOW = timedelta(hours=24)
+
+
+class RideRequestConflict(APIException):
+    status_code = status.HTTP_409_CONFLICT
+    default_detail = "You already have a ride request with this rider for this session."
+    default_code = "ride_request_exists"
+
+
+class DailyLimitReached(APIException):
+    status_code = status.HTTP_429_TOO_MANY_REQUESTS
+    default_detail = f"You can send up to {DAILY_REQUEST_LIMIT} ride requests per day."
+    default_code = "ride_request_daily_limit"
+
+
+class SafetyTipsRequired(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "Read the safety tips before your first ride request."
+    default_code = "safety_tips_required"
+
+
+OPEN_STATUSES = [RideRequestStatus.PENDING, RideRequestStatus.ACCEPTED]
+
+
+def open_requests_for(checkin: CheckIn) -> QuerySet[RideRequest]:
+    return RideRequest.objects.filter(
+        Q(sender_checkin=checkin) | Q(receiver_checkin=checkin), status__in=OPEN_STATUSES
+    )
+
+
+def _sides(request: RideRequest, checkin: CheckIn) -> tuple[CheckIn, CheckIn]:
+    """(this side, other side) of a request, seen from ``checkin``."""
+    if request.sender_checkin_id == checkin.pk:
+        return checkin, request.receiver_checkin
+    return checkin, request.sender_checkin
+
+
+def _still_overlaps(a: CheckIn, b: CheckIn) -> bool:
+    return (
+        a.venue_id == b.venue_id
+        and min(a.end_at, b.end_at) - max(a.start_at, b.start_at) >= MIN_OVERLAP
+    )
+
+
+def _cancel_request(request: RideRequest, *, notify_other_of: CheckIn | None = None) -> None:
+    was_accepted = request.status == RideRequestStatus.ACCEPTED
+    request.status = RideRequestStatus.CANCELLED
+    request.responded_at = request.responded_at or timezone.now()
+    request.save(update_fields=["status", "responded_at"])
+    if notify_other_of is not None and was_accepted:
+        _, other = _sides(request, notify_other_of)
+        notify(
+            other.rider,
+            NotificationKind.CHECKIN_CANCELLED,
+            {"checkin_id": other.pk, "ride_request_id": request.pk},
+        )
+
+
+def is_valid_match(mine: CheckIn, theirs: CheckIn) -> bool:
+    """The same rules as matching, including blocks (design "Ride requests")."""
+    if mine.status != CheckInStatus.ACTIVE or mine.end_at <= timezone.now():
+        return False
+    return candidate_checkins(mine).filter(pk=theirs.pk).exists()
+
+
+@transaction.atomic
+def send_ride_request(
+    user: User,
+    *,
+    sender_checkin: CheckIn,
+    receiver_checkin: CheckIn,
+    message: str = "",
+    safety_tips_accepted: bool = False,
+) -> RideRequest:
+    # Serialise per sender so two requests can't both slip past the daily limit.
+    profile = RiderProfile.objects.select_for_update().get(user=user)
+    if sender_checkin.rider_id != user.pk:
+        raise ValidationError({"sender_checkin": ["Pick one of your own check-ins."]})
+    if not is_valid_match(sender_checkin, receiver_checkin):
+        raise ValidationError({"receiver_checkin": ["This rider is not a match for this session."]})
+
+    # Requirement 7.5: the safety tips come before the first request.
+    if profile.safety_tips_seen_at is None:
+        if not safety_tips_accepted:
+            raise SafetyTipsRequired()
+        profile.safety_tips_seen_at = timezone.now()
+        profile.save(update_fields=["safety_tips_seen_at", "updated_at"])
+
+    # Requirement 6.2
+    sent_today = RideRequest.objects.filter(
+        sender=user, created_at__gte=timezone.now() - DAILY_WINDOW
+    ).count()
+    if sent_today >= DAILY_REQUEST_LIMIT:
+        raise DailyLimitReached()
+
+    # One open request per pair of check-ins, in either direction.
+    between = RideRequest.objects.filter(
+        Q(sender_checkin=sender_checkin, receiver_checkin=receiver_checkin)
+        | Q(sender_checkin=receiver_checkin, receiver_checkin=sender_checkin)
+    )
+    if between.filter(status__in=OPEN_STATUSES).exists():
+        raise RideRequestConflict()
+    # A withdrawn or declined request in the same direction may be sent again.
+    previous = between.filter(
+        sender_checkin=sender_checkin, receiver_checkin=receiver_checkin
+    ).first()
+    if previous is not None:
+        if previous.status == RideRequestStatus.DECLINED:
+            raise RideRequestConflict("This rider said not this time for this session.")
+        previous.delete()
+
+    request = RideRequest.objects.create(
+        sender=user,
+        receiver=receiver_checkin.rider,
+        sender_checkin=sender_checkin,
+        receiver_checkin=receiver_checkin,
+        message=message.strip(),
+    )
+    notify(
+        receiver_checkin.rider,
+        NotificationKind.RIDE_REQUEST,
+        {"ride_request_id": request.pk, "checkin_id": receiver_checkin.pk},
+    )
+    return request
+
+
+def _locked(request: RideRequest) -> RideRequest:
+    return (
+        RideRequest.objects.select_for_update()
+        .select_related("sender_checkin", "receiver_checkin")
+        .get(pk=request.pk)
+    )
+
+
+def _require_pending(request: RideRequest) -> None:
+    if request.status != RideRequestStatus.PENDING:
+        raise ValidationError({"detail": "This request has already been answered."})
+
+
+@transaction.atomic
+def accept_ride_request(user: User, request: RideRequest) -> RideRequest:
+    request = _locked(request)
+    if request.receiver_id != user.pk:
+        raise ValidationError({"detail": "Only the rider who received this request can accept it."})
+    _require_pending(request)
+    if not is_valid_match(request.receiver_checkin, request.sender_checkin):
+        _cancel_request(request)
+        raise ValidationError({"detail": "This session is no longer available."})
+    request.status = RideRequestStatus.ACCEPTED
+    request.responded_at = timezone.now()
+    request.save(update_fields=["status", "responded_at"])
+    notify(
+        request.sender,
+        NotificationKind.REQUEST_ACCEPTED,
+        {"ride_request_id": request.pk, "checkin_id": request.sender_checkin_id},
+    )
+    return request
+
+
+@transaction.atomic
+def decline_ride_request(user: User, request: RideRequest) -> RideRequest:
+    """Requirement 6.3: the sender only ever sees "not this time", and gets no notification."""
+    request = _locked(request)
+    if request.receiver_id != user.pk:
+        raise ValidationError(
+            {"detail": "Only the rider who received this request can decline it."}
+        )
+    _require_pending(request)
+    request.status = RideRequestStatus.DECLINED
+    request.responded_at = timezone.now()
+    request.save(update_fields=["status", "responded_at"])
+    return request
+
+
+@transaction.atomic
+def withdraw_ride_request(user: User, request: RideRequest) -> RideRequest:
+    request = _locked(request)
+    if request.sender_id != user.pk:
+        raise ValidationError({"detail": "Only the rider who sent this request can withdraw it."})
+    _require_pending(request)
+    _cancel_request(request)
+    return request
+
+
+def cancel_requests_between(a: User, b: User) -> int:
+    """Used when one rider blocks the other (Requirement 7.1)."""
+    pair = Q(sender=a, receiver=b) | Q(sender=b, receiver=a)
+    return RideRequest.objects.filter(pair, status=RideRequestStatus.PENDING).update(
+        status=RideRequestStatus.CANCELLED, responded_at=timezone.now()
+    )
+
+
+def blocked_either_way(a_id: int, b_id: int) -> bool:
+    return Block.objects.filter(
+        Q(blocker_id=a_id, blocked_id=b_id) | Q(blocker_id=b_id, blocked_id=a_id)
+    ).exists()
+
+
+@dataclass(frozen=True)
+class CrewMember:
+    user: User
+    checkin: CheckIn
+    ride_request: RideRequest
+    session_ended: bool = False
+
+
+def crew_for(checkin: CheckIn) -> list[CrewMember]:
+    """The other riders in a check-in's crew: everyone linked by an accepted request.
+
+    Riders who were blocked, suspended or deleted since are left out, so their contact
+    link is not shown any more.
+    """
+    accepted = (
+        RideRequest.objects.filter(
+            Q(sender_checkin=checkin) | Q(receiver_checkin=checkin),
+            status=RideRequestStatus.ACCEPTED,
+        )
+        .select_related(
+            "sender_checkin__rider__profile",
+            "receiver_checkin__rider__profile",
+            "sender_checkin__venue",
+            "receiver_checkin__venue",
+        )
+        .order_by("responded_at", "pk")
+    )
+    members = []
+    for request in accepted:
+        _, other = _sides(request, checkin)
+        rider = other.rider
+        if not rider.is_active or rider.deleted_at is not None:
             continue
-        if notify_new_match(other.rider, checkin_id=other.pk):
-            sent += 1
-    return sent
+        if other.status != CheckInStatus.ACTIVE:
+            continue
+        if blocked_either_way(checkin.rider_id, rider.pk):
+            continue
+        ended = min(checkin.end_at, other.end_at) <= timezone.now()
+        members.append(
+            CrewMember(user=rider, checkin=other, ride_request=request, session_ended=ended)
+        )
+    return members
+
+
+def ended_sessions_to_ask() -> QuerySet[RideRequest]:
+    """Accepted requests whose shared time is over and whose riders weren't asked yet."""
+    now = timezone.now()
+    return RideRequest.objects.filter(
+        status=RideRequestStatus.ACCEPTED,
+        feedback_requested_at__isnull=True,
+        sender_checkin__status=CheckInStatus.ACTIVE,
+        receiver_checkin__status=CheckInStatus.ACTIVE,
+    ).filter(
+        # The shared time ends when the earlier of the two check-ins ends.
+        Q(sender_checkin__end_at__lte=now) | Q(receiver_checkin__end_at__lte=now)
+    )
+
+
+def notify_ended_sessions() -> int:
+    """Requirement 6.6: ask both riders whether the session happened. Safe to rerun."""
+    count = 0
+    for request in ended_sessions_to_ask().select_related("sender", "receiver"):
+        with transaction.atomic():
+            updated = RideRequest.objects.filter(
+                pk=request.pk, feedback_requested_at__isnull=True
+            ).update(feedback_requested_at=timezone.now())
+            if not updated:
+                continue
+            for rider in (request.sender, request.receiver):
+                notify(rider, NotificationKind.SESSION_FEEDBACK, {"ride_request_id": request.pk})
+            count += 1
+    return count
+
+
+def session_has_ended(request: RideRequest) -> bool:
+    end = min(request.sender_checkin.end_at, request.receiver_checkin.end_at)
+    return end <= timezone.now()
+
+
+@transaction.atomic
+def give_feedback(
+    user: User, request: RideRequest, *, happened: bool, landed_goal_ids: list[int]
+) -> SessionFeedback:
+    """Requirement 6.6: say whether the session happened and mark landed tricks."""
+    if user.pk not in (request.sender_id, request.receiver_id):
+        raise ValidationError({"detail": "This isn't one of your sessions."})
+    if request.status != RideRequestStatus.ACCEPTED or not session_has_ended(request):
+        raise ValidationError({"detail": "You can give feedback once the session has ended."})
+    feedback, _ = SessionFeedback.objects.update_or_create(
+        ride_request=request, rider=user, defaults={"happened": happened}
+    )
+    goals = TrickGoal.objects.filter(rider=user, pk__in=landed_goal_ids)
+    if len(set(landed_goal_ids)) != goals.count():
+        raise ValidationError({"landed_trick_goals": ["Pick your own trick goals."]})
+    for goal in goals:
+        set_trick_goal_status(goal, TrickGoalStatus.LANDED)
+    return feedback

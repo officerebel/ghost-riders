@@ -11,7 +11,7 @@ class NotificationKind(models.TextChoices):
 
 
 class Notification(models.Model):
-    """An in-app notification. ``payload`` holds IDs only, never contact links or messages."""
+    """An in-app notification. The payload holds IDs only, never contact links."""
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="notifications"
@@ -23,7 +23,7 @@ class Notification(models.Model):
 
     class Meta:
         ordering = ["-created_at", "-id"]
-        indexes = [models.Index(fields=["user", "read_at"], name="notif_user_read_idx")]
+        indexes = [models.Index(fields=["user", "-created_at"], name="notif_user_created_idx")]
 
     def __str__(self) -> str:
         return f"{self.kind} for {self.user_id}"

@@ -1,0 +1,9 @@
+[Unit]
+Description=Ghost Riders: ask crews whether their session happened
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/ghost-riders/deploy
+ExecStart=/usr/bin/docker compose --env-file ../.env exec -T web python manage.py notify_ended_sessions

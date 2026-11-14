@@ -46,49 +46,115 @@ class CheckInSerializer(serializers.ModelSerializer):
         return local.strftime("%H:%M")
 
 
-def _local_hm(value: datetime, zone: ZoneInfo) -> str:
-    return value.astimezone(zone).strftime("%H:%M")
+class TimelineQuerySerializer(serializers.Serializer):
+    date = serializers.DateField(required=False)
 
 
-def match_to_dict(match) -> dict:
-    """A match as other riders see it (Requirement 5.5).
+class MatchSerializer(serializers.Serializer):
+    """Another rider as shown on a match card (Requirement 5.5).
 
-    Deliberately built field by field: never add contact_link, email or bio here.
+    Deliberately built by hand from a short list of fields: no email and no contact link.
     """
-    other = match.checkin
-    rider = other.rider
-    profile = rider.profile
-    zone = ZoneInfo(other.venue.timezone)
-    goals = sorted(
-        rider.trick_goals.all(), key=lambda g: (g.status != "working_on", g.display_name)
-    )
-    return {
-        "checkin_id": other.pk,
-        "rider": {
-            "id": rider.pk,
-            "display_name": rider.display_name,
+
+    def to_representation(self, match) -> dict:
+        other = match.checkin
+        profile = other.rider.profile
+        zone = ZoneInfo(other.venue.timezone)
+        return {
+            "checkin_id": other.pk,
+            "rider_id": other.rider_id,
+            "display_name": other.rider.display_name,
+            "is_demo": other.rider.is_demo,
             "level": profile.level,
-            "styles": list(profile.styles),
+            "styles": profile.styles,
             "age_band": profile.age_band,
-            "is_demo": rider.is_demo,
             "trick_goals": [
-                {"name": g.display_name, "status": g.status, "landed_at": g.landed_at}
-                for g in goals
+                {"name": goal.display_name, "status": goal.status} for goal in match.goals
             ],
-        },
-        "their_time": {
-            "start_time": _local_hm(other.start_at, zone),
-            "end_time": _local_hm(other.end_at, zone),
-        },
-        "overlap": {
-            "start_time": _local_hm(match.overlap_start, zone),
-            "end_time": _local_hm(match.overlap_end, zone),
-            "minutes": int((match.overlap_end - match.overlap_start).total_seconds() // 60),
-        },
-        "score": match.result.score,
-        "reasons": match.result.reasons,
+            "overlap_start": match.overlap_start.astimezone(zone).strftime("%H:%M"),
+            "overlap_end": match.overlap_end.astimezone(zone).strftime("%H:%M"),
+            "score": match.score,
+            "reasons": match.reasons,
+        }
+
+
+def _rider_card(user) -> dict:
+    """Public facts about a rider. Never the email address or contact link."""
+    profile = user.profile
+    return {
+        "id": user.pk,
+        "display_name": user.display_name,
+        "is_demo": user.is_demo,
+        "level": profile.level,
+        "styles": profile.styles,
+        "age_band": profile.age_band,
     }
 
 
-class TimelineQuerySerializer(serializers.Serializer):
-    date = serializers.DateField(required=False)
+class RideRequestInputSerializer(serializers.Serializer):
+    sender_checkin = serializers.IntegerField(min_value=1)
+    receiver_checkin = serializers.IntegerField(min_value=1)
+    message = serializers.CharField(max_length=200, allow_blank=True, required=False, default="")
+    safety_tips_accepted = serializers.BooleanField(required=False, default=False)
+
+
+class RideRequestSerializer(serializers.Serializer):
+    """A ride request as one of its two riders sees it.
+
+    The sender sees a declined request as "not_this_time" (Requirement 6.3). No contact
+    links here: those are only in CrewMemberSerializer.
+    """
+
+    def to_representation(self, request) -> dict:
+        viewer = self.context["user"]
+        outgoing = request.sender_id == viewer.pk
+        mine = request.sender_checkin if outgoing else request.receiver_checkin
+        theirs = request.receiver_checkin if outgoing else request.sender_checkin
+        other = request.receiver if outgoing else request.sender
+        zone = ZoneInfo(mine.venue.timezone)
+        start = max(mine.start_at, theirs.start_at).astimezone(zone)
+        end = min(mine.end_at, theirs.end_at).astimezone(zone)
+        status = request.status
+        if outgoing and status == "declined":
+            status = "not_this_time"
+        return {
+            "id": request.pk,
+            "direction": "outgoing" if outgoing else "incoming",
+            "status": status,
+            "message": request.message,
+            "my_checkin": mine.pk,
+            "other_checkin": theirs.pk,
+            "other_rider": _rider_card(other),
+            "venue": mine.venue.slug,
+            "date": start.date().isoformat(),
+            "overlap_start": start.strftime("%H:%M"),
+            "overlap_end": end.strftime("%H:%M"),
+            "created_at": request.created_at,
+            "responded_at": request.responded_at,
+        }
+
+
+class CrewMemberSerializer(serializers.Serializer):
+    """A rider in an accepted crew. The ONLY serializer besides OwnProfileSerializer that
+    includes ``contact_link`` (Requirement 6.4)."""
+
+    def to_representation(self, member) -> dict:
+        zone = ZoneInfo(member.checkin.venue.timezone)
+        return {
+            **_rider_card(member.user),
+            "contact_link": member.user.profile.contact_link,
+            "checkin_id": member.checkin.pk,
+            "ride_request_id": member.ride_request.pk,
+            "start_time": member.checkin.start_at.astimezone(zone).strftime("%H:%M"),
+            "end_time": member.checkin.end_at.astimezone(zone).strftime("%H:%M"),
+            # For the post-session "landed it?" step (task 11.6).
+            "session_ended": member.session_ended,
+            "feedback_given": member.ride_request.pk in self.context.get("answered", set()),
+        }
+
+
+class FeedbackInputSerializer(serializers.Serializer):
+    happened = serializers.BooleanField()
+    landed_trick_goals = serializers.ListField(
+        child=serializers.IntegerField(min_value=1), required=False, default=list, max_length=20
+    )

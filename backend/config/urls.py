@@ -12,4 +12,5 @@ urlpatterns = [
     path("api/", include("riders.urls")),
     path("api/", include("sessions_app.urls")),
     path("api/", include("notifications.urls")),
+    path("api/", include("safety.urls")),
 ]

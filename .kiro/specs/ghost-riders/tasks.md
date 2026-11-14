@@ -53,7 +53,7 @@ Target: submit before **December 4, 2026**.
 - [x] 5. Set up the Vue frontend
   - [x] 5.1 Create the Vue 3 + Vite + TypeScript app with Vue Router and Pinia; set up the Vite dev proxy to Django
   - [x] 5.2 Build the typed API client with the CSRF header, the shared error format and redirect to login on 401
-  - [x] 5.3 Add the design tokens (night colours, type scale, spacing) and the base layout with footer and disclaimer, checking contrast against WCAG AA
+  - [x] 5.3 Add the design tokens (day colours, type scale, spacing) and the base layout with footer and disclaimer, checking contrast against WCAG AA
     - _Requirements: 9.3, 9.4, 9.6_
   - [x] 5.4 Build the sign-up, log-in and reset-password pages, including the 18+ and terms checkboxes and the privacy notice page
     - _Requirements: 1.1–1.3, 1.6, 8.4_
@@ -62,7 +62,7 @@ Target: submit before **December 4, 2026**.
 
 - [x] 6. Checkpoint: a new rider can sign up, finish onboarding and edit their profile locally
 
-## Week 2: Check-ins, matching, ride requests and the night theme
+## Week 2: Check-ins, matching, ride requests and the day theme
 
 - [x] 7. Build check-ins
   - [x] 7.1 Create the `CheckIn` model with the 30-minute check constraint and the exclusion constraint against overlapping active check-ins
@@ -71,7 +71,7 @@ Target: submit before **December 4, 2026**.
     - _Requirements: 2.3, 4.1–4.6_
   - [x] 7.3 Build the public `venues/{slug}/timeline?date=` endpoint with counts per 1-hour block and no identities
     - _Requirements: 4.7_
-  - [ ]* 7.4 Write tests for the date window, the 30-minute rule, the overlap 409 and that the timeline leaks no identities
+  - [x]* 7.4 Write tests for the date window, the 30-minute rule, the overlap 409 and that the timeline leaks no identities
     - _Requirements: 4.2–4.4, 4.7_
 
 - [x] 8. Build matching
@@ -84,69 +84,69 @@ Target: submit before **December 4, 2026**.
   - [x] 8.4 Create the `Notification` model and endpoints; create grouped `new_match` notifications when a check-in is created
     - _Requirements: 5.6_
 
-- [ ] 9. Build ride requests and crews
-  - [ ] 9.1 Create `RideRequest` and the service with the state machine: send (must be a valid match, 20 per day limit), accept, decline (shown as "not this time"), withdraw
+- [x] 9. Build ride requests and crews
+  - [x] 9.1 Create `RideRequest` and the service with the state machine: send (must be a valid match, 20 per day limit), accept, decline (shown as "not this time"), withdraw
     - _Requirements: 6.1–6.3_
-  - [ ] 9.2 Build `CrewMemberSerializer` (the only serializer with `contact_link`) and `checkins/{id}/crew`
+  - [x] 9.2 Build `CrewMemberSerializer` (the only serializer with `contact_link`) and `checkins/{id}/crew`
     - _Requirements: 6.4_
-  - [ ] 9.3 Cancel pending and accepted requests in one transaction when a check-in is cancelled, and notify the other riders
+  - [x] 9.3 Cancel pending and accepted requests in one transaction when a check-in is cancelled, and notify the other riders
     - _Requirements: 6.5_
-  - [ ] 9.4 Create `SessionFeedback`, the feedback endpoint and the `notify_ended_sessions` management command
+  - [x] 9.4 Create `SessionFeedback`, the feedback endpoint and the `notify_ended_sessions` management command
     - _Requirements: 6.6_
-  - [ ] 9.5 Write API tests that `contact_link` never appears in matches, profiles, notifications or non-accepted requests (do not skip: this protects riders' privacy)
+  - [x] 9.5 Write API tests that `contact_link` never appears in matches, profiles, notifications or non-accepted requests (do not skip: this protects riders' privacy)
     - _Requirements: 2.5, 6.4_
 
-- [ ] 10. Build safety features
-  - [ ] 10.1 Create `Block` and its endpoints; blocking cancels pending requests between the two riders
+- [x] 10. Build safety features
+  - [x] 10.1 Create `Block` and its endpoints; blocking cancels pending requests between the two riders
     - _Requirements: 7.1_
-  - [ ] 10.2 Create `Report`, the report endpoint and the auto-hide rule (3 distinct reporters with open reports)
+  - [x] 10.2 Create `Report`, the report endpoint and the auto-hide rule (3 distinct reporters with open reports)
     - _Requirements: 7.2, 7.3_
-  - [ ] 10.3 Add admin views for reports with "resolve" and "suspend rider" actions, and for clearing `hidden_pending_review`
+  - [x] 10.3 Add admin views for reports with "resolve" and "suspend rider" actions, and for clearing `hidden_pending_review`
     - _Requirements: 7.4_
-  - [ ]* 10.4 Write tests for the auto-hide rule and block effects on matching
+  - [x]* 10.4 Write tests for the auto-hide rule and block effects on matching
     - _Requirements: 7.1, 7.3_
 
-- [ ] 11. Build the night-session interface
-  - [ ] 11.1 Build the `GhostAvatar` component: faded floating ghost without a crew, solid on a snowboard with a crew, static when reduced motion is on
+- [x] 11. Build the day-session interface
+  - [x] 11.1 Build the `GhostAvatar` component: faded floating ghost without a crew, solid on a snowboard with a crew, static when reduced motion is on
     - _Requirements: 9.1, 9.5_
-  - [ ] 11.2 Build the `NightTimeline` component (10:00–23:00, lift lights, ghosts at check-in times) in public and logged-in versions
+  - [x] 11.2 Build the `DayTimeline` component (10:00–23:00, lift lights, ghosts at check-in times) in public and logged-in versions
     - _Requirements: 4.7, 9.2_
-  - [ ] 11.3 Build the landing page with tonight's timeline for each venue and the pitch
+  - [x] 11.3 Build the landing page with today's timeline for each venue and the pitch
     - _Requirements: 4.7, 9.2_
-  - [ ] 11.4 Build the night view (home) and the check-in create/edit page
+  - [x] 11.4 Build the day view (home) and the check-in create/edit page
     - _Requirements: 4.1–4.5_
-  - [ ] 11.5 Build the check-in detail page with match cards, reasons and the "Ride together?" button, plus the safety tips modal before the first request
+  - [x] 11.5 Build the check-in detail page with match cards, reasons and the "Ride together?" button, plus the safety tips modal before the first request
     - _Requirements: 5.4, 5.5, 6.1, 7.5_
-  - [ ] 11.6 Build the requests page, the crew page with contact links and the post-session "landed it?" step
+  - [x] 11.6 Build the requests page, the crew page with contact links and the post-session "landed it?" step
     - _Requirements: 6.1–6.6, 3.4_
-  - [ ] 11.7 Add notification polling every 60 seconds with an unread badge
+  - [x] 11.7 Add notification polling every 60 seconds with an unread badge
     - _Requirements: 5.6_
-  - [ ] 11.8 Add block and report actions on match and crew cards
+  - [x] 11.8 Add block and report actions on match and crew cards
     - _Requirements: 7.1, 7.2_
 
-- [ ] 12. Checkpoint: two riders can check in, see each other as matches, send and accept a request, and see each other's contact links
+- [x] 12. Checkpoint: two riders can check in, see each other as matches, send and accept a request, and see each other's contact links
 
 ## Week 3: Privacy, deployment, real riders and submission
 
-- [ ] 13. Build privacy features
-  - [ ] 13.1 Build `GET me/export` returning the rider's data as a JSON file
+- [x] 13. Build privacy features
+  - [x] 13.1 Build `GET me/export` returning the rider's data as a JSON file
     - _Requirements: 8.2_
-  - [ ] 13.2 Build `DELETE me` (password required) that deletes related data and anonymises the user, and the `purge_deleted_accounts` command
+  - [x] 13.2 Build `DELETE me` (password required) that deletes related data and anonymises the user, and the `purge_deleted_accounts` command
     - _Requirements: 8.3_
-  - [ ] 13.3 Build the settings page with blocked riders, export, delete account and the privacy notice
+  - [x] 13.3 Build the settings page with blocked riders, export, delete account and the privacy notice
     - _Requirements: 7.1, 8.2–8.4_
-  - [ ]* 13.4 Write tests for deletion and the 30-day purge, including the open-report exception
+  - [x]* 13.4 Write tests for deletion and the 30-day purge, including the open-report exception
     - _Requirements: 8.3_
 
-- [ ] 14. Add demo data
+- [x] 14. Add demo data
   - Build `seed_demo` (about 15 riders marked `is_demo`, check-ins for the next 7 days) and `clear_demo`
   - Show a "Demo" badge on demo riders
   - _Requirements: 10.2_
 
 - [ ] 15. Deploy to Hetzner
-  - [ ] 15.1 Write the production Dockerfiles, `deploy/docker-compose.yml` and the `Caddyfile` with security headers and a CSP that blocks third-party scripts
+  - [x] 15.1 Write the production Dockerfiles, `deploy/docker-compose.yml` and the `Caddyfile` with security headers and a CSP that blocks third-party scripts
     - _Requirements: 8.5, 10.1_
-  - [ ] 15.2 Add systemd timers for `notify_ended_sessions`, `purge_deleted_accounts` and the nightly `pg_dump` to a Storage Box
+  - [x] 15.2 Add systemd timers for `notify_ended_sessions`, `purge_deleted_accounts` and the nightly `pg_dump` to a Storage Box
     - _Requirements: 6.6, 8.3_
   - [ ] 15.3 Write `.gitlab-ci.yml` with lint, tests, `pip-audit`, `npm audit`, image build and a manual SSH deploy job (merged through a merge request)
   - [ ] 15.4 Set up the server: SSH keys only, Hetzner firewall (22, 80, 443), automatic security updates, DNS for `snowrebels.com`, `.env` on the server
@@ -160,6 +160,6 @@ Target: submit before **December 4, 2026**.
 - [ ] 17. Prepare the submission
   - [ ] 17.1 Finish the README: setup, stack, architecture and a "How Kiro was used" section (specs, steering, hooks)
     - _Requirements: 10.4_
-  - [ ] 17.2 Record the demo video (under 3 minutes): problem, live demo of the night view and crew flow, real rider numbers, Kiro usage
+  - [ ] 17.2 Record the demo video (under 3 minutes): problem, live demo of the day view and crew flow, real rider numbers, Kiro usage
   - [ ] 17.3 Check the 2026 Devpost rules, make the GitLab project public with `.kiro/` included, and submit to Costume Contest and Best Startup Project before December 4
     - _Requirements: 10.3_
