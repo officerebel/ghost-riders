@@ -1,0 +1,9 @@
+[Unit]
+Description=Ghost Riders: ask crews about ended sessions every 15 minutes
+
+[Timer]
+OnCalendar=*:0/15
+Persistent=true
+
+[Install]
+WantedBy=timers.target
