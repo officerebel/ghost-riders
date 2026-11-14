@@ -11,7 +11,17 @@ from rest_framework import status
 from rest_framework.exceptions import APIException, ValidationError
 
 from accounts.models import User
+from notifications.services import notify_new_match
+from riders.models import TrickGoalStatus
 from riders.services import get_profile
+from sessions_app.matching import (
+    MatchResult,
+    RiderSnapshot,
+    overlap,
+    score_match,
+    trick_key,
+    weights_from_settings,
+)
 from sessions_app.models import MIN_DURATION, CheckIn, CheckInStatus
 from venues.models import Venue
 
@@ -90,7 +100,11 @@ def create_checkin(user: User, *, venue: Venue, day: date, start: time, end: tim
     if not get_profile(user).is_complete:
         raise ProfileIncomplete()
     slot = build_slot(venue, day, start, end)
-    return _save(CheckIn(rider=user, venue=slot.venue, start_at=slot.start_at, end_at=slot.end_at))
+    checkin = _save(
+        CheckIn(rider=user, venue=slot.venue, start_at=slot.start_at, end_at=slot.end_at)
+    )
+    notify_matches_of_new_checkin(checkin)
+    return checkin
 
 
 def is_editable(checkin: CheckIn) -> bool:
@@ -160,3 +174,99 @@ def venue_timeline(venue: Venue, day: date) -> dict:
         "total_riders": len({rid for rid, _, _ in rows}),
         "blocks": blocks,
     }
+
+
+# --- Matching (Requirement 5) ---------------------------------------------------------
+
+
+def hidden_rider_ids(user: User) -> set[int]:
+    """Riders who must never see ``user`` or be seen by them (Requirement 5.2).
+
+    Blocks are added in task 10; until then nobody is hidden this way.
+    """
+    return set()
+
+
+def _snapshot(user: User) -> RiderSnapshot:
+    profile = user.profile
+    working_on = {
+        trick_key(goal.trick_id, goal.custom_name): goal.display_name
+        for goal in user.trick_goals.all()
+        if goal.status == TrickGoalStatus.WORKING_ON
+    }
+    return RiderSnapshot(
+        level=profile.level,
+        styles=frozenset(profile.styles),
+        age_band=profile.age_band,
+        working_on=working_on,
+    )
+
+
+@dataclass(frozen=True)
+class Match:
+    checkin: CheckIn
+    overlap_start: datetime
+    overlap_end: datetime
+    result: MatchResult
+
+
+def candidate_checkins(checkin: CheckIn):
+    """Other riders' visible check-ins at the same venue that overlap by 30+ minutes."""
+    now = timezone.now()
+    if checkin.status != CheckInStatus.ACTIVE or checkin.end_at <= now:
+        return []
+    qs = (
+        visible_checkins()
+        .filter(
+            venue=checkin.venue,
+            end_at__gt=now,
+            start_at__lte=checkin.end_at - MIN_DURATION,
+            end_at__gte=checkin.start_at + MIN_DURATION,
+        )
+        .exclude(rider=checkin.rider)
+        .exclude(rider_id__in=hidden_rider_ids(checkin.rider))
+        .select_related("rider", "rider__profile", "venue")
+        .prefetch_related("rider__trick_goals__trick")
+    )
+    return [
+        other
+        for other in qs
+        if overlap(checkin.start_at, checkin.end_at, other.start_at, other.end_at) >= MIN_DURATION
+    ]
+
+
+def find_matches(checkin: CheckIn) -> list[Match]:
+    """Ranked matches: highest score first, then longest overlap (Requirement 5.3)."""
+    candidates = candidate_checkins(checkin)
+    if not candidates:
+        return []
+    me = (
+        User.objects.select_related("profile")
+        .prefetch_related("trick_goals__trick")
+        .get(pk=checkin.rider_id)
+    )
+    mine = _snapshot(me)
+    weights = weights_from_settings()
+    matches = [
+        Match(
+            checkin=other,
+            overlap_start=max(checkin.start_at, other.start_at),
+            overlap_end=min(checkin.end_at, other.end_at),
+            result=score_match(mine, _snapshot(other.rider), weights),
+        )
+        for other in candidates
+    ]
+    matches.sort(key=lambda m: (-m.result.score, -(m.overlap_end - m.overlap_start), m.checkin.pk))
+    return matches
+
+
+def notify_matches_of_new_checkin(checkin: CheckIn) -> int:
+    """Tell riders whose check-ins match a new check-in (Requirement 5.6)."""
+    sent = 0
+    for other in candidate_checkins(checkin):
+        # The new rider must also be visible to them (blocks work both ways).
+        if checkin.rider_id in hidden_rider_ids(other.rider):
+            continue
+        if notify_new_match(other.rider, checkin_id=other.pk):
+            sent += 1
+    return sent
