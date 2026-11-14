@@ -76,3 +76,82 @@ class MatchSerializer(serializers.Serializer):
             "score": match.score,
             "reasons": match.reasons,
         }
+
+
+def _rider_card(user) -> dict:
+    """Public facts about a rider. Never the email address or contact link."""
+    profile = user.profile
+    return {
+        "id": user.pk,
+        "display_name": user.display_name,
+        "is_demo": user.is_demo,
+        "level": profile.level,
+        "styles": profile.styles,
+        "age_band": profile.age_band,
+    }
+
+
+class RideRequestInputSerializer(serializers.Serializer):
+    sender_checkin = serializers.IntegerField(min_value=1)
+    receiver_checkin = serializers.IntegerField(min_value=1)
+    message = serializers.CharField(max_length=200, allow_blank=True, required=False, default="")
+    safety_tips_accepted = serializers.BooleanField(required=False, default=False)
+
+
+class RideRequestSerializer(serializers.Serializer):
+    """A ride request as one of its two riders sees it.
+
+    The sender sees a declined request as "not_this_time" (Requirement 6.3). No contact
+    links here: those are only in CrewMemberSerializer.
+    """
+
+    def to_representation(self, request) -> dict:
+        viewer = self.context["user"]
+        outgoing = request.sender_id == viewer.pk
+        mine = request.sender_checkin if outgoing else request.receiver_checkin
+        theirs = request.receiver_checkin if outgoing else request.sender_checkin
+        other = request.receiver if outgoing else request.sender
+        zone = ZoneInfo(mine.venue.timezone)
+        start = max(mine.start_at, theirs.start_at).astimezone(zone)
+        end = min(mine.end_at, theirs.end_at).astimezone(zone)
+        status = request.status
+        if outgoing and status == "declined":
+            status = "not_this_time"
+        return {
+            "id": request.pk,
+            "direction": "outgoing" if outgoing else "incoming",
+            "status": status,
+            "message": request.message,
+            "my_checkin": mine.pk,
+            "other_checkin": theirs.pk,
+            "other_rider": _rider_card(other),
+            "venue": mine.venue.slug,
+            "date": start.date().isoformat(),
+            "overlap_start": start.strftime("%H:%M"),
+            "overlap_end": end.strftime("%H:%M"),
+            "created_at": request.created_at,
+            "responded_at": request.responded_at,
+        }
+
+
+class CrewMemberSerializer(serializers.Serializer):
+    """A rider in an accepted crew. The ONLY serializer besides OwnProfileSerializer that
+    includes ``contact_link`` (Requirement 6.4)."""
+
+    def to_representation(self, member) -> dict:
+        zone = ZoneInfo(member.checkin.venue.timezone)
+        return {
+            **_rider_card(member.user),
+            "contact_link": member.user.profile.contact_link,
+            "checkin_id": member.checkin.pk,
+            "ride_request_id": member.ride_request.pk,
+            "start_time": member.checkin.start_at.astimezone(zone).strftime("%H:%M"),
+            "end_time": member.checkin.end_at.astimezone(zone).strftime("%H:%M"),
+        }
+
+
+class FeedbackInputSerializer(serializers.Serializer):
+    happened = serializers.BooleanField()
+    landed_trick_goals = serializers.ListField(
+        child=serializers.IntegerField(min_value=1), required=False, default=list, max_length=20
+    )
