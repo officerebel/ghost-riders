@@ -2,6 +2,7 @@
 import { AGE_BANDS, LEVELS, STYLES } from '@/api/choices'
 import type { AgeBand, Level, Style, Venue } from '@/api/types'
 import ChoiceChips from '@/components/ChoiceChips.vue'
+import ContactLinkField from '@/components/ContactLinkField.vue'
 
 /** The riding-profile inputs, shared by onboarding steps and the profile page. */
 export interface ProfileDraft {
@@ -83,30 +84,10 @@ const draft = defineModel<ProfileDraft>({ required: true })
           {{ errors.bio.join(' ') }}
         </p>
       </div>
-      <div class="field">
-        <label for="contact">Contact link <span class="muted">(optional)</span></label>
-        <input
-          id="contact"
-          v-model="draft.contact_link"
-          type="url"
-          inputmode="url"
-          placeholder="https://wa.me/31612345678"
-          aria-describedby="contact-hint"
-          :aria-invalid="errors.contact_link ? 'true' : undefined"
-        >
-        <span
-          id="contact-hint"
-          class="field-hint"
-        >
-          A WhatsApp or Instagram link. Only shown to riders after you both agree to ride together.
-        </span>
-        <p
-          v-if="errors.contact_link"
-          class="field-error"
-        >
-          {{ errors.contact_link.join(' ') }}
-        </p>
-      </div>
+      <ContactLinkField
+        v-model="draft.contact_link"
+        :errors="errors.contact_link"
+      />
     </template>
   </div>
 </template>
