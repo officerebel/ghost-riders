@@ -4,7 +4,7 @@
 
 Ghost Riders helps snowboarders who ride indoor snow venues alone find people to ride with. You make a profile with your level, styles, trick goals and age range. Then you check in for when you plan to ride, and the app shows who else rides at the same time with similar goals. When you both say yes, you see each other's contact link and meet on the slope.
 
-Made by [Luxerebels](https://luxerebels.nl) for [Kiroween 2026](https://kiroween.devpost.com/). Live at [snowrebels.com](https://snowrebels.com) (coming soon).
+Made by [Luxerebels](https://luxerebels.nl) for [Kiroween 2026](https://kiroween.devpost.com/). Live at [snowboardrebels.com](https://snowboardrebels.com) (coming soon).
 
 Not affiliated with or endorsed by SnowWorld or any other venue.
 
@@ -42,7 +42,7 @@ flowchart LR
     Timers -->|nightly pg_dump| Backup["Hetzner Storage Box"]
 ```
 
-- **One origin.** The app and the API share `snowrebels.com`, so Django's session cookies and CSRF protection work without tokens in the browser.
+- **One origin.** The app and the API share `snowboardrebels.com`, so Django's session cookies and CSRF protection work without tokens in the browser.
 - **Business rules in services.** Each Django app keeps its rules in `services.py`. Views and serializers stay thin.
 - **Matching is a pure function.** `sessions_app/matching.py` has no database access. The weights live in one setting, `MATCH_WEIGHTS`.
 - **The database enforces the hard rules.** A PostgreSQL exclusion constraint stops a rider from having two check-ins at the same time, even under parallel requests.
@@ -114,7 +114,7 @@ npm run typecheck && npm run lint && npm run build
 
 ## Deployment
 
-Production runs on one Hetzner server with Docker Compose: Caddy, Django with Gunicorn, and PostgreSQL. The files and the server steps are in [deploy/README.md](deploy/README.md). GitLab CI runs lint, tests, `pip-audit` and `npm audit`, builds the images and has a manual deploy job.
+For now Ghost Riders runs on a shared Hetzner staging server with Docker Compose: Caddy, Django with Gunicorn, and PostgreSQL, behind the server's nginx, which handles HTTPS. The files and the server steps are in [deploy/README.md](deploy/README.md). GitLab CI runs lint, tests, `pip-audit` and `npm audit`, builds the images and deploys every push to `main`.
 
 ## How Kiro was used
 

@@ -22,8 +22,9 @@ USER app
 
 EXPOSE 8000
 
+# Sends the site's Host header: ALLOWED_HOSTS only contains SITE_DOMAIN in production.
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
-  CMD python -c "import urllib.request,sys; urllib.request.urlopen('http://127.0.0.1:8000/api/health/', timeout=4)" || exit 1
+  CMD python -c "import os,urllib.request as u; u.urlopen(u.Request('http://127.0.0.1:8000/api/health/', headers={'Host': os.environ.get('SITE_DOMAIN', 'localhost')}), timeout=4)" || exit 1
 
 # Migrations and collectstatic run on every start, then Gunicorn takes over.
 CMD ["sh", "-c", "python manage.py migrate --noinput && python manage.py collectstatic --noinput && exec gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3 --timeout 30 --access-logfile - --forwarded-allow-ips='*'"]

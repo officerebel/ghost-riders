@@ -6,7 +6,7 @@ Ghost Riders is a single web application: a Vue 3 frontend served by the same ho
 
 The design aims for the smallest system that meets the requirements and can be built by one person in three weeks:
 
-- **One server, one domain.** The frontend and API share an origin (`snowrebels.com`), so Django's session cookies and CSRF protection work without CORS or tokens in the browser.
+- **One server, one domain.** The frontend and API share an origin (`snowboardrebels.com`), so Django's session cookies and CSRF protection work without CORS or tokens in the browser.
 - **Django does the heavy lifting.** Built-in auth, the ORM, the admin panel (for moderation, venues and tricks) and migrations.
 - **No real-time infrastructure.** In-app notifications are fetched by the frontend every 60 seconds. This is enough for planning sessions hours or days ahead.
 - **Business rules live in a service layer**, not in views or serializers, so they are easy to test and reuse.
@@ -329,14 +329,14 @@ The public timeline groups check-ins into 1-hour blocks and returns only counts.
 
 ## Deployment (Hetzner)
 
-- **Server:** the smallest shared-vCPU Hetzner Cloud server with 4 GB RAM, Ubuntu LTS, in Nuremberg, Falkenstein or Helsinki.
-- **Domain:** `snowrebels.com` (and `www.snowrebels.com` redirecting to it), with A/AAAA records pointing to the server. Caddy gets the certificates automatically.
+- **Server:** for now, the shared officerebels staging server on Hetzner (65.21.53.225, Helsinki, 4 GB RAM), next to other projects. A server of its own can come later.
+- **Domain:** `snowboardrebels.com` (and `www.snowboardrebels.com` redirecting to it), with A records pointing to the server. The host's nginx terminates TLS (certbot certificates) and forwards the domain to Caddy on `127.0.0.1:9030`; Caddy serves the app, routes to Django and sets the security headers.
 - **Docker Compose services:** `caddy`, `web` (Django + Gunicorn, runs migrations on deploy), `db` (PostgreSQL 16 with a named volume).
 - **Scheduled jobs** (systemd timers on the host running `docker compose exec web python manage.py ...`):
   - every 15 min: `notify_ended_sessions`
   - daily: `purge_deleted_accounts`
   - nightly: `pg_dump` to a Hetzner Storage Box, keeping 14 days
-- **Deploy:** GitLab CI builds the frontend and backend images. Deploy is a manual CI job that connects over SSH (key stored as a protected, masked CI variable) and runs `docker compose pull && docker compose up -d`.
+- **Deploy:** GitLab CI builds the frontend and backend images on the officerebels Hetzner runner (tag `hetzner-runner`). Every push to `main` deploys to the staging server: the job connects over SSH with the runner's key, copies `docker-compose.yml` and the `Caddyfile`, sets `IMAGE_TAG` and runs `docker compose pull && docker compose up -d`, then waits for `/api/health/`.
 - **Demo data:** `python manage.py seed_demo` creates about 15 riders marked `is_demo`, each with a "Demo" badge in the UI, plus check-ins for the next 7 days. `python manage.py clear_demo` removes them.
 
 ## Testing strategy

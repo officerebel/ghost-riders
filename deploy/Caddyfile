@@ -1,5 +1,18 @@
-# Caddy for snowrebels.com (design "Components", Requirement 8.5).
-# SITE_DOMAIN and DJANGO_ADMIN_PATH come from the environment (see docker-compose.yml).
+# Caddy for snowboardrebels.com (design "Components", Requirement 8.5).
+#
+# Caddy runs behind the nginx on the host, which terminates TLS for every site on the
+# server. Caddy listens on plain HTTP inside the container; Compose publishes it on
+# 127.0.0.1 only (see docker-compose.yml), and deploy/nginx/ forwards the domain to it.
+# DJANGO_ADMIN_PATH comes from the environment.
+{
+	auto_https off
+	admin off
+	servers {
+		# nginx connects through the Docker bridge, so trust X-Forwarded-* from private
+		# ranges. That keeps X-Forwarded-Proto "https", which Django needs for secure cookies.
+		trusted_proxies static private_ranges
+	}
+}
 
 (security_headers) {
 	header {
@@ -16,28 +29,20 @@
 	}
 }
 
-www.{$SITE_DOMAIN} {
-	import security_headers
-	redir https://{$SITE_DOMAIN}{uri} permanent
-}
-
-{$SITE_DOMAIN} {
+:80 {
 	import security_headers
 	encode zstd gzip
-
 	# API and the Django admin go to Gunicorn.
 	@django path /api/* /{$DJANGO_ADMIN_PATH}*
 	handle @django {
 		reverse_proxy web:8000
 	}
-
 	# Django static files (admin CSS and JS), collected into a shared volume.
 	handle_path /static/* {
 		root * /srv/static
 		header Cache-Control "public, max-age=604800"
 		file_server
 	}
-
 	# The Vue app. Hashed assets are cached long; everything else falls back to index.html.
 	handle {
 		root * /srv/app
@@ -46,7 +51,6 @@ www.{$SITE_DOMAIN} {
 		try_files {path} /index.html
 		file_server
 	}
-
 	# No access log on purpose: password reset links carry a token in the query string,
 	# and tokens must never be logged (Requirement 8.6). Gunicorn logs API requests.
 }
