@@ -220,6 +220,16 @@ function entryDetails(entry: { inCrew: boolean; matchCount?: number }): string {
           <span>{{ entry.checkIn.venue.name }}</span>
           <span class="muted">{{ entryDetails(entry) }}</span>
         </span>
+        <!-- Links for this check-in, such as "Matches" and "Edit" on the day view. -->
+        <span
+          v-if="$slots.actions"
+          class="day-timeline__actions"
+        >
+          <slot
+            name="actions"
+            :check-in="entry.checkIn"
+          />
+        </span>
       </li>
     </ul>
   </section>
@@ -398,6 +408,14 @@ function entryDetails(entry: { inCrew: boolean; matchCount?: number }): string {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  flex: 1;
+}
+
+.day-timeline__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
 }
 
 /* Lift lights blink on one after another; the crowd ghosts bob. Off with reduced motion. */

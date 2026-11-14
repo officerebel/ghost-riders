@@ -72,6 +72,18 @@ export const router = createRouter({
       meta: { title: 'Your day', requiresAuth: true, requiresCompleteProfile: true },
     },
     {
+      path: '/checkins/new',
+      name: 'checkin-new',
+      component: () => import('@/views/CheckInView.vue'),
+      meta: { title: 'Check in', requiresAuth: true, requiresCompleteProfile: true },
+    },
+    {
+      path: '/checkins/:id(\\d+)/edit',
+      name: 'checkin-edit',
+      component: () => import('@/views/CheckInView.vue'),
+      meta: { title: 'Edit check-in', requiresAuth: true },
+    },
+    {
       path: '/profile',
       name: 'profile',
       component: () => import('@/views/ProfileView.vue'),

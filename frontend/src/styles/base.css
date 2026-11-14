@@ -146,6 +146,8 @@ a {
 .field input[type='password'],
 .field input[type='text'],
 .field input[type='url'],
+.field input[type='date'],
+.field input[type='time'],
 .field textarea,
 .field select {
   min-height: var(--tap-size);
