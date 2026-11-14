@@ -14,12 +14,16 @@ const pinia = createPinia()
 app.use(pinia)
 app.use(router)
 
-// The session expired or the rider logged out in another tab.
-onUnauthorized(() => {
-  useAuthStore(pinia).clearSession()
+// A 401/403 can mean the session expired (or the rider logged out in another tab), or that
+// a logged-in rider isn't allowed to do something. Re-check the session to tell them apart.
+onUnauthorized(async () => {
+  const auth = useAuthStore(pinia)
+  await auth.refresh()
+  if (auth.isLoggedIn) return
+  auth.clearSession()
   const current = router.currentRoute.value
   if (current.meta.requiresAuth) {
-    void router.push({ name: 'login', query: { next: current.fullPath } })
+    await router.push({ name: 'login', query: { next: current.fullPath } })
   }
 })
 

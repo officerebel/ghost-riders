@@ -4,7 +4,7 @@
  * - Same origin as the API, so the session cookie is sent automatically.
  * - Unsafe methods send the CSRF token from the `csrftoken` cookie.
  * - Errors use the shared format `{ detail, fields }` and are thrown as ApiError.
- * - A 401 calls the handler registered with onUnauthorized (redirect to login).
+ * - A 401/403 calls the handler registered with onUnauthorized, which re-checks the session.
  */
 
 const GENERIC_ERROR = 'Something went wrong. Please try again.'
@@ -89,7 +89,11 @@ async function request<T>(
   const data: unknown = await response.json().catch(() => ({}))
 
   if (!response.ok) {
-    if (response.status === 401 && !options.silentAuth) unauthorizedHandler?.()
+    // With session auth, DRF answers "not logged in" with 403 (no WWW-Authenticate header),
+    // so both codes ask the handler to re-check the session.
+    if ((response.status === 401 || response.status === 403) && !options.silentAuth) {
+      unauthorizedHandler?.()
+    }
     throw new ApiError(response.status, (data ?? {}) as ApiErrorBody)
   }
   return data as T

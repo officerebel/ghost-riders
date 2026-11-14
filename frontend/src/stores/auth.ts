@@ -26,6 +26,12 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
+  /** Ask the server again whether the session is still valid. */
+  function refresh(): Promise<void> {
+    loading ??= fetchMe()
+    return loading
+  }
+
   function ensureLoaded(): Promise<void> {
     if (loaded.value) return Promise.resolve()
     loading ??= fetchMe()
@@ -55,5 +61,5 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
-  return { me, loaded, isLoggedIn, ensureLoaded, clearSession, login, signup, logout }
+  return { me, loaded, isLoggedIn, ensureLoaded, refresh, clearSession, login, signup, logout }
 })
