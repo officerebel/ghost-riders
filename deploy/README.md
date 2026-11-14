@@ -14,7 +14,7 @@ internet ─▶ nginx (host, TLS) ─▶ 127.0.0.1:9030 Caddy ─┬─▶ web (
 |---|---|
 | `docker-compose.yml` | `caddy`, `web` and `db`. Only Caddy publishes a port, on 127.0.0.1. |
 | `Caddyfile` | Security headers, CSP, `/api` and the admin to Django, `/static`, the Vue app |
-| `nginx/snowboardrebels.com.conf` | The host's nginx site: forwards the domain to Caddy, `www` redirects |
+| `nginx/snowboardrebel.com.conf` | The host's nginx site: forwards the domain to Caddy, `www` redirects |
 | `systemd/` | Timers: `notify_ended_sessions` every 15 min, `purge_deleted_accounts` daily, database backup nightly |
 | `backup.sh` | `pg_dump` to the Storage Box, 14 rotating slots |
 
@@ -26,7 +26,7 @@ Every push to `main` runs the pipeline in `.gitlab-ci.yml`. After lint, tests an
 
 Run these yourself: the `deploy` user needs a password for sudo.
 
-1. **DNS** (GoDaddy): A records for `@` and `www` pointing to `65.21.53.225`. Remove the parking records and domain forwarding. Check with `dig +short snowboardrebels.com`.
+1. **DNS** (GoDaddy): A records for `@` and `www` pointing to `65.21.53.225`. Remove the parking records and domain forwarding. Check with `dig +short snowboardrebel.com`.
 
 2. **App folder:**
 
@@ -41,7 +41,7 @@ Run these yourself: the `deploy` user needs a password for sudo.
    ```bash
    DJANGO_SECRET_KEY=        # python3 -c 'import secrets; print(secrets.token_urlsafe(64))'
    DJANGO_ADMIN_PATH=        # not admin/, e.g. beheer-<random>/ (ends with /)
-   SITE_DOMAIN=snowboardrebels.com
+   SITE_DOMAIN=snowboardrebel.com
    POSTGRES_DB=ghostriders
    POSTGRES_USER=ghostriders
    POSTGRES_PASSWORD=        # python3 -c 'import secrets; print(secrets.token_urlsafe(32))'
@@ -49,7 +49,7 @@ Run these yourself: the `deploy` user needs a password for sudo.
    EMAIL_PORT=587
    EMAIL_HOST_USER=
    EMAIL_HOST_PASSWORD=
-   DEFAULT_FROM_EMAIL=Ghost Riders <no-reply@snowboardrebels.com>
+   DEFAULT_FROM_EMAIL=Ghost Riders <no-reply@snowboardrebel.com>
    IMAGE_TAG=latest
    CADDY_PORT=9030
    ```
@@ -60,12 +60,12 @@ Run these yourself: the `deploy` user needs a password for sudo.
 
    ```bash
    # from your Mac, in the repo
-   scp deploy/nginx/snowboardrebels.com.conf staging:/tmp/
+   scp deploy/nginx/snowboardrebel.com.conf staging:/tmp/
    # on the server
-   sudo cp /tmp/snowboardrebels.com.conf /etc/nginx/sites-available/snowboardrebels.com
-   sudo ln -s /etc/nginx/sites-available/snowboardrebels.com /etc/nginx/sites-enabled/
+   sudo cp /tmp/snowboardrebel.com.conf /etc/nginx/sites-available/snowboardrebel.com
+   sudo ln -s /etc/nginx/sites-available/snowboardrebel.com /etc/nginx/sites-enabled/
    sudo nginx -t && sudo systemctl reload nginx
-   sudo certbot --nginx -d snowboardrebels.com -d www.snowboardrebels.com --redirect
+   sudo certbot --nginx -d snowboardrebel.com -d www.snowboardrebel.com --redirect
    ```
 
 5. **First deploy:** push to `main` (or retry the `deploy-staging` job). Then create the admin account:
@@ -76,7 +76,7 @@ Run these yourself: the `deploy` user needs a password for sudo.
    docker compose --env-file ../.env exec web python manage.py createsuperuser
    ```
 
-   The admin is at `https://snowboardrebels.com/<DJANGO_ADMIN_PATH>`.
+   The admin is at `https://snowboardrebel.com/<DJANGO_ADMIN_PATH>`.
 
 6. **Timers** (optional on staging):
 
@@ -94,7 +94,7 @@ Run these yourself: the `deploy` user needs a password for sudo.
 ```bash
 ssh staging "cd /opt/ghost-riders/deploy && docker compose --env-file ../.env ps"
 ssh staging "cd /opt/ghost-riders/deploy && docker compose --env-file ../.env logs --tail 100 web"
-ssh staging "curl -s -H 'Host: snowboardrebels.com' http://127.0.0.1:9030/api/health/"
+ssh staging "curl -s -H 'Host: snowboardrebel.com' http://127.0.0.1:9030/api/health/"
 ```
 
 ## Restore a backup

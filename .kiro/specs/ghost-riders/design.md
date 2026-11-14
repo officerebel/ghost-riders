@@ -6,7 +6,7 @@ Ghost Riders is a single web application: a Vue 3 frontend served by the same ho
 
 The design aims for the smallest system that meets the requirements and can be built by one person in three weeks:
 
-- **One server, one domain.** The frontend and API share an origin (`snowboardrebels.com`), so Django's session cookies and CSRF protection work without CORS or tokens in the browser.
+- **One server, one domain.** The frontend and API share an origin (`snowboardrebel.com`), so Django's session cookies and CSRF protection work without CORS or tokens in the browser.
 - **Django does the heavy lifting.** Built-in auth, the ORM, the admin panel (for moderation, venues and tricks) and migrations.
 - **No real-time infrastructure.** In-app notifications are fetched by the frontend every 60 seconds. This is enough for planning sessions hours or days ahead.
 - **Business rules live in a service layer**, not in views or serializers, so they are easy to test and reuse.
@@ -330,7 +330,7 @@ The public timeline groups check-ins into 1-hour blocks and returns only counts.
 ## Deployment (Hetzner)
 
 - **Server:** for now, the shared officerebels staging server on Hetzner (65.21.53.225, Helsinki, 4 GB RAM), next to other projects. A server of its own can come later.
-- **Domain:** `snowboardrebels.com` (and `www.snowboardrebels.com` redirecting to it), with A records pointing to the server. The host's nginx terminates TLS (certbot certificates) and forwards the domain to Caddy on `127.0.0.1:9030`; Caddy serves the app, routes to Django and sets the security headers.
+- **Domain:** `snowboardrebel.com` (and `www.snowboardrebel.com` redirecting to it), with A records pointing to the server. The host's nginx terminates TLS (certbot certificates) and forwards the domain to Caddy on `127.0.0.1:9030`; Caddy serves the app, routes to Django and sets the security headers.
 - **Docker Compose services:** `caddy`, `web` (Django + Gunicorn, runs migrations on deploy), `db` (PostgreSQL 16 with a named volume).
 - **Scheduled jobs** (systemd timers on the host running `docker compose exec web python manage.py ...`):
   - every 15 min: `notify_ended_sessions`

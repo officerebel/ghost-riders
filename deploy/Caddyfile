@@ -1,4 +1,4 @@
-# Caddy for snowboardrebels.com (design "Components", Requirement 8.5).
+# Caddy for snowboardrebel.com (design "Components", Requirement 8.5).
 #
 # Caddy runs behind the nginx on the host, which terminates TLS for every site on the
 # server. Caddy listens on plain HTTP inside the container; Compose publishes it on

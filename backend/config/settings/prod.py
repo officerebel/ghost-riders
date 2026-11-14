@@ -1,4 +1,4 @@
-"""Production settings for snowboardrebels.com on Hetzner, behind nginx and Caddy."""
+"""Production settings for snowboardrebel.com on Hetzner, behind nginx and Caddy."""
 
 from .base import *  # noqa: F403
 from .base import env, env_list

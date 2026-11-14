@@ -349,7 +349,7 @@
         "timestamp": 1794663385331
       }
     ],
-    "15.4 Set up the shared staging server (65.21.53.225): DNS for `snowboardrebels.com`, the nginx site and certificate, `/opt/ghost-riders/.env`": [
+    "15.4 Set up the shared staging server (65.21.53.225): DNS for `snowboardrebel.com`, the nginx site and certificate, `/opt/ghost-riders/.env`": [
       {
         "executionId": "4bb77d48-3d79-4e39-a15a-d1d248396456",
         "chatSessionId": "sess_a3c265c9-2399-46e7-a1ba-b8d369f80e54",

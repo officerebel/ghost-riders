@@ -149,7 +149,7 @@ Target: submit before **December 4, 2026**.
   - [x] 15.2 Add systemd timers for `notify_ended_sessions`, `purge_deleted_accounts` and the nightly `pg_dump` to a Storage Box
     - _Requirements: 6.6, 8.3_
   - [ ] 15.3 Write `.gitlab-ci.yml` with lint, tests, `pip-audit`, `npm audit`, image build on the Hetzner runner and an SSH deploy to the staging server on every push to `main` (merged through a merge request)
-  - [ ] 15.4 Set up the shared staging server (65.21.53.225): DNS for `snowboardrebels.com`, the nginx site and certificate, `/opt/ghost-riders/.env`
+  - [ ] 15.4 Set up the shared staging server (65.21.53.225): DNS for `snowboardrebel.com`, the nginx site and certificate, `/opt/ghost-riders/.env`
     - _Requirements: 8.1, 10.1_
   - [ ] 15.5 Run the manual smoke checklist against the live URL
 
