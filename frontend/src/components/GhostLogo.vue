@@ -1,0 +1,32 @@
+<template>
+  <svg
+    viewBox="0 0 64 64"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path
+      d="M32 8c-11 0-19 8.5-19 19.5V52l6-4.5 6.5 4.5 6.5-4.5 6.5 4.5 6.5-4.5 6 4.5V27.5C51 16.5 43 8 32 8z"
+      fill="var(--color-text)"
+    />
+    <circle
+      cx="25"
+      cy="28"
+      r="3.5"
+      fill="var(--color-bg)"
+    />
+    <circle
+      cx="39"
+      cy="28"
+      r="3.5"
+      fill="var(--color-bg)"
+    />
+    <rect
+      x="10"
+      y="55"
+      width="44"
+      height="4"
+      rx="2"
+      fill="var(--color-orange)"
+    />
+  </svg>
+</template>
