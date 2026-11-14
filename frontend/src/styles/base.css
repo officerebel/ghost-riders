@@ -240,8 +240,16 @@ fieldset {
   font-weight: 600;
 }
 
+/* Drawn with borders instead of a ✓ character, which some fonts don't have. */
 .chip[aria-pressed='true']::before,
 .chip[aria-checked='true']::before {
-  content: '✓ ';
-  color: var(--color-orange);
+  content: '';
+  display: inline-block;
+  width: 0.35em;
+  height: 0.7em;
+  margin: 0 0.5em 0.15em 0;
+  border: solid var(--color-orange);
+  border-width: 0 0.15em 0.15em 0;
+  transform: rotate(45deg);
+  vertical-align: middle;
 }
