@@ -5,7 +5,7 @@
 # and an SSH key that the deploy user on the staging server accepts.
 #
 # Every push to main deploys to the staging server (65.21.53.225), where the host's nginx
-# serves snowboardrebels.com. No secret CI/CD variables are needed: registry access uses
+# serves snowboardrebel.com. No secret CI/CD variables are needed: registry access uses
 # the job token, and the app's secrets live only in /opt/ghost-riders/.env on the server.
 stages: [lint, test, audit, build, deploy]
 
@@ -13,7 +13,7 @@ variables:
   PIP_DISABLE_PIP_VERSION_CHECK: "1"
   WEB_IMAGE: $CI_REGISTRY_IMAGE/web
   CADDY_IMAGE: $CI_REGISTRY_IMAGE/caddy
-  SITE_DOMAIN: snowboardrebels.com
+  SITE_DOMAIN: snowboardrebel.com
   DEPLOY_HOST: 65.21.53.225
   DEPLOY_USER: deploy
   DEPLOY_DIR: /opt/ghost-riders
@@ -110,7 +110,7 @@ deploy-staging:
   resource_group: staging
   environment:
     name: staging
-    url: https://snowboardrebels.com
+    url: https://snowboardrebel.com
   variables:
     # accept-new pins the host key on first use and refuses a changed one.
     SSH_OPTS: -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15

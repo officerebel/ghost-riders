@@ -4,8 +4,8 @@
 # /opt/ghost-riders/.env (see .env.example). Nothing in this folder contains secrets.
 # The GitLab deploy job copies this file and the Caddyfile here on every deploy.
 #
-# The host's nginx terminates TLS and forwards snowboardrebels.com to Caddy on
-# 127.0.0.1:9030 (CADDY_PORT in .env, see deploy/nginx/snowboardrebels.com.conf).
+# The host's nginx terminates TLS and forwards snowboardrebel.com to Caddy on
+# 127.0.0.1:9030 (CADDY_PORT in .env, see deploy/nginx/snowboardrebel.com.conf).
 #
 #   docker compose --env-file ../.env pull && docker compose --env-file ../.env up -d
 

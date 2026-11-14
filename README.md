@@ -4,7 +4,7 @@
 
 Ghost Riders helps snowboarders who ride indoor snow venues alone find people to ride with. You make a profile with your level, styles, trick goals and age range. Then you check in for when you plan to ride, and the app shows who else rides at the same time with similar goals. When you both say yes, you see each other's contact link and meet on the slope.
 
-Made by [Luxerebels](https://luxerebels.nl) for [Kiroween 2026](https://kiroween.devpost.com/). Live at [snowboardrebels.com](https://snowboardrebels.com) (coming soon).
+Made by [Luxerebels](https://luxerebels.nl) for [Kiroween 2026](https://kiroween.devpost.com/). Live at [snowboardrebel.com](https://snowboardrebel.com) (coming soon).
 
 Not affiliated with or endorsed by SnowWorld or any other venue.
 
@@ -42,7 +42,7 @@ flowchart LR
     Timers -->|nightly pg_dump| Backup["Hetzner Storage Box"]
 ```
 
-- **One origin.** The app and the API share `snowboardrebels.com`, so Django's session cookies and CSRF protection work without tokens in the browser.
+- **One origin.** The app and the API share `snowboardrebel.com`, so Django's session cookies and CSRF protection work without tokens in the browser.
 - **Business rules in services.** Each Django app keeps its rules in `services.py`. Views and serializers stay thin.
 - **Matching is a pure function.** `sessions_app/matching.py` has no database access. The weights live in one setting, `MATCH_WEIGHTS`.
 - **The database enforces the hard rules.** A PostgreSQL exclusion constraint stops a rider from having two check-ins at the same time, even under parallel requests.
