@@ -157,6 +157,10 @@ def test_ended_session_asks_for_feedback_once_and_marks_landed(login, pair, make
         format="json",
     )
     assert response.status_code == 200
+    crew = login(a).get(f"/api/checkins/{a_in.pk}/crew/").data
+    assert crew[0]["session_ended"] is True
+    assert crew[0]["feedback_given"] is True
+    assert login(b).get(f"/api/checkins/{b_in.pk}/crew/").data[0]["feedback_given"] is False
     goal.refresh_from_db()
     assert goal.status == "landed"
     assert goal.landed_at is not None

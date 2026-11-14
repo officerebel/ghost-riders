@@ -511,6 +511,7 @@ class CrewMember:
     user: User
     checkin: CheckIn
     ride_request: RideRequest
+    session_ended: bool = False
 
 
 def crew_for(checkin: CheckIn) -> list[CrewMember]:
@@ -542,7 +543,10 @@ def crew_for(checkin: CheckIn) -> list[CrewMember]:
             continue
         if blocked_either_way(checkin.rider_id, rider.pk):
             continue
-        members.append(CrewMember(user=rider, checkin=other, ride_request=request))
+        ended = min(checkin.end_at, other.end_at) <= timezone.now()
+        members.append(
+            CrewMember(user=rider, checkin=other, ride_request=request, session_ended=ended)
+        )
     return members
 
 
