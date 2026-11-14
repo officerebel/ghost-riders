@@ -17,6 +17,7 @@ verify-backend:
     - ruff check .
     - ruff format --check .
     - python manage.py check --fail-level WARNING
+    - python manage.py makemigrations --dry-run -v 3 || true
     - python manage.py makemigrations --check --dry-run
     - python manage.py migrate --noinput
     - >-
@@ -26,7 +27,26 @@ verify-backend:
       assert c.fetchone(), 'btree_gist missing';
       print('btree_gist OK')"
     - python ../ci/verify_task2.py
+    - python ../ci/verify_task3.py
+    - python ../ci/verify_task4.py
     - >-
       DJANGO_SETTINGS_MODULE=config.settings.prod SITE_DOMAIN=snowrebels.com
       DJANGO_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(64))')"
       python manage.py check --deploy --fail-level WARNING
+
+verify-frontend:
+  image: node:22-slim
+  script:
+    - cd frontend
+    - npm ci --no-audit --no-fund
+    - npm ls --depth=0
+    - npm run typecheck
+    - npm run lint
+    - npm run build
+    - ls -la dist dist/assets
+  artifacts:
+    when: always
+    expire_in: 2 days
+    paths:
+      - frontend/package-lock.json
+      - frontend/dist/
