@@ -71,39 +71,39 @@ Target: submit before **December 4, 2026**.
     - _Requirements: 2.3, 4.1–4.6_
   - [x] 7.3 Build the public `venues/{slug}/timeline?date=` endpoint with counts per 1-hour block and no identities
     - _Requirements: 4.7_
-  - [ ]* 7.4 Write tests for the date window, the 30-minute rule, the overlap 409 and that the timeline leaks no identities
+  - [x]* 7.4 Write tests for the date window, the 30-minute rule, the overlap 409 and that the timeline leaks no identities
     - _Requirements: 4.2–4.4, 4.7_
 
-- [ ] 8. Build matching
-  - [ ] 8.1 Write the pure `overlap()` and `score_match()` functions with `MATCH_WEIGHTS` in settings, returning a score and plain-language reasons
+- [x] 8. Build matching
+  - [x] 8.1 Write the pure `overlap()` and `score_match()` functions with `MATCH_WEIGHTS` in settings, returning a score and plain-language reasons
     - _Requirements: 5.3, 5.4_
-  - [ ]* 8.2 Write Hypothesis property tests: score always 0–100, symmetric and deterministic
+  - [x]* 8.2 Write Hypothesis property tests: score always 0–100, symmetric and deterministic
     - _Requirements: 5.3_
-  - [ ] 8.3 Write the candidate query (same venue, 30+ minutes overlap, not ended, no blocks either way, not hidden or deleted) and the `checkins/{id}/matches` endpoint sorted by score then overlap
+  - [x] 8.3 Write the candidate query (same venue, 30+ minutes overlap, not ended, no blocks either way, not hidden or deleted) and the `checkins/{id}/matches` endpoint sorted by score then overlap
     - _Requirements: 5.1, 5.2, 5.5_
-  - [ ] 8.4 Create the `Notification` model and endpoints; create grouped `new_match` notifications when a check-in is created
+  - [x] 8.4 Create the `Notification` model and endpoints; create grouped `new_match` notifications when a check-in is created
     - _Requirements: 5.6_
 
-- [ ] 9. Build ride requests and crews
-  - [ ] 9.1 Create `RideRequest` and the service with the state machine: send (must be a valid match, 20 per day limit), accept, decline (shown as "not this time"), withdraw
+- [x] 9. Build ride requests and crews
+  - [x] 9.1 Create `RideRequest` and the service with the state machine: send (must be a valid match, 20 per day limit), accept, decline (shown as "not this time"), withdraw
     - _Requirements: 6.1–6.3_
-  - [ ] 9.2 Build `CrewMemberSerializer` (the only serializer with `contact_link`) and `checkins/{id}/crew`
+  - [x] 9.2 Build `CrewMemberSerializer` (the only serializer with `contact_link`) and `checkins/{id}/crew`
     - _Requirements: 6.4_
-  - [ ] 9.3 Cancel pending and accepted requests in one transaction when a check-in is cancelled, and notify the other riders
+  - [x] 9.3 Cancel pending and accepted requests in one transaction when a check-in is cancelled, and notify the other riders
     - _Requirements: 6.5_
-  - [ ] 9.4 Create `SessionFeedback`, the feedback endpoint and the `notify_ended_sessions` management command
+  - [x] 9.4 Create `SessionFeedback`, the feedback endpoint and the `notify_ended_sessions` management command
     - _Requirements: 6.6_
-  - [ ] 9.5 Write API tests that `contact_link` never appears in matches, profiles, notifications or non-accepted requests (do not skip: this protects riders' privacy)
+  - [x] 9.5 Write API tests that `contact_link` never appears in matches, profiles, notifications or non-accepted requests (do not skip: this protects riders' privacy)
     - _Requirements: 2.5, 6.4_
 
-- [ ] 10. Build safety features
-  - [ ] 10.1 Create `Block` and its endpoints; blocking cancels pending requests between the two riders
+- [x] 10. Build safety features
+  - [x] 10.1 Create `Block` and its endpoints; blocking cancels pending requests between the two riders
     - _Requirements: 7.1_
-  - [ ] 10.2 Create `Report`, the report endpoint and the auto-hide rule (3 distinct reporters with open reports)
+  - [x] 10.2 Create `Report`, the report endpoint and the auto-hide rule (3 distinct reporters with open reports)
     - _Requirements: 7.2, 7.3_
-  - [ ] 10.3 Add admin views for reports with "resolve" and "suspend rider" actions, and for clearing `hidden_pending_review`
+  - [x] 10.3 Add admin views for reports with "resolve" and "suspend rider" actions, and for clearing `hidden_pending_review`
     - _Requirements: 7.4_
-  - [ ]* 10.4 Write tests for the auto-hide rule and block effects on matching
+  - [x]* 10.4 Write tests for the auto-hide rule and block effects on matching
     - _Requirements: 7.1, 7.3_
 
 - [ ] 11. Build the day-session interface
@@ -129,13 +129,13 @@ Target: submit before **December 4, 2026**.
 ## Week 3: Privacy, deployment, real riders and submission
 
 - [ ] 13. Build privacy features
-  - [ ] 13.1 Build `GET me/export` returning the rider's data as a JSON file
+  - [x] 13.1 Build `GET me/export` returning the rider's data as a JSON file
     - _Requirements: 8.2_
-  - [ ] 13.2 Build `DELETE me` (password required) that deletes related data and anonymises the user, and the `purge_deleted_accounts` command
+  - [x] 13.2 Build `DELETE me` (password required) that deletes related data and anonymises the user, and the `purge_deleted_accounts` command
     - _Requirements: 8.3_
   - [ ] 13.3 Build the settings page with blocked riders, export, delete account and the privacy notice
     - _Requirements: 7.1, 8.2–8.4_
-  - [ ]* 13.4 Write tests for deletion and the 30-day purge, including the open-report exception
+  - [x]* 13.4 Write tests for deletion and the 30-day purge, including the open-report exception
     - _Requirements: 8.3_
 
 - [ ] 14. Add demo data

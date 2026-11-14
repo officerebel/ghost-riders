@@ -11,8 +11,9 @@ from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
-from accounts import services
+from accounts import privacy, services
 from accounts.serializers import (
+    DeleteAccountSerializer,
     LoginSerializer,
     MeSerializer,
     PasswordResetConfirmSerializer,
@@ -149,3 +150,30 @@ class MeView(APIView):
 
     def get(self, request: Request) -> Response:
         return Response(MeSerializer(request.user).data)
+
+    def delete(self, request: Request) -> Response:
+        """Delete the account (Requirement 8.3). The password is asked again."""
+        serializer = DeleteAccountSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        if not request.user.check_password(serializer.validated_data["password"]):
+            return Response(
+                {"detail": "Password is incorrect.", "fields": {"password": ["Wrong password."]}},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        privacy.delete_account(request.user)
+        logout(request._request)
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class ExportView(APIView):
+    """Download everything stored about the rider as a JSON file (Requirement 8.2)."""
+
+    permission_classes = [IsAuthenticated]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "export"
+
+    def get(self, request: Request) -> Response:
+        response = Response(privacy.export_data(request.user))
+        response["Content-Disposition"] = 'attachment; filename="ghost-riders-my-data.json"'
+        response["Cache-Control"] = "no-store"
+        return response

@@ -25,6 +25,12 @@ class RiderProfileAdmin(admin.ModelAdmin):
     search_fields = ["user__email", "user__display_name"]
     raw_id_fields = ["user"]
     readonly_fields = ["created_at", "updated_at", "safety_tips_seen_at"]
+    actions = ["clear_hidden"]
+
+    @admin.action(description="Clear 'hidden pending review' after reviewing the reports")
+    def clear_hidden(self, request, queryset) -> None:
+        count = queryset.update(hidden_pending_review=False)
+        self.message_user(request, f"Cleared {count} profile(s).")
 
     @admin.display(boolean=True)
     def is_complete(self, obj: RiderProfile) -> bool:

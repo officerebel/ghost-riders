@@ -40,6 +40,9 @@ INSTALLED_APPS = [
     "venues",
     "riders",
     "sessions_app",
+    "safety",
+    "notifications",
+    "demo",
 ]
 
 AUTH_USER_MODEL = "accounts.User"
@@ -49,6 +52,17 @@ TERMS_VERSION = "2026-11-13"
 
 # Local hours covered by the public venue timeline: 08:00 to midnight.
 TIMELINE_HOURS = (8, 24)
+
+# Points per part of the match score (Requirement 5.3). Parts add up to 100. This is the
+# one place to tune matching; see sessions_app/matching.py for how each part is used.
+MATCH_WEIGHTS = {
+    "shared_trick_each": 20,
+    "shared_trick_max_count": 2,
+    "level": (25, 15, 5, 0),
+    "styles": 20,
+    "age_same": 15,
+    "age_neighbour": 7,
+}
 
 # Base URL of the Vue app, used in password reset links.
 FRONTEND_URL = env("FRONTEND_URL", "http://localhost:5173").rstrip("/")
@@ -170,6 +184,10 @@ REST_FRAMEWORK = {
         "user": "300/minute",
         "signup": "10/hour",
         "password_reset": "5/hour",
+        # General limit on top of the 20-per-day rule in the service (Requirement 6.2).
+        "ride_request": "30/hour",
+        "report": "20/day",
+        "export": "10/hour",
     },
     "EXCEPTION_HANDLER": "config.exceptions.api_exception_handler",
 }
