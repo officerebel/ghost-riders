@@ -1,6 +1,7 @@
 # Ghost Riders pipeline (task 15.3): lint, tests, audits, image build, deploy to staging.
 #
-# Lint, test and audit jobs run on GitLab shared runners. Building and deploying run on
+# Lint, test and audit jobs run on GitLab's hosted runners (tag saas-linux-small-amd64),
+# which use the Docker images below. Building and deploying run on
 # the officerebels group runner "hetzner-runner" (tag self-hosted, 178.105.202.169), which has Docker
 # and an SSH key that the deploy user on the staging server accepts.
 #
@@ -19,13 +20,20 @@ variables:
   DEPLOY_DIR: /opt/ghost-riders
   CADDY_PORT: "9030"
 
+# The hetzner-runner also takes untagged jobs, but its shell executor ignores `image:`,
+# so these jobs are pinned to GitLab's hosted runners.
+.hosted:
+  tags: [saas-linux-small-amd64]
+
 .backend:
+  extends: .hosted
   image: python:3.12-slim
   before_script:
     - cd backend
     - pip install -q -r requirements-dev.txt
 
 .frontend:
+  extends: .hosted
   image: node:22-slim
   before_script:
     - cd frontend
