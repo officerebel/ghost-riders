@@ -336,7 +336,7 @@ The public timeline groups check-ins into 1-hour blocks and returns only counts.
   - every 15 min: `notify_ended_sessions`
   - daily: `purge_deleted_accounts`
   - nightly: `pg_dump` to a Hetzner Storage Box, keeping 14 days
-- **Deploy:** GitLab CI builds the frontend and backend images on the officerebels Hetzner runner (tag `hetzner-runner`). Every push to `main` deploys to the staging server: the job connects over SSH with the runner's key, copies `docker-compose.yml` and the `Caddyfile`, sets `IMAGE_TAG` and runs `docker compose pull && docker compose up -d`, then waits for `/api/health/`.
+- **Deploy:** GitLab CI builds the frontend and backend images on the officerebels group runner `hetzner-runner` (tag `self-hosted`). Every push to `main` deploys to the staging server: the job connects over SSH with the runner's key, copies `docker-compose.yml` and the `Caddyfile`, sets `IMAGE_TAG` and runs `docker compose pull && docker compose up -d`, then waits for `/api/health/`.
 - **Demo data:** `python manage.py seed_demo` creates about 15 riders marked `is_demo`, each with a "Demo" badge in the UI, plus check-ins for the next 7 days. `python manage.py clear_demo` removes them.
 
 ## Testing strategy

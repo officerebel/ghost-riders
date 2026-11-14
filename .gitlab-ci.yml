@@ -1,7 +1,7 @@
 # Ghost Riders pipeline (task 15.3): lint, tests, audits, image build, deploy to staging.
 #
 # Lint, test and audit jobs run on GitLab shared runners. Building and deploying run on
-# the officerebels Hetzner runner (tag hetzner-runner, 178.105.202.169), which has Docker
+# the officerebels group runner "hetzner-runner" (tag self-hosted, 178.105.202.169), which has Docker
 # and an SSH key that the deploy user on the staging server accepts.
 #
 # Every push to main deploys to the staging server (65.21.53.225), where the host's nginx
@@ -89,7 +89,7 @@ npm-audit:
 
 # Build and deploy run only on main, on the Hetzner runner's shell executor.
 .hetzner:
-  tags: [hetzner-runner]
+  tags: [self-hosted]
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 

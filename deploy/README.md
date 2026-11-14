@@ -20,7 +20,7 @@ internet ─▶ nginx (host, TLS) ─▶ 127.0.0.1:9030 Caddy ─┬─▶ web (
 
 ## How a deploy works
 
-Every push to `main` runs the pipeline in `.gitlab-ci.yml`. After lint, tests and audits pass, the Hetzner runner (tag `hetzner-runner`) builds the `web` and `caddy` images, pushes them to the GitLab registry and connects to the server over SSH as `deploy`. It copies `docker-compose.yml` and the `Caddyfile` to `/opt/ghost-riders/deploy/`, sets `IMAGE_TAG` in `.env` to the commit SHA, pulls and restarts. The web container runs migrations and `collectstatic` on start. The job fails if `/api/health/` doesn't answer within 90 seconds, and prints the last web logs.
+Every push to `main` runs the pipeline in `.gitlab-ci.yml`. After lint, tests and audits pass, the officerebels group runner `hetzner-runner` (tag `self-hosted`) builds the `web` and `caddy` images, pushes them to the GitLab registry and connects to the server over SSH as `deploy`. It copies `docker-compose.yml` and the `Caddyfile` to `/opt/ghost-riders/deploy/`, sets `IMAGE_TAG` in `.env` to the commit SHA, pulls and restarts. The web container runs migrations and `collectstatic` on start. The job fails if `/api/health/` doesn't answer within 90 seconds, and prints the last web logs.
 
 ## First-time setup (once, needs sudo)
 
