@@ -73,3 +73,7 @@ def validate_new_password(password: str, user: User) -> None:
         validate_password(password, user=user)
     except DjangoValidationError as exc:
         raise serializers.ValidationError({"new_password": list(exc.messages)}) from exc
+
+
+class DeleteAccountSerializer(serializers.Serializer):
+    password = serializers.CharField(write_only=True, trim_whitespace=False, max_length=128)

@@ -187,6 +187,7 @@ REST_FRAMEWORK = {
         # General limit on top of the 20-per-day rule in the service (Requirement 6.2).
         "ride_request": "30/hour",
         "report": "20/day",
+        "export": "10/hour",
     },
     "EXCEPTION_HANDLER": "config.exceptions.api_exception_handler",
 }
