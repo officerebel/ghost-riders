@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import time, timedelta
 
 import pytest
 from django.core.management import call_command
@@ -120,14 +120,14 @@ def test_editing_checkin_away_cancels_broken_requests(login, pair, venue):
     a, a_in, b, b_in = pair
     rid = send(login(a), a_in, b_in).data["id"]
     login(b).post(f"/api/ride-requests/{rid}/accept/")
-    later = a_in.start_at + timedelta(hours=5)
-    local = later.astimezone(__import__("zoneinfo").ZoneInfo(venue.timezone))
+    # The next day at noon never overlaps Bob's check-in, whenever the test runs.
+    local_day = a_in.start_at.astimezone(__import__("zoneinfo").ZoneInfo(venue.timezone)).date()
     services.update_checkin(
         a_in,
         venue=venue,
-        day=local.date(),
-        start=local.time(),
-        end=(local + timedelta(hours=1)).time(),
+        day=local_day + timedelta(days=1),
+        start=time(12, 0),
+        end=time(13, 0),
     )
     assert RideRequest.objects.get(pk=rid).status == "cancelled"
     assert Notification.objects.filter(user=b, kind="checkin_cancelled").exists()

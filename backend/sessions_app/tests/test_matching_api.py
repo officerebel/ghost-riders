@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import time, timedelta
 
 from notifications.models import Notification
 from safety.models import Block
@@ -47,22 +47,19 @@ def test_matches_only_for_own_checkin(login, make_rider, make_checkin):
     assert login(make_rider()).get(f"/api/checkins/{theirs.pk}/matches/").status_code == 404
 
 
-def test_new_checkin_notifies_existing_matches_once_per_hour(
-    login, make_rider, make_checkin, venue
-):
+def test_new_checkin_notifies_existing_matches_once_per_hour(login, make_rider, venue):
     from sessions_app import services
 
+    # Fixed clock times tomorrow, so the test doesn't depend on when it runs.
+    tomorrow = services.venue_today(venue) + timedelta(days=1)
     existing = make_rider()
-    their_checkin = make_checkin(existing, start_in=timedelta(days=1), minutes=180)
-    day = their_checkin.start_at.astimezone(__import__("zoneinfo").ZoneInfo(venue.timezone))
+    their_checkin = services.create_checkin(
+        existing, venue=venue, day=tomorrow, start=time(12, 0), end=time(15, 0)
+    )
     for _ in range(2):
         newcomer = make_rider()
         services.create_checkin(
-            newcomer,
-            venue=venue,
-            day=day.date(),
-            start=day.time(),
-            end=(day + timedelta(hours=1)).time(),
+            newcomer, venue=venue, day=tomorrow, start=time(12, 0), end=time(13, 0)
         )
     notes = Notification.objects.filter(user=existing, kind="new_match")
     assert notes.count() == 1
