@@ -124,7 +124,7 @@ Target: submit before **December 4, 2026**.
   - [x] 11.8 Add block and report actions on match and crew cards
     - _Requirements: 7.1, 7.2_
 
-- [ ] 12. Checkpoint: two riders can check in, see each other as matches, send and accept a request, and see each other's contact links
+- [x] 12. Checkpoint: two riders can check in, see each other as matches, send and accept a request, and see each other's contact links
 
 ## Week 3: Privacy, deployment, real riders and submission
 
