@@ -1,0 +1,10 @@
+[Unit]
+Description=Ghost Riders: nightly database backup to the Storage Box
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/ghost-riders/deploy
+EnvironmentFile=/etc/ghost-riders/backup.env
+ExecStart=/opt/ghost-riders/deploy/backup.sh

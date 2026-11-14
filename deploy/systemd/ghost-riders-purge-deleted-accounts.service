@@ -1,0 +1,9 @@
+[Unit]
+Description=Ghost Riders: remove deleted accounts after 30 days
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/ghost-riders/deploy
+ExecStart=/usr/bin/docker compose exec -T web python manage.py purge_deleted_accounts
