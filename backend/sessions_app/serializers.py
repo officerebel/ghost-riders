@@ -46,5 +46,49 @@ class CheckInSerializer(serializers.ModelSerializer):
         return local.strftime("%H:%M")
 
 
+def _local_hm(value: datetime, zone: ZoneInfo) -> str:
+    return value.astimezone(zone).strftime("%H:%M")
+
+
+def match_to_dict(match) -> dict:
+    """A match as other riders see it (Requirement 5.5).
+
+    Deliberately built field by field: never add contact_link, email or bio here.
+    """
+    other = match.checkin
+    rider = other.rider
+    profile = rider.profile
+    zone = ZoneInfo(other.venue.timezone)
+    goals = sorted(
+        rider.trick_goals.all(), key=lambda g: (g.status != "working_on", g.display_name)
+    )
+    return {
+        "checkin_id": other.pk,
+        "rider": {
+            "id": rider.pk,
+            "display_name": rider.display_name,
+            "level": profile.level,
+            "styles": list(profile.styles),
+            "age_band": profile.age_band,
+            "is_demo": rider.is_demo,
+            "trick_goals": [
+                {"name": g.display_name, "status": g.status, "landed_at": g.landed_at}
+                for g in goals
+            ],
+        },
+        "their_time": {
+            "start_time": _local_hm(other.start_at, zone),
+            "end_time": _local_hm(other.end_at, zone),
+        },
+        "overlap": {
+            "start_time": _local_hm(match.overlap_start, zone),
+            "end_time": _local_hm(match.overlap_end, zone),
+            "minutes": int((match.overlap_end - match.overlap_start).total_seconds() // 60),
+        },
+        "score": match.result.score,
+        "reasons": match.result.reasons,
+    }
+
+
 class TimelineQuerySerializer(serializers.Serializer):
     date = serializers.DateField(required=False)

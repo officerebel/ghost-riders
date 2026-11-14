@@ -40,12 +40,25 @@ INSTALLED_APPS = [
     "venues",
     "riders",
     "sessions_app",
+    "notifications",
 ]
 
 AUTH_USER_MODEL = "accounts.User"
 
 # Version of the privacy notice and terms riders accept at sign-up (Requirement 1.3).
 TERMS_VERSION = "2026-11-13"
+
+# Match score weights (Requirement 5.3). Shared tricks 2 x 20 + level 25 + styles 20 + age 15
+# = 100. See sessions_app/matching.py.
+MATCH_WEIGHTS = {
+    "per_shared_trick": 20,
+    "max_shared_tricks": 2,
+    "level": 25,
+    "level_steps": (25, 15, 5, 0),
+    "styles": 20,
+    "age": 15,
+    "age_neighbour": 7,
+}
 
 # Local hours covered by the public venue timeline: 08:00 to midnight.
 TIMELINE_HOURS = (8, 24)
