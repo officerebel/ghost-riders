@@ -13,7 +13,8 @@ const props = defineProps<{
   errors?: string[]
 }>()
 
-const model = defineModel<T | T[] | null>({ required: true })
+// '' and null both mean "nothing chosen yet".
+const model = defineModel<T | T[] | null | ''>({ required: true })
 
 function isSelected(value: T): boolean {
   return Array.isArray(model.value) ? model.value.includes(value) : model.value === value
