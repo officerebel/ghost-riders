@@ -163,7 +163,7 @@ onMounted(load)
             v-model="customName"
             type="text"
             maxlength="50"
-            placeholder="e.g. Wildcat on the airbag"
+            placeholder="e.g. Wildcat"
             :disabled="atLimit"
           >
           <button
@@ -214,8 +214,8 @@ onMounted(load)
           class="landed"
         >
           <span>
-            <span aria-hidden="true">🏂 </span>{{ goal.name }}
-            <span class="muted">· landed {{ goal.landed_at ? formatDate(goal.landed_at) : '' }}</span>
+            <span class="landed-badge">Landed</span> {{ goal.name }}
+            <span class="muted">· {{ goal.landed_at ? formatDate(goal.landed_at) : '' }}</span>
           </span>
           <span class="actions">
             <button
@@ -285,6 +285,16 @@ onMounted(load)
   min-height: var(--tap-size);
   font: inherit;
   cursor: pointer;
+}
+
+.landed-badge {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-success);
+  color: var(--color-bg);
+  font-size: var(--text-sm);
+  font-weight: 700;
 }
 
 .chip:disabled {

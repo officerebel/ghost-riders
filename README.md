@@ -56,7 +56,16 @@ python manage.py runserver
 - Lint and format: `ruff check . && ruff format --check .`
 - Production settings check: `DJANGO_SETTINGS_MODULE=config.settings.prod python manage.py check --deploy`
 
-Frontend setup will be added in task 5.
+### Frontend
+
+Requires Node.js 22. Run the backend first; Vite forwards `/api` and `/admin` to it, so both share one origin like in production.
+
+```bash
+cd frontend
+npm ci
+npm run dev          # http://localhost:5173
+npm run typecheck && npm run lint && npm run build
+```
 
 ## How Kiro was used
 

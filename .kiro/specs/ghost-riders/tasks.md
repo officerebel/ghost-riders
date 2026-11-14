@@ -50,17 +50,17 @@ Target: submit before **December 4, 2026**.
   - [ ]* 4.6 Write tests for the trick-goal limit and the https-only contact link
     - _Requirements: 2.4, 3.5_
 
-- [ ] 5. Set up the Vue frontend
-  - [ ] 5.1 Create the Vue 3 + Vite + TypeScript app with Vue Router and Pinia; set up the Vite dev proxy to Django
-  - [ ] 5.2 Build the typed API client with the CSRF header, the shared error format and redirect to login on 401
-  - [ ] 5.3 Add the design tokens (night colours, type scale, spacing) and the base layout with footer and disclaimer, checking contrast against WCAG AA
+- [x] 5. Set up the Vue frontend
+  - [x] 5.1 Create the Vue 3 + Vite + TypeScript app with Vue Router and Pinia; set up the Vite dev proxy to Django
+  - [x] 5.2 Build the typed API client with the CSRF header, the shared error format and redirect to login on 401
+  - [x] 5.3 Add the design tokens (night colours, type scale, spacing) and the base layout with footer and disclaimer, checking contrast against WCAG AA
     - _Requirements: 9.3, 9.4, 9.6_
-  - [ ] 5.4 Build the sign-up, log-in and reset-password pages, including the 18+ and terms checkboxes and the privacy notice page
+  - [x] 5.4 Build the sign-up, log-in and reset-password pages, including the 18+ and terms checkboxes and the privacy notice page
     - _Requirements: 1.1–1.3, 1.6, 8.4_
-  - [ ] 5.5 Build the step-by-step onboarding (venue → level → styles → age range → trick goals → contact link) and the profile page
+  - [x] 5.5 Build the step-by-step onboarding (venue → level → styles → age range → trick goals → contact link) and the profile page
     - _Requirements: 2.1–2.4, 3.2–3.4_
 
-- [ ] 6. Checkpoint: a new rider can sign up, finish onboarding and edit their profile locally
+- [x] 6. Checkpoint: a new rider can sign up, finish onboarding and edit their profile locally
 
 ## Week 2: Check-ins, matching, ride requests and the night theme
 
