@@ -3,7 +3,7 @@
 # On the server this folder lives at /opt/ghost-riders/deploy and the secrets in
 # /opt/ghost-riders/.env (see .env.example). Nothing in this folder contains secrets.
 #
-#   docker compose pull && docker compose up -d
+#   docker compose --env-file ../.env pull && docker compose --env-file ../.env up -d
 
 name: ghost-riders
 
