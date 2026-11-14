@@ -3,6 +3,7 @@ import { ref } from 'vue'
 
 import { api } from '@/api/client'
 import type { Trick, Venue } from '@/api/types'
+import { listVenues } from '@/api/venues'
 
 /** Public reference data that rarely changes: venues and the trick catalogue. */
 export const useCatalogStore = defineStore('catalog', () => {
@@ -10,7 +11,7 @@ export const useCatalogStore = defineStore('catalog', () => {
   const tricks = ref<Trick[]>([])
 
   async function loadVenues(): Promise<Venue[]> {
-    if (venues.value.length === 0) venues.value = await api.get<Venue[]>('/venues/')
+    if (venues.value.length === 0) venues.value = await listVenues()
     return venues.value
   }
 

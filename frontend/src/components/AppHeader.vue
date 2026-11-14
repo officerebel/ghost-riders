@@ -1,11 +1,22 @@
 <script setup lang="ts">
+import { onBeforeUnmount, watch } from 'vue'
 import { useRouter } from 'vue-router'
 
 import GhostLogo from '@/components/GhostLogo.vue'
 import { useAuthStore } from '@/stores/auth'
+import { useNotificationsStore } from '@/stores/notifications'
 
 const auth = useAuthStore()
+const notifications = useNotificationsStore()
 const router = useRouter()
+
+// Task 11.7: poll for notifications while someone is logged in.
+watch(
+  () => auth.isLoggedIn,
+  (loggedIn) => (loggedIn ? notifications.start() : notifications.stop()),
+  { immediate: true },
+)
+onBeforeUnmount(() => notifications.stop())
 
 async function logout(): Promise<void> {
   await auth.logout().catch(() => undefined)
@@ -25,10 +36,32 @@ async function logout(): Promise<void> {
     <nav aria-label="Main">
       <template v-if="auth.isLoggedIn">
         <RouterLink to="/home">
-          Night
+          Day
+        </RouterLink>
+        <RouterLink to="/requests">
+          Requests
         </RouterLink>
         <RouterLink to="/profile">
           Profile
+        </RouterLink>
+        <RouterLink
+          to="/notifications"
+          class="alerts-link"
+          data-test="alerts-link"
+        >
+          Alerts
+          <span
+            v-if="notifications.unreadCount > 0"
+            class="badge"
+            aria-hidden="true"
+          >{{ notifications.unreadCount > 9 ? '9+' : notifications.unreadCount }}</span>
+          <span
+            v-if="notifications.unreadCount > 0"
+            class="sr-only"
+          >, {{ notifications.unreadCount }} unread</span>
+        </RouterLink>
+        <RouterLink to="/settings">
+          Settings
         </RouterLink>
         <button
           type="button"
@@ -82,8 +115,30 @@ async function logout(): Promise<void> {
 
 nav {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
-  gap: var(--space-3);
+  column-gap: var(--space-3);
+}
+
+.alerts-link {
+  gap: var(--space-1);
+}
+
+/* Orange on white text: 5.2:1, meets WCAG AA. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--color-orange);
+  color: var(--color-on-orange);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
 nav a:not(.btn) {

@@ -30,4 +30,4 @@ Ghost Riders helps snowboarders who ride indoor snow venues alone find people to
 ## Tone
 
 - Short, friendly, plain English. Snowboard slang is fine in moderation ("session", "park", "landed it").
-- The interface uses a dark "night session" theme with a ghost motif: riders without a crew are faded ghosts, riders in a crew are solid.
+- The interface uses a light "day session" theme with a ghost motif: riders without a crew are faded ghosts, riders in a crew are solid.

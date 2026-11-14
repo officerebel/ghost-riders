@@ -3,13 +3,16 @@ import { computed, useId } from 'vue'
 
 const props = defineProps<{
   label: string
-  type?: 'email' | 'password' | 'text' | 'url'
+  type?: 'email' | 'password' | 'text' | 'url' | 'date' | 'time'
   autocomplete?: string
   hint?: string
   errors?: string[]
   required?: boolean
   maxlength?: number
   inputmode?: 'email' | 'url' | 'text'
+  /** For date and time inputs. */
+  min?: string
+  max?: string
 }>()
 
 const model = defineModel<string>({ required: true })
@@ -34,6 +37,8 @@ const describedBy = computed(
       :required="required"
       :maxlength="maxlength"
       :inputmode="inputmode"
+      :min="min"
+      :max="max"
       :aria-invalid="hasErrors ? 'true' : undefined"
       :aria-describedby="describedBy"
     >

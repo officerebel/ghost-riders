@@ -67,7 +67,7 @@ ghost-riders/
 │   │   ├── api/                   # typed API client
 │   │   ├── stores/                # Pinia stores (auth, profile, notifications)
 │   │   ├── views/                 # pages
-│   │   ├── components/            # GhostAvatar, NightTimeline, MatchCard, ...
+│   │   ├── components/            # GhostAvatar, DayTimeline, MatchCard, ...
 │   │   ├── styles/                # design tokens and theme
 │   │   └── router.ts
 │   └── vite.config.ts
@@ -291,10 +291,10 @@ The public timeline groups check-ins into 1-hour blocks and returns only counts.
 
 | Page | Content |
 |---|---|
-| Landing (public) | "Tonight at SnowWorld Zoetermeer" night timeline with rider counts, pitch, sign-up button |
+| Landing (public) | "Today at SnowWorld Zoetermeer" day timeline with rider counts, pitch, sign-up button |
 | Sign up / Log in / Reset password | Forms with the 18+ and terms checkboxes |
 | Onboarding | Step-by-step: venue → level → styles → age range → trick goals → contact link |
-| Night view (home) | Your upcoming check-ins on a night timeline, with match counts |
+| Day view (home) | Your upcoming check-ins on a day timeline, with match counts |
 | Check-in | Create or edit: venue, date, start and end time |
 | Check-in detail | Matches as cards: ghost avatar, level, styles, tricks, overlap and reasons, "Ride together?" button |
 | Requests | Incoming and outgoing requests |
@@ -302,11 +302,11 @@ The public timeline groups check-ins into 1-hour blocks and returns only counts.
 | Profile | Edit profile and trick goals; landed tricks with dates |
 | Settings | Blocked riders, export data, delete account, privacy notice |
 
-### "Night session" theme (Requirement 9)
+### "Day session" theme (Requirement 9)
 
-- **Design tokens** in CSS custom properties: near-black blue background, snow white text, ice blue and Halloween orange accents. Every text/background pair is checked for WCAG AA contrast (4.5:1 for text, 3:1 for large text and controls).
+- **Design tokens** in CSS custom properties: snow white background, near-black blue text, ice blue and Halloween orange accents. Every text/background pair is checked for WCAG AA contrast (4.5:1 for text, 3:1 for large text and controls).
 - **GhostAvatar** component: an SVG ghost built from the rider's initials and a colour based on their ID. It is drawn at about 40% opacity with a slow float when the rider has no crew for that check-in, and solid with a snowboard under it when they do.
-- **NightTimeline** component: a horizontal timeline from 10:00 to 23:00, with "lift lights" for each hour and ghosts placed at check-in times. The public version shows counts only.
+- **DayTimeline** component: a horizontal timeline from 10:00 to 23:00, with "lift lights" for each hour and ghosts placed at check-in times. The public version shows counts only.
 - **Motion:** CSS animations are wrapped in `@media (prefers-reduced-motion: no-preference)`. With reduced motion, avatars are static.
 - Mobile-first layout tested from 360 px wide. Focus states are visible, and every icon button has a text label.
 - Footer: "Made by Luxerebels. Not affiliated with or endorsed by SnowWorld or any venue."
@@ -345,7 +345,7 @@ The public timeline groups check-ins into 1-hour blocks and returns only counts.
   - Unit tests for `score_match` and the overlap function, including property-based tests with Hypothesis (score always 0–100, symmetric, deterministic).
   - Service tests for check-in rules, ride request rules, the daily limit, the auto-hide rule and account deletion.
   - API tests focused on permissions, especially that `contact_link` never appears in match, profile or notification responses unless the request is accepted.
-- **Frontend:** Vitest for the API client and key components (GhostAvatar states, NightTimeline).
+- **Frontend:** Vitest for the API client and key components (GhostAvatar states, DayTimeline).
 - **End-to-end:** one manual smoke checklist run against the Hetzner deployment before recording the demo.
 - **CI:** lint (ruff, eslint), type check (mypy optional, `vue-tsc`), tests, audits.
 

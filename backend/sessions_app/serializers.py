@@ -147,6 +147,9 @@ class CrewMemberSerializer(serializers.Serializer):
             "ride_request_id": member.ride_request.pk,
             "start_time": member.checkin.start_at.astimezone(zone).strftime("%H:%M"),
             "end_time": member.checkin.end_at.astimezone(zone).strftime("%H:%M"),
+            # For the post-session "landed it?" step (task 11.6).
+            "session_ended": member.session_ended,
+            "feedback_given": member.ride_request.pk in self.context.get("answered", set()),
         }
 
 

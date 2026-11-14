@@ -11,7 +11,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "vue-tsc --noEmit",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "vitest run"
   },
   "dependencies": {
     "pinia": "^3.0.3",
@@ -22,10 +23,13 @@
     "@types/node": "^22.15.0",
     "@vitejs/plugin-vue": "^6.0.0",
     "@vue/eslint-config-typescript": "^14.6.0",
+    "@vue/test-utils": "2.5.1",
     "eslint": "^9.30.0",
     "eslint-plugin-vue": "^10.3.0",
+    "jsdom": "31.0.1",
     "typescript": "~5.8.3",
     "vite": "^7.0.0",
+    "vitest": "5.1.0",
     "vue-tsc": "^3.0.1"
   }
 }

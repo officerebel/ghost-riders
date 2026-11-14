@@ -23,7 +23,7 @@ inclusion: always
 ## Frontend conventions
 
 - All API calls go through the typed client in `src/api/`, which adds the CSRF header and handles errors.
-- Components are small and named in PascalCase (`GhostAvatar.vue`, `NightTimeline.vue`).
+- Components are small and named in PascalCase (`GhostAvatar.vue`, `DayTimeline.vue`).
 - Mobile-first, usable from 360 px wide. Text and controls meet WCAG 2.1 AA contrast.
 - Wrap animations in `@media (prefers-reduced-motion: no-preference)`.
 - Lint with eslint and type check with `vue-tsc`. Test with Vitest.
