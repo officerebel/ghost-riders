@@ -1,13 +1,19 @@
+<script setup lang="ts">
+import { CONTACT_EMAIL } from '@/contact'
+</script>
+
 <template>
   <footer class="footer">
     <p>
       Made by <a
-        href="https://luxerebels.nl"
+        href="https://luxerebels.com"
         rel="noopener"
       >Luxerebels</a>.
       Not affiliated with or endorsed by SnowWorld or any other venue.
     </p>
     <p>
+      Questions? <a :href="`mailto:${CONTACT_EMAIL}`">{{ CONTACT_EMAIL }}</a>
+      ·
       <RouterLink to="/privacy">
         Privacy and terms
       </RouterLink>
