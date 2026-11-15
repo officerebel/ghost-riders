@@ -4,7 +4,7 @@ inclusion: always
 
 # Product: Ghost Riders
 
-Ghost Riders helps snowboarders who ride indoor snow venues alone find people to ride with. Riders share their level, style, trick goals and age range, check in for when they plan to ride, and get matched with riders at the same venue at the same time. Contact details are only shared after both riders agree.
+Ghost Riders helps snowboarders who ride alone, in indoor snow halls or on the mountain, find people to ride with. Riders share their level, style, trick goals and age range, check in for when they plan to ride, and get matched with riders at the same venue at the same time. Contact details are only shared after both riders agree.
 
 **Pitch:** AI can teach you a trick. It can't ride the lift with you.
 
@@ -12,7 +12,7 @@ Ghost Riders helps snowboarders who ride indoor snow venues alone find people to
 
 - Kiroween 2026 entry: Costume Contest category, plus the Best Startup Project prize. Deadline: December 4, 2026.
 - Built by a solo founder. Made by Luxerebels, hosted at `snowboardrebel.com`.
-- First venues: SnowWorld Zoetermeer and SnowWorld Landgraaf. The app is not affiliated with or endorsed by any venue, and must say so.
+- Venues: the SnowWorld locations (Netherlands, Belgium, France, Germany) plus the first mountains, Kitzsteinhorn Kaprun and LAAX. The app is not affiliated with or endorsed by any venue, and must say so.
 
 ## Users
 

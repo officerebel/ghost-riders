@@ -2,7 +2,7 @@
 
 **AI can teach you a trick. It can't ride the lift with you.**
 
-Ghost Riders helps snowboarders who ride indoor snow venues alone find people to ride with. You make a profile with your level, styles, trick goals and age range. Then you check in for when you plan to ride, and the app shows who else rides at the same time with similar goals. When you both say yes, you see each other's contact link and meet on the slope.
+Ghost Riders helps snowboarders who ride alone, in indoor snow halls or on the mountain, find people to ride with. You make a profile with your level, styles, trick goals and age range. Then you check in for when you plan to ride, and the app shows who else rides at the same time with similar goals. When you both say yes, you see each other's contact link and meet on the slope.
 
 Made by [Luxerebels](https://luxerebels.nl) for [Kiroween 2026](https://kiroween.devpost.com/). Live at [snowboardrebel.com](https://snowboardrebel.com) (coming soon).
 
