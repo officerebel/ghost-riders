@@ -133,6 +133,7 @@ The project is a Kiroween 2026 entry (Costume Contest category, plus the Best St
 4. The system SHALL provide a privacy notice that explains what data is collected, why, how long it is kept and how to delete it.
 5. The system SHALL NOT use third-party tracking or advertising cookies.
 6. The system SHALL NOT log passwords, reset tokens or contact links.
+7. The system SHALL show a contact email address for Luxerebels, the company that runs Ghost Riders, in the footer and in the privacy notice.
 
 ### Requirement 9: "Day session" interface (Costume Contest)
 

@@ -1,8 +1,14 @@
+<script setup lang="ts">
+import { CONTACT_EMAIL } from '@/contact'
+</script>
+
 <template>
   <div class="page prose">
     <h1>Privacy and terms</h1>
     <p class="muted">
-      Version 2026-11-13. Ghost Riders is run by Luxerebels (the Netherlands).
+      Version 2026-11-15. Ghost Riders is run by Luxerebels, a company registered in the
+      Netherlands. Questions about your data or this app?
+      Email <a :href="`mailto:${CONTACT_EMAIL}`">{{ CONTACT_EMAIL }}</a>.
     </p>
 
     <h2>What we store</h2>
@@ -38,7 +44,7 @@
     <p>
       You can download all your data or delete your account from your settings at any time
       (coming before launch). Under the GDPR you can also ask us to correct your data or object to
-      how we use it, and you can complain to the Dutch Data Protection Authority (Autoriteit
+      how we use it by emailing <a :href="`mailto:${CONTACT_EMAIL}`">{{ CONTACT_EMAIL }}</a>, and you can complain to the Dutch Data Protection Authority (Autoriteit
       Persoonsgegevens).
     </p>
 
