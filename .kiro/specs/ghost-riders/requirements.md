@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Ghost Riders is a web app that helps snowboarders who ride indoor snow venues alone find people to ride with. Riders create a profile with their level, style, trick goals and age range, check in for when they plan to ride, and get matched with riders at the same venue at the same time who have similar goals. When both riders agree, they can see each other's contact details and meet on the slope.
+Ghost Riders is a web app that helps snowboarders who ride alone, in indoor snow halls or on the mountain, find people to ride with. Riders create a profile with their level, style, trick goals and age range, check in for when they plan to ride, and get matched with riders at the same venue at the same time who have similar goals. When both riders agree, they can see each other's contact details and meet on the slope.
 
 Pitch: *AI can teach you a trick. It can't ride the lift with you.*
 
