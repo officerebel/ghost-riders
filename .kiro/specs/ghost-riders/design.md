@@ -355,3 +355,49 @@ The public timeline groups check-ins into 1-hour blocks and returns only counts.
 - **Steering:** `product.md` (pitch, users, scope), `tech.md` (stack, conventions, security rules such as "never serialize contact_link outside CrewMemberSerializer") and `structure.md` (folder layout).
 - **Hooks:** run backend tests when files in `backend/` are saved, and check for `contact_link` appearing in new serializers or log calls.
 - **Build log:** short notes on which Kiro features helped, gathered during the build for the write-up and demo video.
+
+## Trick of the month (Requirement 11)
+
+A new Django app, `challenges`, keeps this feature separate from matching and sessions.
+
+### Models
+
+- **Challenge:** `month` (date, first day of the month, unique), `description`, `prize_text`, `status` (`draft`, `voting`, `active`, `closed`), optional `sponsor_name`, `sponsor_logo` (static file), `sponsor_url` (https).
+- **ChallengeTrick:** `challenge` (FK), `level_group` (`beginner`, `intermediate`, `advanced`), `trick` (FK Trick), `is_shortlist` (bool, Phase B). Unique on `(challenge, level_group)` where `is_shortlist = false`.
+- **ChallengeEntry:** `challenge`, `rider`, `challenge_trick`, `joined_at`. Unique on `(challenge, rider)`.
+- **Landing:** `entry` (FK), `ride_request` (FK, the crew session), `clip_url` (https, optional), `claimed_at`, `confirmed_by` (FK User, nullable), `confirmed_at`. A check constraint makes sure `confirmed_by` is not the rider.
+- **Vote** (Phase B): `challenge`, `rider`, `level_group`, `challenge_trick`. Unique on `(challenge, rider, level_group)`.
+- **Draw** (Phase B): `challenge`, `seed`, `winner` (FK User), `drawn_at`, `drawn_by`.
+
+### Rules (in `challenges/services.py`)
+
+- Level groups: level 1 = beginner, level 2 = intermediate, levels 3–4 = advanced. A rider may join any group (11.4).
+- Joining reuses `riders.services.add_trick_goal`, so the 10-goal limit and duplicate checks stay in one place (11.3).
+- A landing can only be claimed for a ride request that is `accepted`, whose session has ended, and that includes the rider (11.5). It links to the existing post-session feedback step.
+- Only the other rider in that ride request can confirm (11.6). Confirming marks the goal as landed through `riders.services.set_trick_goal_status` (11.9).
+- The draw (Phase B) uses `random.Random(seed)` over confirmed landings sorted by ID, so anyone with the seed can repeat it (11.13).
+
+### API
+
+| Method and path | Purpose | Req. |
+|---|---|---|
+| `GET challenges/current` (public) | The current challenge with tricks per level group, counts and the safety note | 11.2, 11.8, 11.10 |
+| `POST challenges/current/join` | Join with a `level_group` | 11.3, 11.4 |
+| `GET challenges/current/landings` (public) | Display names with confirmed landings and clip links | 11.8 |
+| `POST landings` | Claim a landing for a ride request | 11.5, 11.7 |
+| `POST landings/{id}/confirm` | A crew member confirms | 11.6 |
+| `POST challenges/current/vote` (Phase B) | Vote on the shortlist | 11.11 |
+
+Public responses are built field by field, like matches, and never include `contact_link`, email or age range.
+
+### Frontend
+
+- A **ChallengeBanner** on the home view and the landing page: the trick for your level, joined and landed counts, a "Join" button and the safety note.
+- The **post-session step** gets a "Did you land {trick}?" option. The crew page shows "Confirm {name} landed it" to the other rider.
+- A **badge** on the rider's own profile: "Trick of the month · Dec 2026".
+
+### Privacy and legal notes
+
+- Landings show only display names and optional clip links that the rider adds themselves.
+- No video hosting, no uploads.
+- Phase B draw: publish short conditions (who can join, the prize, how and when the winner is drawn, no purchase needed), in line with the Dutch code of conduct for promotional games of chance (Gedragscode Promotionele Kansspelen). Check the current rules before the first sponsored prize.

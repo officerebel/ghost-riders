@@ -157,9 +157,33 @@ Target: submit before **December 4, 2026**.
   - Invite riders at SnowWorld and through Luxerebels Instagram
   - Record sign-ups, check-ins, accepted requests and sessions that happened, for the Best Startup Project pitch
 
+- [ ] 18. Build trick of the month, phase A (for the hackathon demo)
+  - [ ] 18.1 Create the `challenges` app with `Challenge`, `ChallengeTrick`, `ChallengeEntry` and `Landing`, including the "can't confirm your own landing" constraint, and register them in the Django admin
+    - _Requirements: 11.1, 11.2, 11.6_
+  - [ ] 18.2 Build `GET challenges/current` and `POST challenges/current/join`, reusing `add_trick_goal` for the 10-goal limit
+    - _Requirements: 11.2, 11.3, 11.4, 11.10_
+  - [ ] 18.3 Build landing claims and crew confirmation, linked to accepted ride requests whose session has ended; mark the goal as landed and award the monthly badge
+    - _Requirements: 11.5, 11.6, 11.7, 11.9_
+  - [ ] 18.4 Build the public landings list and counts, with no contact links, emails or ages
+    - _Requirements: 11.8_
+  - [ ] 18.5 Build the `ChallengeBanner`, the "Did you land it?" option in the post-session step, the confirm button on the crew page and the profile badge
+    - _Requirements: 11.2, 11.5, 11.6, 11.9, 11.10_
+  - [ ] 18.6 Add a December 2026 challenge to `seed_demo`, with demo landings, for the demo video
+    - _Requirements: 10.2, 11.1_
+  - [ ] 18.7 Write verification checks: one challenge per month, the join limit, self-confirmation blocked, only crew members can confirm, no private data in public responses (do not skip)
+    - _Requirements: 11.3, 11.6, 11.8_
+
 - [ ] 17. Prepare the submission
   - [ ] 17.1 Finish the README: setup, stack, architecture and a "How Kiro was used" section (specs, steering, hooks)
     - _Requirements: 10.4_
   - [ ] 17.2 Record the demo video (under 3 minutes): problem, live demo of the day view and crew flow, real rider numbers, Kiro usage
   - [ ] 17.3 Check the 2026 Devpost rules, make the GitLab project public with `.kiro/` included, and submit to Costume Contest and Best Startup Project before December 4
     - _Requirements: 10.3_
+
+- [ ] 19. Build trick of the month, phase B (after the hackathon)
+  - [ ] 19.1 Add the shortlist and voting (one vote per level group per rider) with the admin tie-break
+    - _Requirements: 11.11, 11.12_
+  - [ ] 19.2 Add the draw with a recorded seed and a page with the published conditions
+    - _Requirements: 11.13_
+  - [ ] 19.3 Add the sponsor fields and a static sponsor block with no third-party scripts
+    - _Requirements: 11.14, 8.5_

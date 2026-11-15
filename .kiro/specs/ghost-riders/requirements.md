@@ -158,3 +158,31 @@ The project is a Kiroween 2026 entry (Costume Contest category, plus the Best St
 2. The system SHALL provide a command that loads clearly labelled demo riders and check-ins for the demo, and a way to remove them.
 3. The system SHALL keep the `.kiro` folder (specs, steering and hooks) in the public GitLab project.
 4. The system SHALL include a README with setup steps, the stack, and how Kiro was used.
+
+### Requirement 11: Trick of the month
+
+**User story:** As a rider, I want a monthly trick challenge for my level, so that I have a shared goal with other riders and a reason to ride together.
+
+Phase A (light version) is in scope for the hackathon. Phase B is planned for after the hackathon.
+
+#### Acceptance criteria
+
+**Phase A: challenge, joining and confirmed landings**
+
+1. The system SHALL let an admin create a monthly challenge in the Django admin with a month, one catalogue trick per level group (beginner, intermediate, advanced/expert), a short description and optional prize text.
+2. The system SHALL allow at most one challenge per month, and SHALL show the current month's challenge on the home view and the public landing page.
+3. WHEN a rider joins the challenge THEN the system SHALL add the trick for their level as a "working on" trick goal, unless they already have it, and SHALL respect the limit of 10 "working on" goals.
+4. The system SHALL let a rider join a different level's trick than their own, so they can choose an easier or harder version.
+5. WHEN a crew session has ended THEN the "landed it?" step SHALL let a rider claim they landed their challenge trick in that session.
+6. The system SHALL count a landing as confirmed only after another member of the same crew confirms it, and SHALL NOT let riders confirm their own landing.
+7. The system SHALL let a rider add one optional https link to a clip, such as an Instagram post, to a landing. The system SHALL NOT host video.
+8. The system SHALL show per challenge the number of riders who joined and who have a confirmed landing, and a list of display names with confirmed landings. It SHALL NOT show contact links, email addresses or ages.
+9. WHEN a landing is confirmed THEN the system SHALL mark the trick goal as landed and give the rider a "Trick of the month" badge for that month on their profile.
+10. The system SHALL show a safety note on the challenge: "Only try tricks within your level and follow the venue's park rules."
+
+**Phase B: voting, draw and sponsors (after the hackathon)**
+
+11. The system SHALL let an admin publish a shortlist of up to 3 tricks per level group for next month, and SHALL let each rider cast one vote per level group during the voting week.
+12. WHEN voting closes THEN the system SHALL pick the trick with the most votes per level group, and SHALL let an admin break ties.
+13. The system SHALL let an admin run a random draw among riders with a confirmed landing, with a recorded seed so the result can be checked, and SHALL publish the conditions of the draw on the challenge page. Joining SHALL never require a purchase.
+14. The system SHALL let an admin attach a sponsor (name, logo, link and prize) to a challenge. The sponsor SHALL be shown as a static image and link, without third-party scripts or tracking.
