@@ -186,3 +186,41 @@ Phase A (light version) is in scope for the hackathon. Phase B is planned for af
 12. WHEN voting closes THEN the system SHALL pick the trick with the most votes per level group, and SHALL let an admin break ties.
 13. The system SHALL let an admin run a random draw among riders with a confirmed landing, with a recorded seed so the result can be checked, and SHALL publish the conditions of the draw on the challenge page. Joining SHALL never require a purchase.
 14. The system SHALL let an admin attach a sponsor (name, logo, link and prize) to a challenge. The sponsor SHALL be shown as a static image and link, without third-party scripts or tracking.
+
+### Requirement 12: Progression and badges (after the hackathon)
+
+**User story:** As a rider, I want to see my progress and earn badges for riding together, so that I keep coming back without feeling I have to compete with better riders.
+
+Principle: reward showing up, riding together and progress. Never give more reward for harder tricks than for easier ones.
+
+#### Acceptance criteria
+
+**Trick ladder**
+
+1. The system SHALL let an admin define an ordered trick ladder per style (for example rails: 50-50 on a box, boardslide on a box, 50-50 on a rail), using catalogue tricks.
+2. The system SHALL show on the rider's own profile their progress per ladder, such as "Rails: 2 of 7", and the next trick on the ladder.
+3. The system SHALL count a trick towards the ladder only when the landing is confirmed by a crew member, using the confirmation flow from Requirement 11.6. Riders SHALL NOT confirm their own landings.
+4. The system SHALL show the safety note "Only try tricks within your level and follow the venue's park rules" on every ladder.
+
+**Badges**
+
+5. The system SHALL award badges for milestones: first crew session ("First crew"), first confirmed landing ("Landed it"), 4 crew sessions in one calendar month ("Regular"), riding with 5 different riders ("Crew builder") and the monthly challenge badge from Requirement 11.9.
+6. The system SHALL count a crew session only when both riders confirmed in the post-session step that the session happened (Requirement 6.6).
+7. The system SHALL award each badge at most once per rider (once per month for monthly badges), and SHALL notify the rider in the app.
+8. The system SHALL NOT award points or badges based on trick difficulty.
+
+**Streaks**
+
+9. The system SHALL show a weekly riding streak (the number of consecutive weeks with at least one crew session).
+10. WHEN a rider misses one week THEN the system SHALL pause the streak instead of resetting it, and SHALL reset it only after two weeks in a row without a session.
+
+**Crew of the week**
+
+11. The system SHALL let crew members nominate another rider from a shared session for a weekly category: "Biggest progress", "Most helpful" or "Best clip". A rider SHALL NOT nominate themselves and SHALL make at most one nomination per category per week.
+12. The system SHALL let an admin pick a winner per category from the nominations and publish them on a "Crew of the week" page.
+
+**Privacy and visibility**
+
+13. Badges, ladder progress and streaks SHALL be visible to other riders only if the rider opts in. By default they are visible only to the rider.
+14. Public lists (crew of the week, any leaderboard) SHALL include only riders who opted in, and SHALL show only display names and badges, never contact links, email addresses or ages.
+15. The public "Who's riding today" timeline SHALL keep showing counts only, with no names, badges or streaks.

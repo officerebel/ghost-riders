@@ -401,3 +401,40 @@ Public responses are built field by field, like matches, and never include `cont
 - Landings show only display names and optional clip links that the rider adds themselves.
 - No video hosting, no uploads.
 - Phase B draw: publish short conditions (who can join, the prize, how and when the winner is drawn, no purchase needed), in line with the Dutch code of conduct for promotional games of chance (Gedragscode Promotionele Kansspelen). Check the current rules before the first sponsored prize.
+
+## Progression and badges (Requirement 12, after the hackathon)
+
+Built in the `challenges` app from Requirement 11, because it reuses the same confirmed landings.
+
+### Models
+
+- **Ladder:** `style`, `name`, `is_active`. **LadderStep:** `ladder` (FK), `trick` (FK Trick), `position`. Unique on `(ladder, position)` and `(ladder, trick)`.
+- **Badge:** `code` (unique, such as `first_crew`), `name`, `description`, `is_monthly`.
+- **RiderBadge:** `rider`, `badge`, `period` (first day of the month for monthly badges, otherwise null), `awarded_at`. Unique on `(rider, badge, period)`.
+- **Nomination:** `week` (Monday's date), `category` (`progress`, `helpful`, `clip`), `nominator`, `nominee`, `ride_request` (FK, the shared session). Unique on `(week, category, nominator)`. Check constraint: `nominator != nominee`.
+- **WeeklyWinner:** `week`, `category`, `rider`, `picked_by`. Unique on `(week, category)`.
+- **RiderProfile:** new field `show_progress_publicly` (bool, default false).
+
+### Rules (in `challenges/progress.py`)
+
+- **Ladder progress** = the number of steps whose trick has a confirmed landing for the rider. It's worked out on request, not stored, so it can't drift.
+- **A crew session counts** when the ride request is accepted and both riders answered `happened = true` in `SessionFeedback`.
+- **Badges** are awarded by one function, `award_badges(rider)`, called after a landing is confirmed and after session feedback. The unique constraint makes repeat calls harmless.
+- **Streak:** weeks run Monday to Sunday in the venue's time zone. Walk back from the current week. One empty week pauses, two empty weeks in a row end the streak.
+- **Nominations:** the nominee must be the other rider in an accepted ride request whose session ended in that week.
+
+### API
+
+| Method and path | Purpose | Req. |
+|---|---|---|
+| `GET progress` | Own ladders, badges and streak | 12.2, 12.5, 12.9 |
+| `PATCH profile` (`show_progress_publicly`) | Opt in or out | 12.13 |
+| `POST nominations` | Nominate a crew member | 12.11 |
+| `GET crew-of-the-week` (public) | Winners who opted in, display names and badges only | 12.12, 12.14 |
+
+### Frontend
+
+- A **Progress** section on the profile: one bar per ladder with the next trick, the badges and the streak.
+- After a crew session, the post-session step offers "Nominate {name} for crew of the week".
+- A public **Crew of the week** page.
+- The public timeline stays unchanged: counts only.
