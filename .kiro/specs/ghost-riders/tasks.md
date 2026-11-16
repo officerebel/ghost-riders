@@ -187,3 +187,17 @@ Target: submit before **December 4, 2026**.
     - _Requirements: 11.13_
   - [ ] 19.3 Add the sponsor fields and a static sponsor block with no third-party scripts
     - _Requirements: 11.14, 8.5_
+
+- [ ] 20. Build progression and badges (after the hackathon, needs task 18)
+  - [ ] 20.1 Add `Ladder` and `LadderStep` with an admin screen and seed ladders for rails, kickers and butters; compute ladder progress from confirmed landings
+    - _Requirements: 12.1, 12.2, 12.3, 12.4_
+  - [ ] 20.2 Add `Badge` and `RiderBadge`, the `award_badges` function called after confirmed landings and session feedback, and in-app badge notifications
+    - _Requirements: 12.5, 12.6, 12.7, 12.8_
+  - [ ] 20.3 Add the weekly streak that pauses after one missed week and resets after two
+    - _Requirements: 12.9, 12.10_
+  - [ ] 20.4 Add nominations, admin winner picks and the public crew of the week page
+    - _Requirements: 12.11, 12.12, 12.14_
+  - [ ] 20.5 Add the `show_progress_publicly` opt-in and the Progress section on the profile
+    - _Requirements: 12.2, 12.13_
+  - [ ] 20.6 Write verification checks: no self-nomination, badges awarded once, streak pause and reset, no private data in public lists, the timeline still shows counts only (do not skip)
+    - _Requirements: 12.7, 12.10, 12.11, 12.14, 12.15_
