@@ -68,7 +68,66 @@ Flow: work on a task branch, merge into `staging`, check on the staging URL, the
 ### 5. Afterwards
 
 - Update the luxerebel `servers.md` steering with the Ghost Riders entries, and fix the runner tag there (`self-hosted`, not `hetzner-runner`).
-- Optional: deploys without downtime. Today each deploy gives about a minute of 502 while the web container starts.
+- Zero-downtime deploys: see the section below. Build and test it on staging first, then use it for production.
+
+## Zero-downtime deploys (option 3)
+
+### Why there is a 502 today
+
+Each deploy gives about a minute of `502 Bad Gateway` (seen on 15 November):
+
+1. `docker compose up -d` stops the old `web` container before the new one is ready.
+2. The new container runs `migrate` and `collectstatic` before Gunicorn starts.
+3. The healthcheck runs every 30 s, so Docker can take 30 s to see that `web` is healthy.
+4. The `caddy` image changes on every deploy (the Vue build is baked into it), so Caddy is recreated too, and it waits for `web` to be healthy (`depends_on: service_healthy`).
+
+### Target setup
+
+```
+nginx (host) ─▶ edge: Caddy, official image, stays running ─┬─▶ web  (Django, 1-2 containers during a deploy)
+                                                            └─▶ app  (Vue build, 1-2 containers during a deploy)
+```
+
+- **`edge`**: the official `caddy:2-alpine` image with `deploy/Caddyfile` mounted. It is not recreated on a normal deploy. When the Caddyfile changes, the deploy runs `caddy reload` inside it, which doesn't drop connections.
+- **`app`**: a small image with the Vue build, served by a minimal Caddy `file_server` on port 8080. It replaces the current `caddy` image.
+- **`web`**: unchanged Django and Gunicorn image, without migrations in its start command.
+
+### How a deploy works
+
+1. `docker compose pull`
+2. Migrations as a separate step while the old version keeps serving:
+   `docker compose run --rm web python manage.py migrate --noinput`
+3. `docker rollout web`, then `docker rollout app`, using the [docker-rollout](https://github.com/wowu/docker-rollout) CLI plugin. For each service it starts a second container next to the old one, waits until the new one is healthy, and then removes the old one.
+4. If the Caddyfile changed: `docker compose exec edge caddy reload --config /etc/caddy/Caddyfile`
+5. The health check through `127.0.0.1:9030`, as now.
+
+### Changes
+
+- **`deploy/docker-compose.yml`**: split `caddy` into `edge` and `app`. `web` and `app` keep no `container_name` and no `ports` (docker-rollout needs that). Remove Caddy's `depends_on: service_healthy`. Healthchecks with `start_period` and `start_interval: 2s`, so a new container counts as healthy within seconds.
+- **`deploy/Caddyfile`**: upstreams found through Docker DNS, so Caddy sees both containers during a rollout: `dynamic a web 8000` and `dynamic a app 8080`, with `refresh 1s`. Add `lb_try_duration 15s` so requests wait for a healthy container instead of failing, and active health checks on `/api/health/` (with the `Host` header set to `SITE_DOMAIN`).
+- **`backend/Dockerfile`**: the start command only runs `collectstatic` and Gunicorn. Migrations move to step 2. Keep Gunicorn's graceful shutdown on `SIGTERM`, so open requests finish when the old container stops. Give the service a `stop_grace_period` of 30 s.
+- **`frontend/Dockerfile`**: build the `app` image (Vue build plus a minimal static server) instead of the edge Caddy.
+- **`.gitlab-ci.yml`**: the deploy job runs the steps above instead of `docker compose up -d`. Build the `app` image instead of `caddy`.
+- **Server, once (needs sudo)**: install docker-rollout at a pinned release version in `/usr/local/lib/docker/cli-plugins/`. The deploy uses `DOCKER_CONFIG=/opt/ghost-riders/.docker`, which hides plugins in `~/.docker/cli-plugins`.
+- **systemd timers**: `docker compose exec web ...` still works with two containers during a rollout. Check that it uses `--index 1` or the newest container.
+
+### Rule for migrations
+
+During a rollout, the old code runs against the new database schema for a few seconds. Every migration must work with the previous version of the code:
+
+- Adding a table or a nullable column: fine in one deploy.
+- Renaming or removing a column: two deploys. First stop using it in the code, then remove it in the next deploy.
+- Write this rule in `tech.md`.
+
+### How to test it (on staging)
+
+1. While deploying, run a loop from the Mac: a request every 0.2 s to `/`, `/api/health/` and `/api/venues/`, logging every status code that isn't 200.
+2. Pass: no 502 or 504 during the deploy, and no failed login or check-in.
+3. Repeat with a deploy that includes a migration and one that changes the Caddyfile.
+
+### Fallback
+
+If docker-rollout causes problems, keep the edge and app split, and add an nginx error page ("Back in a minute") for `502` and `504` in the nginx site. That still cuts the gap to a few seconds and hides the raw error.
 
 ## Risks
 
