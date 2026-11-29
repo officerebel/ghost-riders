@@ -174,7 +174,7 @@ Phase A (light version) is in scope for the hackathon. Phase B is planned for af
 3. WHEN a rider joins the challenge THEN the system SHALL add the trick for their level as a "working on" trick goal, unless they already have it, and SHALL respect the limit of 10 "working on" goals.
 4. The system SHALL let a rider join a different level's trick than their own, so they can choose an easier or harder version.
 5. WHEN a crew session has ended THEN the "landed it?" step SHALL let a rider claim they landed their challenge trick in that session.
-6. The system SHALL count a landing as confirmed only after another member of the same crew confirms it, and SHALL NOT let riders confirm their own landing.
+6. The system SHALL count a landing as confirmed only after another member of the same crew confirms it by tapping a heart, and SHALL NOT let riders confirm their own landing.
 7. The system SHALL let a rider add one optional https link to a clip, such as an Instagram post, to a landing. The system SHALL NOT host video.
 8. The system SHALL show per challenge the number of riders who joined and who have a confirmed landing, and a list of display names with confirmed landings. It SHALL NOT show contact links, email addresses or ages.
 9. WHEN a landing is confirmed THEN the system SHALL mark the trick goal as landed and give the rider a "Trick of the month" badge for that month on their profile.

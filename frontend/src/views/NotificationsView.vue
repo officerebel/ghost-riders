@@ -25,6 +25,16 @@ function describe(n: AppNotification): { text: string; to: string | null } {
       return { text: 'A crew member cancelled their session.', to: checkin }
     case 'session_feedback':
       return { text: 'Did your session happen? Tell us and mark the tricks you landed.', to: '/requests' }
+    case 'landing_claimed':
+      return {
+        text: 'A crew member says they landed the trick of the month. Saw it? Give them a ♥.',
+        to: n.payload.checkin_id ? `/checkins/${n.payload.checkin_id}/crew` : null,
+      }
+    case 'landing_confirmed':
+      return {
+        text: 'Your crew confirmed your trick of the month. Badge earned!',
+        to: '/profile',
+      }
     default:
       return { text: 'Something changed in your sessions.', to: null }
   }

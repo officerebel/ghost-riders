@@ -8,6 +8,8 @@ class NotificationKind(models.TextChoices):
     REQUEST_ACCEPTED = "request_accepted", "Request accepted"
     CHECKIN_CANCELLED = "checkin_cancelled", "Check-in cancelled"
     SESSION_FEEDBACK = "session_feedback", "Session feedback"
+    LANDING_CLAIMED = "landing_claimed", "Landing to confirm"
+    LANDING_CONFIRMED = "landing_confirmed", "Landing confirmed"
 
 
 class Notification(models.Model):

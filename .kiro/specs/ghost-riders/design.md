@@ -393,8 +393,9 @@ Public responses are built field by field, like matches, and never include `cont
 ### Frontend
 
 - A **ChallengeBanner** on the home view and the landing page: the trick for your level, joined and landed counts, a "Join" button and the safety note.
-- The **post-session step** gets a "Did you land {trick}?" option. The crew page shows "Confirm {name} landed it" to the other rider.
-- A **badge** on the rider's own profile: "Trick of the month · Dec 2026".
+- The **crew page** gets a trick-of-the-month block per crew member once the session has ended: "Landed {trick}? Ask {name} for a heart", with an optional clip link. The other rider sees "{name} says they landed {trick}" with a heart button (label "Confirm {name} landed {trick}"); tapping it confirms the landing. The challenge trick is left out of the regular "landed it?" checkboxes, because it only counts once the crew confirms it.
+- `GET landings` lists the landings in the rider's own crew sessions (their claims and the ones they can confirm), so the crew page needs one call.
+- A **badge** on the rider's own profile: "♥ Trick of the month · Dec 2026" (`GET challenges/badges`).
 
 ### Privacy and legal notes
 

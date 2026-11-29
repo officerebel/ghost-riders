@@ -127,12 +127,14 @@ export type NotificationKind =
   | 'request_accepted'
   | 'checkin_cancelled'
   | 'session_feedback'
+  | 'landing_claimed'
+  | 'landing_confirmed'
 
 export interface AppNotification {
   id: number
   kind: NotificationKind
   /** IDs and short labels only, never contact links. */
-  payload: { checkin_id?: number; venue?: string; ride_request_id?: number }
+  payload: { checkin_id?: number; venue?: string; ride_request_id?: number; landing_id?: number }
   created_at: string
   read_at: string | null
 }
@@ -197,3 +199,51 @@ export interface CrewMember extends RiderSummary {
 }
 
 export type ReportReason = 'harassment' | 'fake_profile' | 'under_18' | 'unsafe' | 'other'
+
+// Trick of the month (Requirement 11, phase A).
+export type LevelGroup = 'beginner' | 'intermediate' | 'advanced'
+
+export interface ChallengeTrick {
+  level_group: LevelGroup
+  level_label: string
+  trick_id: number
+  trick_name: string
+}
+
+export interface Challenge {
+  id: number
+  /** First day of the month, e.g. "2026-12-01". */
+  month: string
+  description: string
+  prize_text: string
+  safety_note: string
+  tricks: ChallengeTrick[]
+  joined_count: number
+  landed_count: number
+  my_entry: { level_group: LevelGroup; trick_name: string; landed: boolean } | null
+}
+
+/** A landing in one of your crew sessions: your own claim, or one you can confirm. */
+export interface CrewLanding {
+  id: number
+  ride_request_id: number
+  is_mine: boolean
+  rider_display_name: string
+  trick_name: string
+  clip_url: string
+  confirmed: boolean
+}
+
+export interface PublicLanding {
+  display_name: string
+  is_demo: boolean
+  trick_name: string
+  level_group: LevelGroup
+  clip_url: string
+  confirmed_at: string | null
+}
+
+export interface ChallengeBadge {
+  month: string
+  label: string
+}
