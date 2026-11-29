@@ -1,7 +1,7 @@
-from datetime import timedelta
+from datetime import datetime, time, timedelta
+from zoneinfo import ZoneInfo
 
 import pytest
-from django.utils import timezone
 
 from sessions_app import services
 from sessions_app.models import CheckIn
@@ -106,17 +106,20 @@ def test_timeline_counts_only_and_leaks_no_identities(api, make_rider, make_chec
     assert all(set(block) == {"start", "end", "riders"} for block in response.data["blocks"])
 
 
-def test_timeline_ignores_cancelled_and_hidden_riders(api, make_rider, make_checkin, venue):
+def test_timeline_ignores_cancelled_and_hidden_riders(api, make_rider, venue):
     visible = make_rider()
     hidden = make_rider()
     hidden.profile.hidden_pending_review = True
     hidden.profile.save()
     cancelled = make_rider()
+    # Tomorrow at 14:00, inside the timeline hours whatever time the test runs.
+    zone = ZoneInfo(venue.timezone)
+    day = services.venue_today(venue) + timedelta(days=1)
+    start = datetime.combine(day, time(14, 0), tzinfo=zone)
     for rider in (visible, hidden, cancelled):
-        checkin = make_checkin(rider, start_in=timedelta(minutes=30))
+        CheckIn.objects.create(
+            rider=rider, venue=venue, start_at=start, end_at=start + timedelta(hours=2)
+        )
     CheckIn.objects.filter(rider=cancelled).update(status="cancelled")
-    # Pick the window around now so the check-ins fall on today's timeline.
-    day = timezone.now().astimezone(__import__("zoneinfo").ZoneInfo(venue.timezone)).date()
     response = api.get(f"/api/venues/{venue.slug}/timeline/", {"date": day.isoformat()})
     assert response.data["total_riders"] == 1
-    assert checkin  # keep linter quiet about the loop variable
