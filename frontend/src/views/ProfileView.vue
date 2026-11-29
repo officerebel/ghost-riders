@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
+import { listMyBadges } from '@/api/challenges'
+import type { ChallengeBadge } from '@/api/types'
 
 import ProfileFields from '@/components/ProfileFields.vue'
 import TrickGoalEditor from '@/components/TrickGoalEditor.vue'
@@ -9,6 +11,11 @@ import { useAuthStore } from '@/stores/auth'
 const auth = useAuthStore()
 const { draft, venues, errors, error, loading, saving, save, profiles } = useProfileDraft()
 const saved = ref(false)
+// Trick of the month badges (Requirement 11.9).
+const badges = ref<ChallengeBadge[]>([])
+onMounted(async () => {
+  badges.value = await listMyBadges().catch(() => [])
+})
 
 async function submit(): Promise<void> {
   saved.value = false
@@ -19,6 +26,20 @@ async function submit(): Promise<void> {
 <template>
   <div class="page">
     <h1>{{ auth.me?.display_name }}</h1>
+    <ul
+      v-if="badges.length"
+      class="badges"
+      aria-label="Badges"
+    >
+      <li
+        v-for="badge in badges"
+        :key="badge.month"
+        class="badge"
+        data-test="badge"
+      >
+        <span aria-hidden="true">♥</span> {{ badge.label }}
+      </li>
+    </ul>
     <div
       v-if="profiles.profile && !profiles.profile.is_complete"
       class="alert alert-error"
@@ -73,6 +94,28 @@ async function submit(): Promise<void> {
 </template>
 
 <style scoped>
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.badge {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-heart);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.badge span {
+  color: var(--color-heart);
+}
+
 .card + .card {
   margin-top: var(--space-5);
 }

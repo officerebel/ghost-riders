@@ -7,6 +7,7 @@ import { computed, onMounted, ref } from 'vue'
 import { errorMessage } from '@/api/client'
 import { getCrew, listCheckIns, listMatches } from '@/api/sessions'
 import type { CheckIn } from '@/api/types'
+import ChallengeBanner from '@/components/ChallengeBanner.vue'
 import DayTimeline from '@/components/DayTimeline.vue'
 import GhostLogo from '@/components/GhostLogo.vue'
 import { type DayTimelineEntry, formatDay } from '@/components/dayTimeline'
@@ -103,6 +104,7 @@ onMounted(load)
     >
       {{ notice }}
     </div>
+    <ChallengeBanner />
 
     <p
       v-if="status === 'loading'"

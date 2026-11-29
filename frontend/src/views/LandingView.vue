@@ -7,6 +7,7 @@ import { computed, onMounted, ref } from 'vue'
 import { errorMessage } from '@/api/client'
 import { getTimeline } from '@/api/sessions'
 import type { Timeline, Venue } from '@/api/types'
+import ChallengeBanner from '@/components/ChallengeBanner.vue'
 import DayTimeline from '@/components/DayTimeline.vue'
 import GhostLogo from '@/components/GhostLogo.vue'
 import { useAuthStore } from '@/stores/auth'
@@ -102,6 +103,8 @@ onMounted(loadVenues)
         </RouterLink>
       </div>
     </section>
+
+    <ChallengeBanner />
 
     <section
       class="today"

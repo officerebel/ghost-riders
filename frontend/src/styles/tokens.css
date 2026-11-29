@@ -20,6 +20,8 @@
   --color-orange: #c2410c;
   --color-on-orange: #ffffff;
   --color-danger: #b91c1c;
+  /* The crew heart that confirms a trick-of-the-month landing. */
+  --color-heart: #be123c;
   --color-success: #047857;
   --color-border: #64748b;
   --color-border-subtle: #e2e8f0;

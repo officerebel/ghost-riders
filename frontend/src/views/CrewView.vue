@@ -6,8 +6,10 @@ import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 
 import { api, ApiError, errorMessage } from '@/api/client'
+import { getCurrentChallenge, listCrewLandings } from '@/api/challenges'
 import { getCheckIn, getCrew, sendFeedback } from '@/api/sessions'
-import type { CheckIn, CrewMember, TrickGoal } from '@/api/types'
+import type { Challenge, CheckIn, CrewLanding, CrewMember, TrickGoal } from '@/api/types'
+import CrewLandingPanel from '@/components/CrewLandingPanel.vue'
 import RiderCard from '@/components/RiderCard.vue'
 import SafetyActions from '@/components/SafetyActions.vue'
 import { formatDay } from '@/components/dayTimeline'
@@ -20,6 +22,9 @@ const loadError = ref('')
 const checkIn = ref<CheckIn | null>(null)
 const crew = ref<CrewMember[]>([])
 const goals = ref<TrickGoal[]>([])
+// Trick of the month (Requirement 11): this month's challenge and landings in crew sessions.
+const challenge = ref<Challenge | null>(null)
+const landings = ref<CrewLanding[]>([])
 
 // Feedback form state per crew member (ride request id).
 const happened = ref<Record<number, boolean | null>>({})
@@ -28,7 +33,36 @@ const saving = ref<number | null>(null)
 const feedbackError = ref('')
 const thanks = ref('')
 
-const workingOn = computed(() => goals.value.filter((g) => g.status === 'working_on'))
+// The challenge trick is left out here: it only counts as landed once the crew confirms it.
+const challengeTrick = computed(() =>
+  challenge.value?.my_entry && !challenge.value.my_entry.landed
+    ? challenge.value.my_entry.trick_name
+    : null,
+)
+const workingOn = computed(() =>
+  goals.value.filter((g) => g.status === 'working_on' && g.name !== challengeTrick.value),
+)
+
+function landingsFor(member: CrewMember): CrewLanding[] {
+  return landings.value.filter((l) => l.ride_request_id === member.ride_request_id)
+}
+
+async function loadChallenge(): Promise<void> {
+  try {
+    const [c, l] = await Promise.all([getCurrentChallenge(), listCrewLandings()])
+    challenge.value = c ?? null
+    landings.value = l
+  } catch {
+    // The crew page works without the challenge.
+  }
+}
+
+async function onLandingChanged(landing: CrewLanding): Promise<void> {
+  landings.value = [...landings.value.filter((l) => l.id !== landing.id), landing]
+  if (landing.is_mine || landing.confirmed) {
+    challenge.value = (await getCurrentChallenge().catch(() => undefined)) ?? challenge.value
+  }
+}
 
 async function load(): Promise<void> {
   status.value = 'loading'
@@ -37,6 +71,7 @@ async function load(): Promise<void> {
     checkIn.value = c
     crew.value = team
     status.value = 'ready'
+    void loadChallenge()
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) {
       status.value = 'missing'
@@ -238,6 +273,13 @@ onMounted(load)
                 Save
               </button>
             </form>
+
+            <CrewLandingPanel
+              :member="member"
+              :challenge="challenge"
+              :landings="landingsFor(member)"
+              @changed="onLandingChanged"
+            />
 
             <template #actions>
               <SafetyActions
