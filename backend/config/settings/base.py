@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "sessions_app",
     "safety",
     "notifications",
+    "challenges",
     "demo",
 ]
 
