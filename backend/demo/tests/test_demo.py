@@ -21,6 +21,14 @@ def test_seed_and_clear_demo(login, make_rider, make_checkin):
     matches = login(real).get(f"/api/checkins/{mine.pk}/matches/").data
     assert all(m["is_demo"] for m in matches)
 
+    # This month's trick of the month, with confirmed demo landings (task 18.6).
+    data = login(real).get("/api/challenges/current/").data
+    assert len(data["tricks"]) == 3
+    assert data["landed_count"] == 3
+    landings = login(real).get("/api/challenges/current/landings/").data
+    assert len(landings) == 3
+    assert all(row["is_demo"] for row in landings)
     call_command("clear_demo")
     assert not User.objects.filter(is_demo=True).exists()
+    assert login(real).get("/api/challenges/current/").data["landed_count"] == 0
     assert User.objects.filter(pk=real.pk).exists()

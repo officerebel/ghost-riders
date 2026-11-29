@@ -13,7 +13,7 @@ from django.utils import timezone
 
 from accounts.models import User
 from riders.models import RiderProfile, Trick, TrickGoal, TrickGoalStatus
-from sessions_app.models import CheckIn
+from sessions_app.models import CheckIn, RideRequest, RideRequestStatus
 from venues.models import Venue
 
 DEMO_DOMAIN = "demo.ghostriders.invalid"
@@ -93,4 +93,59 @@ def seed_demo(count: int = 15, seed: int = 2026) -> int:
                 continue
             CheckIn.objects.create(rider=user, venue=home, start_at=start_at, end_at=end_at)
         created += 1
+    seed_demo_challenge(venues[0])
     return created
+
+
+CHALLENGE_TRICKS = {
+    "beginner": "Nose press",
+    "intermediate": "Boardslide on a box",
+    "advanced": "Backside 360",
+}
+
+
+def seed_demo_challenge(venue: Venue, crews: int = 3) -> None:
+    """This month's trick of the month, plus a few demo crews with confirmed landings
+    (task 18.6). An existing challenge for the month is kept as the admin made it."""
+    from challenges import services as challenges
+    from challenges.models import Challenge, ChallengeStatus, ChallengeTrick, Landing
+
+    challenge, made = Challenge.objects.get_or_create(
+        month=challenges.this_month(),
+        defaults={
+            "description": "Land it in a crew session. Your crew confirms it with a heart.",
+            "status": ChallengeStatus.ACTIVE,
+        },
+    )
+    if made:
+        for group, name in CHALLENGE_TRICKS.items():
+            trick = Trick.objects.filter(name=name).first()
+            if trick:
+                ChallengeTrick.objects.create(challenge=challenge, level_group=group, trick=trick)
+    if challenge.status != ChallengeStatus.ACTIVE or not challenge.tricks.exists():
+        return
+    zone = ZoneInfo(venue.timezone)
+    yesterday = timezone.now().astimezone(zone).date() - timedelta(days=1)
+    start_at = datetime.combine(yesterday, time(18), tzinfo=zone)
+    riders = list(demo_users().select_related("profile").order_by("pk")[: crews * 2])
+    for lander, friend in zip(riders[::2], riders[1::2], strict=False):
+        lander_in = CheckIn.objects.create(
+            rider=lander, venue=venue, start_at=start_at, end_at=start_at + timedelta(hours=2)
+        )
+        friend_in = CheckIn.objects.create(
+            rider=friend, venue=venue, start_at=start_at, end_at=start_at + timedelta(hours=2)
+        )
+        request = RideRequest.objects.create(
+            sender=lander,
+            receiver=friend,
+            sender_checkin=lander_in,
+            receiver_checkin=friend_in,
+            status=RideRequestStatus.ACCEPTED,
+            responded_at=start_at - timedelta(hours=3),
+        )
+        group = challenges.level_group_for(lander.profile.level)
+        if not challenge.tricks.filter(level_group=group).exists():
+            group = challenge.tricks.first().level_group
+        entry = challenges.join(lander, challenge, group)
+        landing = Landing.objects.create(entry=entry, rider=lander, ride_request=request)
+        challenges.confirm_landing(friend, landing)
