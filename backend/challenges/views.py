@@ -93,7 +93,7 @@ class MyBadgesView(APIView):
     def get(self, request: Request) -> Response:
         return Response(
             [
-                {"month": c.month.isoformat(), "label": f"Trick of the month · {c.month:%b %Y}"}
+                {"month": c.month.isoformat(), "label": services.badge_label(c.month)}
                 for c in services.badges_for(request.user)
             ]
         )

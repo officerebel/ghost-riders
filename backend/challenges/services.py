@@ -212,6 +212,24 @@ def my_landings(user: User, challenge: Challenge) -> QuerySet[Landing]:
     )
 
 
+def badge_label(month: date) -> str:
+    return f"Trick of the month · {month:%b %Y}"
+
+
+def badge_labels(user_ids: list[int]) -> dict[int, list[str]]:
+    """Badge labels per rider, newest first, in one query. Shown on match and crew cards."""
+    rows = (
+        Landing.objects.filter(rider_id__in=user_ids, confirmed_at__isnull=False)
+        .values_list("rider_id", "entry__challenge__month")
+        .distinct()
+        .order_by("rider_id", "-entry__challenge__month")
+    )
+    labels: dict[int, list[str]] = {}
+    for rider_id, month in rows:
+        labels.setdefault(rider_id, []).append(badge_label(month))
+    return labels
+
+
 def badges_for(user: User) -> QuerySet[Challenge]:
     """Months in which the rider has a confirmed landing (11.9)."""
     return (

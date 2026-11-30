@@ -9,6 +9,7 @@ from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
+from challenges.services import badge_labels
 from sessions_app import services
 from sessions_app.models import CheckIn, CheckInStatus, RideRequest, SessionFeedback
 from sessions_app.serializers import (
@@ -81,7 +82,9 @@ class CheckInViewSet(viewsets.ViewSet):
     def matches(self, request: Request, pk: str | None = None) -> Response:
         """Ranked matches for one of the rider's own check-ins (Requirement 5)."""
         checkin = get_object_or_404(self._own(), pk=pk)
-        return Response(MatchSerializer(services.matches_for(checkin), many=True).data)
+        matches = services.matches_for(checkin)
+        badges = badge_labels([m.checkin.rider_id for m in matches])
+        return Response(MatchSerializer(matches, many=True, context={"badges": badges}).data)
 
     @action(detail=True, methods=["get"])
     def crew(self, request: Request, pk: str | None = None) -> Response:
@@ -94,7 +97,14 @@ class CheckInViewSet(viewsets.ViewSet):
             ).values_list("ride_request_id", flat=True)
         )
         return Response(
-            CrewMemberSerializer(members, many=True, context={"answered": answered}).data
+            CrewMemberSerializer(
+                members,
+                many=True,
+                context={
+                    "answered": answered,
+                    "badges": badge_labels([m.user.pk for m in members]),
+                },
+            ).data
         )
 
     def destroy(self, request: Request, pk: str | None = None) -> Response:

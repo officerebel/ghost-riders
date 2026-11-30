@@ -177,7 +177,7 @@ Phase A (light version) is in scope for the hackathon. Phase B is planned for af
 6. The system SHALL count a landing as confirmed only after another member of the same crew confirms it by tapping a heart, and SHALL NOT let riders confirm their own landing.
 7. The system SHALL let a rider add one optional https link to a clip, such as an Instagram post, to a landing. The system SHALL NOT host video.
 8. The system SHALL show per challenge the number of riders who joined and who have a confirmed landing, and a list of display names with confirmed landings. It SHALL NOT show contact links, email addresses or ages.
-9. WHEN a landing is confirmed THEN the system SHALL mark the trick goal as landed and give the rider a "Trick of the month" badge for that month on their profile.
+9. WHEN a landing is confirmed THEN the system SHALL mark the trick goal as landed and give the rider a "Trick of the month" badge for that month on their profile, and SHALL show that badge to other riders on the rider's match and crew cards.
 10. The system SHALL show a safety note on the challenge: "Only try tricks within your level and follow the venue's park rules."
 
 **Phase B: voting, draw and sponsors (after the hackathon)**

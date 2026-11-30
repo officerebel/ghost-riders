@@ -27,6 +27,7 @@ const match: Match = {
   overlap_end: '21:00',
   score: 80,
   reasons: ['Same level', 'Also working on Backside 360'],
+  badges: ['Trick of the month · Nov 2026'],
 }
 
 function profile(seenTips: boolean): Profile {
@@ -205,6 +206,7 @@ describe('CrewView', () => {
     end_time: '21:00',
     session_ended: false,
     feedback_given: false,
+    badges: [],
   }
 
   it('shows the crew member contact link as a safe external link', async () => {

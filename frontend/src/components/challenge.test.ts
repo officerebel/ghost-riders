@@ -7,6 +7,7 @@ import type { Challenge, CrewLanding, CrewMember } from '@/api/types'
 import { useAuthStore } from '@/stores/auth'
 import { fakeApi } from '@/testing/fakeApi'
 import ChallengeBanner from './ChallengeBanner.vue'
+import RiderCard from './RiderCard.vue'
 import CrewLandingPanel from './CrewLandingPanel.vue'
 
 const CHALLENGE: Challenge = {
@@ -44,6 +45,7 @@ const MEMBER: CrewMember = {
   end_time: '21:00',
   session_ended: true,
   feedback_given: true,
+  badges: [],
 }
 
 const stubs = { stubs: { RouterLink: RouterLinkStub } }
@@ -152,5 +154,23 @@ describe('CrewLandingPanel', () => {
       props: { member: { ...MEMBER, session_ended: false }, challenge: CHALLENGE, landings: [] },
     })
     expect(panel.find('[data-test="crew-landing"]').exists()).toBe(false)
+  })
+})
+
+describe('RiderCard badges', () => {
+  it('shows trick of the month badges to other riders', () => {
+    const card = mount(RiderCard, {
+      props: {
+        riderId: 9,
+        name: 'Noor',
+        isDemo: false,
+        level: 2,
+        styles: ['park'],
+        ageBand: '25-34',
+        inCrew: true,
+        badges: ['Trick of the month · Nov 2026'],
+      },
+    })
+    expect(card.get('[data-test="rider-badge"]').text()).toContain('Trick of the month · Nov 2026')
   })
 })

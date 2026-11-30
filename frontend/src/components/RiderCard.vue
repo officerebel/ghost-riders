@@ -20,6 +20,8 @@ const props = defineProps<{
   inCrew: boolean
   tricks?: string[]
   reasons?: string[]
+  /** Trick of the month badges the rider earned (Requirement 11.9). */
+  badges?: string[]
   /** For example "Overlap 19:00–21:00". */
   timeLabel?: string
 }>()
@@ -53,6 +55,20 @@ const facts = computed(() =>
         <p class="muted facts">
           {{ facts.join(' · ') }}
         </p>
+        <ul
+          v-if="badges && badges.length"
+          class="badges"
+          aria-label="Badges"
+        >
+          <li
+            v-for="badge in badges"
+            :key="badge"
+            class="badge"
+            data-test="rider-badge"
+          >
+            <span aria-hidden="true">♥</span> {{ badge }}
+          </li>
+        </ul>
         <p
           v-if="timeLabel"
           class="time"
@@ -93,6 +109,27 @@ const facts = computed(() =>
 </template>
 
 <style scoped>
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badge {
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-heart);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.badge span {
+  color: var(--color-heart);
+}
+
 .rider-card {
   display: grid;
   gap: var(--space-3);
