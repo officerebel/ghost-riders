@@ -174,7 +174,7 @@ Target: submit before **December 4, 2026**.
     - _Requirements: 11.3, 11.6, 11.8_
 
 - [ ] 17. Prepare the submission
-  - [ ] 17.1 Finish the README: setup, stack, architecture and a "How Kiro was used" section (specs, steering, hooks)
+  - [x] 17.1 Finish the README: setup, stack, architecture and a "How Kiro was used" section (specs, steering, hooks)
     - _Requirements: 10.4_
   - [ ] 17.2 Record the demo video (under 3 minutes): problem, live demo of the day view and crew flow, real rider numbers, Kiro usage
   - [ ] 17.3 Check the 2026 Devpost rules, make the GitLab project public with `.kiro/` included, and submit to Costume Contest and Best Startup Project before December 4
