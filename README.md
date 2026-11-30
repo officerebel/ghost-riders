@@ -104,6 +104,7 @@ python manage.py runserver
 | `python manage.py seed_demo` / `clear_demo` | Add or remove demo riders (marked with a "Demo" badge), and seed this month's trick of the month with demo landings |
 | `python manage.py notify_ended_sessions` | Ask crews whether their session happened (every 15 minutes in production) |
 | `python manage.py purge_deleted_accounts` | Remove deleted accounts after 30 days (daily in production) |
+| `python manage.py pitch_stats [--since YYYY-MM-DD]` | Real-rider numbers for the pitch: sign-ups, check-ins, crews, sessions that happened and landings. Demo and staff accounts don't count |
 
 - API health check: http://localhost:8000/api/health/
 - Django admin: http://localhost:8000/admin/ (the path is set by `DJANGO_ADMIN_PATH`)
@@ -153,6 +154,17 @@ Three steering files are loaded into every Kiro session:
 
 Because the privacy rules live in steering, every session follows them without being reminded. The contact-link tests in `sessions_app/tests/test_contact_link_privacy.py` came straight from one of those rules.
 
+### Hooks
+
+Two hooks in [.kiro/hooks](.kiro/hooks) turn the most important steering rules into checks that run before Kiro's shell commands:
+
+| Hook | Before | What it does |
+|---|---|---|
+| [contact-link-guard](.kiro/hooks/contact-link-guard.json) | every `git commit` | Runs [ci/check_contact_link.py](ci/check_contact_link.py), which parses the backend code and blocks the commit when `contact_link` appears anywhere except the model, the log redaction, `OwnProfileSerializer` and `CrewMemberSerializer` |
+| [git-rules](.kiro/hooks/git-rules.json) | every `git push` | Blocks force-pushes, and pushes to `main` that change `.gitlab-ci.yml`, which must go through a merge request |
+
+The git hook caught Kiro on its first run: a test command contained the words of a force-push, and the hook stopped it. The guard now ignores quoted text, so commit messages don't trigger it.
+
 ### Tasks run by Kiro
 
 Tasks were run from the task list in Kiro. The run history in [tasks.meta.json](.kiro/specs/ghost-riders/tasks.meta.json) records 88 runs over 20 tasks, in 15 sessions. Optional tests are marked with `*`; verification checks that may not be skipped say "(do not skip)".
@@ -168,3 +180,7 @@ In week 3 Kiro took the app from localhost to a live URL. It reused the deploy p
 ### Spec changes stay in the spec
 
 New ideas went into the spec before any code. Trick of the month started as requirement 11 with its own tasks (18–20). When the founder asked for a heart to confirm landings, and for badges on rider cards, the requirement and the design were updated in the same branch as the code.
+
+## License
+
+[MIT](LICENSE), © 2026 Luxerebels.
