@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Git rules",
+      "trigger": "PreToolUse",
+      "description": "Before any git push, blocks force-pushes and pushes to main that change .gitlab-ci.yml, which must go through a merge request that the owner merges (tech.md).",
+      "matcher": "execute_bash",
+      "action": {
+        "type": "command",
+        "command": "python3 ci/kiro_guard.py git",
+        "timeout": 30
+      }
+    }
+  ]
+}
