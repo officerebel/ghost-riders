@@ -108,6 +108,8 @@ export interface MatchTrickGoal {
 /** Another rider on a match card. Never contains a contact link. */
 export interface Match {
   checkin_id: number
+  /** Trick of the month badges, e.g. "Trick of the month · Nov 2026". */
+  badges: string[]
   rider_id: number
   display_name: string
   is_demo: boolean
@@ -187,6 +189,8 @@ export interface RideRequestInput {
 
 /** The only shape besides the rider's own profile that carries a contact link. */
 export interface CrewMember extends RiderSummary {
+  /** Trick of the month badges, e.g. "Trick of the month · Nov 2026". */
+  badges: string[]
   contact_link: string
   checkin_id: number
   ride_request_id: number

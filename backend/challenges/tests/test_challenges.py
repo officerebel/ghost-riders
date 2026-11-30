@@ -220,3 +220,22 @@ def test_public_landings_have_no_private_data(api, login, crew, challenge):
     for private in (a.email, alice.contact_link, bob.contact_link, alice.age_band):
         assert private
         assert private not in body
+
+
+def test_badges_show_on_crew_and_match_cards(login, make_rider, make_checkin, crew, challenge):
+    a, b, request = crew
+    join(login(a))
+    landing_id = claim(login(a), request).data["id"]
+    label = f"Trick of the month · {challenge.month:%b %Y}"
+    crew_before = login(b).get(f"/api/checkins/{request.receiver_checkin_id}/crew/").data
+    assert crew_before[0]["badges"] == []
+    login(b).post(f"/api/landings/{landing_id}/confirm/")
+    crew_after = login(b).get(f"/api/checkins/{request.receiver_checkin_id}/crew/").data
+    assert crew_after[0]["badges"] == [label]
+    # Alice also shows the badge to new matches.
+    future_a = make_checkin(a, start_in=timedelta(days=2))
+    other = make_rider("Chris")
+    mine = make_checkin(other, start_in=timedelta(days=2))
+    matches = login(other).get(f"/api/checkins/{mine.pk}/matches/").data
+    alice = next(m for m in matches if m["checkin_id"] == future_a.pk)
+    assert alice["badges"] == [label]

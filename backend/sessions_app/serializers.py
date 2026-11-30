@@ -75,6 +75,8 @@ class MatchSerializer(serializers.Serializer):
             "overlap_end": match.overlap_end.astimezone(zone).strftime("%H:%M"),
             "score": match.score,
             "reasons": match.reasons,
+            # Trick of the month badges the rider earned (Requirement 11.9).
+            "badges": self.context.get("badges", {}).get(other.rider_id, []),
         }
 
 
@@ -142,6 +144,7 @@ class CrewMemberSerializer(serializers.Serializer):
         zone = ZoneInfo(member.checkin.venue.timezone)
         return {
             **_rider_card(member.user),
+            "badges": self.context.get("badges", {}).get(member.user.pk, []),
             "contact_link": member.user.profile.contact_link,
             "checkin_id": member.checkin.pk,
             "ride_request_id": member.ride_request.pk,

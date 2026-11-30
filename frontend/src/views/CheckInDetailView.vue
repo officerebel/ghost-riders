@@ -219,6 +219,7 @@ onMounted(load)
               :age-band="match.age_band"
               :in-crew="stateOf(match) === 'crew'"
               :reasons="match.reasons"
+              :badges="match.badges"
               :tricks="match.trick_goals.filter((g) => g.status === 'working_on').map((g) => g.name)"
               :time-label="`Riding together ${match.overlap_start}–${match.overlap_end}`"
             >

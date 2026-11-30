@@ -198,6 +198,7 @@ onMounted(load)
             :styles="member.styles"
             :age-band="member.age_band"
             in-crew
+            :badges="member.badges"
             :time-label="`Riding ${member.start_time}–${member.end_time}`"
           >
             <p class="contact">

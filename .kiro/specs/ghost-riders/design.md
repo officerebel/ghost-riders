@@ -396,6 +396,7 @@ Public responses are built field by field, like matches, and never include `cont
 - The **crew page** gets a trick-of-the-month block per crew member once the session has ended: "Landed {trick}? Ask {name} for a heart", with an optional clip link. The other rider sees "{name} says they landed {trick}" with a heart button (label "Confirm {name} landed {trick}"); tapping it confirms the landing. The challenge trick is left out of the regular "landed it?" checkboxes, because it only counts once the crew confirms it.
 - `GET landings` lists the landings in the rider's own crew sessions (their claims and the ones they can confirm), so the crew page needs one call.
 - A **badge** on the rider's own profile: "♥ Trick of the month · Dec 2026" (`GET challenges/badges`).
+- The same badges show on **match and crew cards** for other riders: matches and crew members get a `badges` list of labels, built in one query by `challenges.services.badge_labels`. Badges only, never which session or with whom.
 
 ### Privacy and legal notes
 
