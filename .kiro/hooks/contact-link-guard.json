@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Contact link guard",
+      "trigger": "PreToolUse",
+      "description": "Before any git commit, checks that contact_link is only used by OwnProfileSerializer and CrewMemberSerializer (tech.md). Blocks the commit and lists the places when it finds a leak.",
+      "matcher": "execute_bash",
+      "action": {
+        "type": "command",
+        "command": "python3 ci/kiro_guard.py contact-link",
+        "timeout": 30
+      }
+    }
+  ]
+}
