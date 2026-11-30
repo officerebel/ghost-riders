@@ -48,10 +48,19 @@ def _in_this_repo(cwd: str | None, command: str) -> bool:
 
 
 def _git(*args: str) -> str:
-    result = subprocess.run(
-        ["git", "-C", str(REPO), *args], capture_output=True, text=True, check=False
+    # Fixed git arguments, no shell: nothing from the hook input reaches the command line.
+    result = subprocess.run(  # noqa: S603
+        ["git", "-C", str(REPO), *args],  # noqa: S607
+        capture_output=True,
+        text=True,
+        check=False,
     )
     return result.stdout.strip()
+
+
+def _unquoted(command: str) -> str:
+    """The command without quoted text, so commit messages and echo arguments don't count."""
+    return re.sub(r"'[^']*'|\"(?:[^\"\\]|\\.)*\"", "''", command)
 
 
 def _block(reason: str) -> int:
@@ -62,7 +71,7 @@ def _block(reason: str) -> int:
 def check_contact_link(command: str) -> int:
     if not re.search(r"\bgit\b[^|;&]*\bcommit\b", command):
         return 0
-    result = subprocess.run(
+    result = subprocess.run(  # noqa: S603 (fixed script path, no shell)
         [sys.executable, str(REPO / "ci" / "check_contact_link.py")],
         capture_output=True,
         text=True,
@@ -102,6 +111,7 @@ def main() -> int:
     command = _find(payload, "command") or ""
     if not command or not _in_this_repo(_find(payload, "cwd"), command):
         return 0
+    command = _unquoted(command)
     if mode == "contact-link":
         return check_contact_link(command)
     if mode == "git":
