@@ -57,11 +57,15 @@ async function loadVenues(): Promise<void> {
   await Promise.all(venues.value.map(loadDay))
 }
 
+// Busiest venues first, so visitors see riders before empty slopes. Ties keep the venue order.
+const ridersToday = (day: DayState) => (day.status === 'ready' ? day.timeline.total_riders : 0)
 const cards = computed(() =>
-  venues.value.map((venue) => ({
-    venue,
-    day: days.value[venue.slug] ?? ({ status: 'loading' } as DayState),
-  })),
+  venues.value
+    .map((venue) => ({
+      venue,
+      day: days.value[venue.slug] ?? ({ status: 'loading' } as DayState),
+    }))
+    .sort((a, b) => ridersToday(b.day) - ridersToday(a.day)),
 )
 
 onMounted(loadVenues)
@@ -104,7 +108,7 @@ onMounted(loadVenues)
       </div>
     </section>
 
-    <ChallengeBanner />
+    <ChallengeBanner class="landing-challenge" />
 
     <section
       class="today"
@@ -270,6 +274,10 @@ onMounted(loadVenues)
   50% {
     transform: translateY(-8px);
   }
+}
+
+.landing-challenge {
+  margin-bottom: var(--space-6);
 }
 
 .today {

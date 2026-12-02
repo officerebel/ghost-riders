@@ -147,6 +147,18 @@ describe('LandingView', () => {
     expect(wrapper.find(`${LANDGRAAF} [data-hour="19"]`).text()).toContain('2 riders')
   })
 
+  it('puts the busiest venue first', async () => {
+    routes['/api/venues/snowworld-landgraaf/timeline/'] = {
+      status: 200,
+      body: timeline('snowworld-landgraaf', { 19: 9 }),
+    }
+    const wrapper = await mountLanding()
+    expect(wrapper.findAll('[data-venue]').map((card) => card.find('h3').text())).toEqual([
+      'Today at SnowWorld Landgraaf',
+      'Today at SnowWorld Zoetermeer',
+    ])
+  })
+
   it('invites the first check-in when nobody is riding yet', async () => {
     routes['/api/venues/snowworld-landgraaf/timeline/'] = {
       status: 200,

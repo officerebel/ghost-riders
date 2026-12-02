@@ -104,7 +104,7 @@ onMounted(load)
     >
       {{ notice }}
     </div>
-    <ChallengeBanner />
+    <ChallengeBanner class="home-challenge" />
 
     <p
       v-if="status === 'loading'"
@@ -187,6 +187,10 @@ onMounted(load)
 </template>
 
 <style scoped>
+.home-challenge {
+  margin-bottom: var(--space-5);
+}
+
 .head {
   display: flex;
   flex-wrap: wrap;
