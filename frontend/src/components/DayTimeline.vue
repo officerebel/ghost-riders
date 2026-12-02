@@ -17,6 +17,7 @@ import {
   HOURS,
   TICKS,
   blockLabel,
+  crowdSize,
   formatDay,
   hourLabel,
   matchesLabel,
@@ -137,15 +138,23 @@ function entryDetails(entry: { inCrew: boolean; matchCount?: number }): string {
           :data-hour="h.hour"
         >
           <template v-if="isPublic">
-            <svg
+            <!-- One ghost per rider, up to MAX_CROWD, so busy hours look busy. -->
+            <span
               v-if="h.riders > 0"
-              class="day-timeline__crowd"
-              viewBox="0 0 64 64"
+              class="day-timeline__crowd-stack"
               aria-hidden="true"
-              focusable="false"
             >
-              <path d="M32 5c-11 0-19 8.5-19 19.5V49l6-4.5 6.5 4.5 6.5-4.5 6.5 4.5 6.5-4.5 6 4.5V24.5C51 13.5 43 5 32 5z" />
-            </svg>
+              <svg
+                v-for="g in crowdSize(h.riders)"
+                :key="g"
+                class="day-timeline__crowd"
+                :style="{ '--g': g }"
+                viewBox="0 0 64 64"
+                focusable="false"
+              >
+                <path d="M32 5c-11 0-19 8.5-19 19.5V49l6-4.5 6.5 4.5 6.5-4.5 6.5 4.5 6.5-4.5 6 4.5V24.5C51 13.5 43 5 32 5z" />
+              </svg>
+            </span>
             <span
               class="day-timeline__count"
               aria-hidden="true"
@@ -279,7 +288,25 @@ function entryDetails(entry: { inCrew: boolean; matchCount?: number }): string {
 }
 
 .day-timeline--public .day-timeline__hour {
-  min-height: 3.5rem;
+  min-height: 5.75rem;
+}
+
+/* The ghosts of one hour stand in a loose queue, zigzagging a little, like at the lift. */
+.day-timeline__crowd-stack {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 1px;
+}
+
+.day-timeline__crowd-stack .day-timeline__crowd {
+  width: 14px;
+  height: 14px;
+  translate: -3px 0;
+}
+
+.day-timeline__crowd-stack .day-timeline__crowd:nth-child(even) {
+  translate: 3px 0;
 }
 
 .day-timeline__crowd {
@@ -375,12 +402,13 @@ function entryDetails(entry: { inCrew: boolean; matchCount?: number }): string {
   transform: translateX(-100%);
 }
 
-/* At 360 px there is room for every other hour label; wider timelines show them all. */
+/* Narrow timelines label every other hour. All 14 labels only fit without touching from
+   about 46rem: below that, 10:00 and 11:00 (and 22:00 and 23:00) run into each other. */
 .day-timeline__tick.is-minor {
   display: none;
 }
 
-@container (min-width: 34rem) {
+@container (min-width: 46rem) {
   .day-timeline__tick.is-minor {
     display: inline;
   }
@@ -427,7 +455,7 @@ function entryDetails(entry: { inCrew: boolean; matchCount?: number }): string {
 
   .day-timeline__crowd {
     animation: crowd-float 4s ease-in-out infinite;
-    animation-delay: calc(var(--i) * -300ms);
+    animation-delay: calc(var(--i) * -300ms + var(--g, 1) * -700ms);
   }
 }
 

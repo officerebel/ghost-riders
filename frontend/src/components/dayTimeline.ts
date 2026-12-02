@@ -12,6 +12,12 @@ const SPAN = DAY_END - DAY_START
 /** Start hours of the 1-hour blocks shown, 10 to 22. Each one gets a lift light. */
 export const HOURS: number[] = Array.from({ length: LAST_HOUR - FIRST_HOUR }, (_, i) => FIRST_HOUR + i)
 
+/** The public timeline stacks one ghost per rider in an hour, up to this many. */
+export const MAX_CROWD = 4
+
+/** How many ghosts to draw for an hour with `riders` riders. */
+export const crowdSize = (riders: number) => Math.max(0, Math.min(riders, MAX_CROWD))
+
 /** Hour marks on the axis, 10:00 to 23:00. */
 export const TICKS: number[] = [...HOURS, LAST_HOUR]
 

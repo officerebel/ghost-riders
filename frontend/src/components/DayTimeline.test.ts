@@ -107,6 +107,8 @@ describe('DayTimeline public version', () => {
     expect(hour(10).get('.sr-only').text()).toBe('10:00–11:00: 0 riders')
     expect(hour(10).find('.day-timeline__crowd').exists()).toBe(false)
     expect(hour(14).find('.day-timeline__crowd').exists()).toBe(true)
+    // One ghost per rider, so the 4 riders at 14:00 are four ghosts.
+    expect(hour(14).findAll('.day-timeline__crowd')).toHaveLength(4)
   })
 
   it('drops blocks outside 10:00–23:00', () => {
@@ -273,5 +275,13 @@ describe('dayTimeline helpers', () => {
     expect(percentOfDay(10 * 60)).toBe(0)
     expect(percentOfDay(23 * 60)).toBe(100)
     expect(percentOfDay(24 * 60)).toBe(100)
+  })
+})
+
+describe('crowdSize', () => {
+  it('draws one ghost per rider, up to four', async () => {
+    const { crowdSize, MAX_CROWD } = await import('./dayTimeline')
+    expect([0, 1, 3, 4, 8, 40].map(crowdSize)).toEqual([0, 1, 3, 4, 4, 4])
+    expect(MAX_CROWD).toBe(4)
   })
 })
