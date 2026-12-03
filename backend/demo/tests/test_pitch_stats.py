@@ -8,6 +8,9 @@ def test_pitch_stats_count_real_riders_only(make_rider, make_checkin, make_goal)
     call_command("seed_demo")
     a, b = make_rider("Alice"), make_rider("Bob")
     make_rider("Staff", is_staff=True)
+    judge = make_rider("Judge A")
+    judge.email = "judge-a@example.com"
+    judge.save()
     a_in, b_in = make_checkin(a), make_checkin(b)
     request = RideRequest.objects.create(
         sender=a, receiver=b, sender_checkin=a_in, receiver_checkin=b_in, status="accepted"

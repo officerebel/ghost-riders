@@ -14,9 +14,14 @@ from challenges.models import ChallengeEntry, Landing
 from riders.models import TrickGoal, TrickGoalStatus
 from sessions_app.models import CheckIn, CheckInStatus, RideRequest, SessionFeedback
 
+# Accounts for the jury and the demo video, not real riders.
+TEST_ACCOUNTS = r"^(judge|video)-[a-z0-9-]*@example\.com$"
+
 
 def real_riders():
-    return User.objects.filter(is_demo=False, is_staff=False, deleted_at__isnull=True)
+    return User.objects.filter(is_demo=False, is_staff=False, deleted_at__isnull=True).exclude(
+        email__iregex=TEST_ACCOUNTS
+    )
 
 
 def pitch_stats(since: date | None = None) -> dict:
